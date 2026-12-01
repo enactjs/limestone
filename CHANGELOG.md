@@ -13,6 +13,7 @@ The following is a curated list of changes in the Enact limestone module, newest
 
 - `limestone/Alert` and `limestone/Popup` to not pause Spotlight when `open` changes between falsy values
 - `limestone/Alert` and `limestone/Popup` to resume Spotlight when unmounted while opening
+- `limestone/PopupTabLayout` to not show the vertical tab collapse animation when opening
 
 ## [1.13.0] - 2026-11-19
 
@@ -26,6 +27,8 @@ The following is a curated list of changes in the Enact limestone module, newest
 - `limestone/FixedPopupPanels`, `limestone/FlexiblePopupPanels`, `limestone/PageViews`, `limestone/Panels`, and `limestone/WizardPanels` transitions to follow the motion tokens of the `animationTier`
 - `limestone/DatePicker`, `limestone/Picker`, `limestone/RangePicker`, and `limestone/TimePicker` transitions to follow the motion tokens of the `animationTier`
 - `limestone/Scroller`, `limestone/VirtualList`, and `limestone/VirtualGridList` scroll animation to use motion tokens (`default` speed on the high tier, `fast` speed on the low tier)
+- `limestone/Scroller` styling to match the latest GUI
+- `limestone/VirtualList` styling to match the lasted GUI
 - `limestone/WizardPanels` prop `noContentAnimation` to be removed
 
 ### Fixed
