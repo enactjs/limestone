@@ -534,14 +534,14 @@
 // ---------------------------------------
 @lime-checkbox-border-radius: var(--semantic-radius-full);
 @lime-checkbox-border-width: var(--semantic-border-medium);
-@lime-checkbox-container-position: ((@lime-icon-tiny-size - 132px) / 2);  // Container's total dimensions should be `132px` defined in the GUI spec
+@lime-checkbox-container-position: ~"calc((@{lime-icon-tiny-size} - 132px) / 2)";  // Container's total dimensions should be `132px` defined in the GUI spec
 @lime-checkbox-container-border-radius: var(--semantic-radius-button);
 
 // CheckboxItem
 // ---------------------------------------
 @lime-checkboxitem-padding: var(--semantic-spacing-content-padding-m) var(--semantic-spacing-content-padding-l) var(--semantic-spacing-content-padding-m) var(--semantic-spacing-content-padding-xl);
 @lime-checkboxitem-withlabel-padding: var(--semantic-spacing-content-padding-l) var(--semantic-spacing-content-padding-l) var(--semantic-spacing-content-padding-l) var(--semantic-spacing-content-padding-xl);
-@lime-checkboxitem-form-checkbox-margin-end: abs(.extract(@lime-checkbox-container-position, right)[]); // checkbox container is a negative value, but we're only interested in positive margin values for this. It's also currently just one value, but could be more in the future, so we'll extract the "right" value.
+@lime-checkboxitem-form-checkbox-margin-end: ~"calc((132px - @{lime-icon-tiny-size}) / 2)"; // checkbox container is a negative value, but we're only interested in positive margin values for this. It's also currently just one value, but could be more in the future, so we'll extract the "right" value.
 
 // ColorPicker
 // ---------------------------------------
@@ -644,7 +644,7 @@
 
 // FormCheckboxItem
 // ---------------------------------------
-@lime-formcheckboxitem-checkbox-margin-end: abs(.extract(@lime-checkbox-container-position, right)[]); // checkbox container is a negative value, but we're only interested in positive margin values for this. It's also currently just one value, but could be more in the future, so we'll extract the "right" value.
+@lime-formcheckboxitem-checkbox-margin-end: ~"calc((132px - @{lime-icon-tiny-size}) / 2)"; // checkbox container is a negative value, but we're only interested in positive margin values for this. It's also currently just one value, but could be more in the future, so we'll extract the "right" value.
 
 // Header
 // ---------------------------------------
@@ -769,14 +769,14 @@
 
 // Icon
 // ---------------------------------------
-@lime-icon-large-size: 84px;
-@lime-icon-large-size-large: (@lime-icon-large-size * 1.2);
+@lime-icon-large-size: var(--semantic-size-icon-l);
+@lime-icon-large-size-large: ~"calc(@{lime-icon-large-size} * 1.2)";
 @lime-icon-medium-size: 78px;
 @lime-icon-medium-size-large: (@lime-icon-medium-size * 1.2);
-@lime-icon-small-size: 72px;
-@lime-icon-small-size-large: (@lime-icon-small-size * 1.2);
-@lime-icon-tiny-size: 60px;
-@lime-icon-tiny-size-large: (@lime-icon-tiny-size * 1.2);
+@lime-icon-small-size: var(--semantic-size-icon-m);
+@lime-icon-small-size-large: ~"calc(@{lime-icon-small-size} * 1.2)";
+@lime-icon-tiny-size: var(--semantic-size-icon-s);
+@lime-icon-tiny-size-large: ~"calc(@{lime-icon-tiny-size} * 1.2)";
 @lime-icon-margin: var(--semantic-spacing-gap-m);
 
 // IconItem
@@ -832,8 +832,8 @@
 @lime-imageitem-horizontal-wideimage-padding: var(--semantic-spacing-content-padding-l);
 @lime-imageitem-horizontal-wideimage-image-width: 426px;
 @lime-imageitem-horizontal-wideimage-image-height: 240px;
-@lime-imageitem-horizontal-selection-icon-size: 60px;
-@lime-imageitem-horizontal-selection-icon-size-large: (@lime-imageitem-horizontal-selection-icon-size * 1.2);
+@lime-imageitem-horizontal-selection-icon-size: var(--semantic-size-icon-s);
+@lime-imageitem-horizontal-selection-icon-size-large: ~"calc(@{lime-imageitem-horizontal-selection-icon-size} * 1.2)";
 @lime-imageitem-vertical-padding: var(--primitive-spacing-24) var(--primitive-spacing-24) var(--primitive-spacing-30);
 @lime-imageitem-vertical-full-image-padding: var(--semantic-spacing-content-padding-xl); // 24px(for expanding) + 36px(for showing shadow)
 @lime-imageitem-vertical-full-image-border-width: var(--semantic-border-default);
@@ -954,7 +954,7 @@
 // ---------------------------------------
 @lime-keyguide-colordot-height: 12px;
 @lime-keyguide-colordot-height-large: calc(@lime-keyguide-colordot-height * 1.2);
-@lime-keyguide-colordot-margin: 0 ((@lime-icon-large-size - @lime-keyguide-colordot-width) / 2); // Keep this centered by adapting its margins
+@lime-keyguide-colordot-margin: 0 ~"calc((@{lime-icon-large-size} - @{lime-keyguide-colordot-width}) / 2)"; // Keep this centered by adapting its margins
 @lime-keyguide-colordot-width: 60px;
 @lime-keyguide-colordot-width-large: calc(@lime-keyguide-colordot-width * 1.2);
 @lime-keyguide-colordot-border-radius: var(--semantic-radius-full);
@@ -1064,7 +1064,7 @@
 @lime-picker-joined-vertical-border-radius: var(--semantic-radius-button);
 @lime-picker-joined-value-height: 90px;
 @lime-picker-joined-value-height-large: 110px;
-@lime-picker-small-value-width: (@lime-icon-large-size + (@lime-spotlight-outset * 3));
+@lime-picker-small-value-width: ~"calc(@{lime-icon-large-size} + @{lime-spotlight-outset} * 3)";
 @lime-picker-medium-value-width: 360px;
 @lime-picker-large-value-width: 468px;
 @lime-picker-incrementer-margin: var(--semantic-spacing-gap-xl);
@@ -1087,8 +1087,8 @@
 // PopupTabLayout
 // ---------------------------------------
 @lime-popuptablayout-margin: var(--primitive-spacing-60) auto var(--primitive-spacing-132) var(--primitive-spacing-60);
-@lime-popuptablayout-tab-icon-size: 96px;
-@lime-popuptablayout-tab-icon-size-large: (@lime-popuptablayout-tab-icon-size * 1.2);
+@lime-popuptablayout-tab-icon-size: var(--semantic-size-icon-xl);
+@lime-popuptablayout-tab-icon-size-large: ~"calc(@{lime-popuptablayout-tab-icon-size} * 1.2)";
 @lime-popuptablayout-tabs-border-radius: var(--semantic-radius-container);
 @lime-popuptablayout-tabs-content-spacing: var(--semantic-spacing-gap-xl);
 @lime-popuptablayout-content-border-radius: var(--semantic-radius-overlay);
@@ -1115,7 +1115,7 @@
 
 // ProgressButton
 // ---------------------------------------
-@lime-progressbutton-icon-font-size: (@lime-icon-tiny-size / 2);
+@lime-progressbutton-icon-font-size: ~"calc(@{lime-icon-tiny-size} / 2)";
 
 // QuickGuidePanels
 // ---------------------------------------
