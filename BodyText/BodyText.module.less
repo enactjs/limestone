@@ -5,6 +5,7 @@
 
 .bodyText {
 	.lime-body-text();
+	font-size: @lime-bodytext-font-size;
 	margin: @lime-bodytext-margin;
 	padding: @lime-bodytext-padding;
 	white-space: normal;
@@ -38,20 +39,4 @@
 	}
 
 	.locale-japanese-line-break();
-
-	.lime-custom-text({
-		font-size: @lime-body-font-size-large;
-
-		&.small {
-			font-size: @lime-body-small-font-size-large;
-
-			.enact-locale-tallglyph({
-				font-size: @lime-tallglyph-body-small-font-size-large;
-			});
-
-			.lime-locale-non-latin({
-				font-size: @lime-non-latin-body-small-font-size-large;
-			});
-		}
-	});
 }

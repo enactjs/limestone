@@ -258,13 +258,14 @@
 	.font-kerning();
 }
 
-.lime-small-button-text() {
+// Optional args override the font sizes, e.g. to opt out of large text with fixed (non-token) sizes
+.lime-small-button-text(@font-size: @lime-button-small-font-size; @nlfont-size: @lime-non-latin-button-small-font-size) {
 	.lime-font(@lime-button-small-font-family; @lime-non-latin-button-font-family; {
-		font-size: @lime-non-latin-button-small-font-size;
+		font-size: @nlfont-size;
 		font-style: @lime-non-latin-button-small-font-style;
 		font-weight: @lime-non-latin-button-small-font-weight;
 	});
-	font-size: @lime-button-small-font-size;
+	font-size: @font-size;
 	font-style: @lime-button-small-font-style;
 	font-weight: @lime-button-small-font-weight;
 	.font-kerning();
