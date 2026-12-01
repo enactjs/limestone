@@ -2,6 +2,19 @@
 
 The following is a curated list of changes in the Enact limestone module, newest changes on the top.
 
+## [1.14.0] - 2026-12-01
+
+### Added
+
+- `limestone/CardSports` `secondaryScore` on `leftTeam` and `rightTeam`, shown under each team's score
+- `limestone/StarRatings` to display a star rating or let the user select one
+
+### Fixed
+
+- `limestone/Alert` and `limestone/Popup` to not pause Spotlight when `open` changes between falsy values
+- `limestone/Alert` and `limestone/Popup` to resume Spotlight when unmounted while opening
+- `limestone/PopupTabLayout` to not show the vertical tab collapse animation when opening
+
 ## [1.13.0] - 2026-11-19
 
 ### Added
@@ -14,6 +27,8 @@ The following is a curated list of changes in the Enact limestone module, newest
 - `limestone/FixedPopupPanels`, `limestone/FlexiblePopupPanels`, `limestone/PageViews`, `limestone/Panels`, and `limestone/WizardPanels` transitions to follow the motion tokens of the `animationTier`
 - `limestone/DatePicker`, `limestone/Picker`, `limestone/RangePicker`, and `limestone/TimePicker` transitions to follow the motion tokens of the `animationTier`
 - `limestone/Scroller`, `limestone/VirtualList`, and `limestone/VirtualGridList` scroll animation to use motion tokens (`default` speed on the high tier, `fast` speed on the low tier)
+- `limestone/Scroller` styling to match the latest GUI
+- `limestone/VirtualList` styling to match the lasted GUI
 - `limestone/WizardPanels` prop `noContentAnimation` to be removed
 
 ### Fixed
@@ -27,6 +42,7 @@ The following is a curated list of changes in the Enact limestone module, newest
 - `limestone/Slider` to marquee only one label while focused: the tick closest to the knob, or the nearer end when only start and end labels are shown
 - `limestone/Switch` handle bounce animation to replay on toggle but not on re-mount
 - `limestone/VirtualList` scrollthumb not to cut off
+- `limestone/VirtualList` and `limestone/VirtualList.VirtualGridList` prop `continue5WayHold` to work when `id` is not the same as `spotlightId`
 
 ## [1.12.0] - 2026-10-01
 
