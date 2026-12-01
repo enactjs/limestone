@@ -47,7 +47,6 @@
 
 		.title,
 		.content {
-			font-weight: @lime-alert-font-weight;
 			max-width: @lime-alert-fullscreen-max-width;
 
 			:global(.enact-orientation-portrait) & {
@@ -56,12 +55,14 @@
 		}
 
 		.content {
+			font-weight: @lime-alert-font-weight;
 			margin: @lime-alert-fullscreen-content-margin;
 			overflow: hidden;
 			max-height: 60%; // Set a reasonable cutoff for a maximum bound
 		}
 
 		.title {
+			font-weight: @lime-alert-title-font-weight;
 			.lime-font-size(@lime-alert-title-font-size, @lime-tallglyph-alert-title-font-size);
 		}
 
