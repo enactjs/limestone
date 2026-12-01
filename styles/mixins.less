@@ -16,7 +16,7 @@
 	});
 }
 
-.lime-taparea(@element-size) when (@lime-smallest-tappable-size > @element-size) {
+.lime-taparea(@element-size) when (isnumber(@element-size)) and (@lime-smallest-tappable-size > @element-size) {
 	// Take the size of the minimum tappable area, and subtract the element's current size.
 	@_tap-offset: -((@lime-smallest-tappable-size - @element-size) / 2);
 
@@ -31,7 +31,23 @@
 	}
 }
 
-.lime-taparea(@element-size) when (@lime-smallest-tappable-size <= @element-size) {
+// A size given as a CSS custom property (design token) can't be compared at compile time,
+// so the offset is resolved in CSS. It is 0 when the element is already at least as big as the tap area.
+.lime-taparea(@element-size) when not (isnumber(@element-size)) {
+	@_tap-offset: ~"min(0px, calc((@{element-size} - @{lime-smallest-tappable-size}) / 2))";
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: @_tap-offset;
+		right: @_tap-offset;
+		bottom: @_tap-offset;
+		left: @_tap-offset;
+		border-radius: @lime-button-border-radius;
+	}
+}
+
+.lime-taparea(@element-size) when (isnumber(@element-size)) and (@lime-smallest-tappable-size <= @element-size) {
 	// Remove the tappable area if the tap area is smaller than the element's current size.
 	&::before {
 		content: none;

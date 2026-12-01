@@ -423,12 +423,12 @@
 @lime-button-margin: var(--semantic-spacing-gap-xl);
 @lime-button-focusexpand-margin: 9px .extract(@lime-button-margin, right)[]; // 9px provides enough space for the expanded focus state
 @lime-button-h-padding: var(--semantic-spacing-inset-button);
-@lime-button-height: 132px;
+@lime-button-height: var(--semantic-size-control-min-height-m);
 @lime-button-height-large: @lime-button-height;
 @lime-button-icon-h-margin: var(--semantic-spacing-gap-m);
 @lime-button-icon-margin-end: @lime-button-icon-h-margin;
 @lime-button-icon-margin-start: 0;
-@lime-button-icon-padding: 0 ((@lime-button-height - @lime-icon-large-size) / 2);
+@lime-button-icon-padding: 0 ~"calc((@{lime-button-height} - @{lime-icon-large-size}) / 2)";
 @lime-button-icon-position-after-margin-end: @lime-button-icon-margin-start;
 @lime-button-icon-position-after-margin-start: @lime-button-icon-margin-end;
 @lime-button-icon-position-after-small-margin-end: 0;
@@ -436,7 +436,7 @@
 @lime-button-icon-small-h-margin: @lime-button-icon-h-margin;
 @lime-button-icon-small-margin-end: @lime-button-icon-small-h-margin;
 @lime-button-icon-small-margin-start: 0;
-@lime-button-icon-small-padding: 0 ((@lime-button-small-height - @lime-icon-small-size) / 2);
+@lime-button-icon-small-padding: 0 ~"calc((@{lime-button-small-height} - @{lime-icon-small-size}) / 2)";
 @lime-button-max-width: 1200px;
 @lime-button-min-width: 300px;
 @lime-button-min-width-default: 840px;
@@ -444,7 +444,7 @@
 @lime-button-small-margin: var(--semantic-spacing-gap-m);
 @lime-button-small-focusexpand-margin: @lime-button-focusexpand-margin;
 @lime-button-small-h-padding: var(--semantic-spacing-inset-button);
-@lime-button-small-height: 108px;
+@lime-button-small-height: var(--semantic-size-control-min-height-s);
 @lime-button-small-height-large: @lime-button-small-height;
 @lime-button-small-max-width: 1020px;
 @lime-button-small-min-width: 264px;
@@ -618,7 +618,7 @@
 @lime-dropdown-list-huge-width: calc(@lime-dropdown-huge-width - @lime-button-border-width);
 @lime-dropdown-max-items: 5;
 @lime-dropdown-list-min-width: @lime-dropdown-min-width;
-@lime-dropdown-list-max-height: (@lime-dropdown-max-items * @lime-item-height + @lime-item-shadow-height);
+@lime-dropdown-list-max-height: ~"calc(@{lime-dropdown-max-items} * @{lime-item-height} + @{lime-item-shadow-height})";
 @lime-dropdown-list-max-height-large: (@lime-dropdown-max-items * @lime-item-small-height-large + @lime-item-shadow-height);
 
 // FixedPopupPanels
@@ -934,7 +934,7 @@
 
 // Item
 // ---------------------------------------
-@lime-item-height: 156px;
+@lime-item-height: var(--semantic-size-control-min-height-l);
 @lime-item-shadow-height: @lime-spotlight-focus-shadow-height;
 @lime-item-withlabel-height: 240px;
 @lime-item-withsecondlabel-height: 304px;

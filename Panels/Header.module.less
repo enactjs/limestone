@@ -9,7 +9,7 @@
 @header-compact-padding-left: .extract(@lime-header-compact-padding, left)[];
 @header-compact-padding-right: .extract(@lime-header-compact-padding, right)[];
 @button-offset: .lime-taparea(@lime-button-height)[@_tap-offset];
-@button-offset-abs: abs(@button-offset);
+@button-offset-abs: ~"calc(-1 * @{button-offset})"; // the offset is never positive
 
 .header {
 	position: relative;
