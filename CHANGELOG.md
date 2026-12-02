@@ -2,16 +2,18 @@
 
 The following is a curated list of changes in the Enact limestone module, newest changes on the top.
 
+## [unreleased]
+
+### Changed
+
+- `limestone/Icon` `files` icon shape
+
 ## [1.14.0] - 2026-12-01
 
 ### Added
 
 - `limestone/CardSports` `secondaryScore` on `leftTeam` and `rightTeam`, shown under each team's score
 - `limestone/StarRatings` to display a star rating or let the user select one
-
-### Changed
-
-- `limestone/Icon` `files` icon shape
 
 ### Fixed
 
