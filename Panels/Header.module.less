@@ -193,6 +193,7 @@
 		.title {
 			padding: @lime-header-compact-title-padding;
 			.lime-font-size(@lime-header-compact-title-font-size, @lime-non-latin-header-compact-title-font-size);
+			.enact-locale-line-height(@lime-header-compact-title-line-height, @lime-tallglyph-heading-title-line-height);
 		}
 
 		.titlesRow {
@@ -284,6 +285,7 @@
 
 		.title {
 			.lime-font-size(@lime-header-mini-title-font-size, @lime-non-latin-header-mini-title-font-size);
+			.enact-locale-line-height(@lime-header-mini-title-line-height, @lime-tallglyph-heading-title-line-height);
 
 			&:not(.isPopupHeader) {
 				margin-top: ~'calc(abs(@{button-offset}) / 2)';
