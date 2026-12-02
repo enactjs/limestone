@@ -43,28 +43,27 @@
 		});
 		font-weight: @lime-heading-subtitle-font-weight;
 		font-size: @lime-heading-subtitle-font-size;
-		.lime-custom-text({
-			font-size: @lime-heading-subtitle-font-size-large;
-			line-height: @lime-heading-subtitle-line-height-large;
-		});
 	}
 
 	&.large {
 		font-family: @lime-heading-large-font-family;
 		font-weight: @lime-heading-large-font-weight;
 		font-size: @lime-heading-large-font-size;
+		.enact-locale-line-height(@lime-heading-large-line-height, @lime-tallglyph-heading-line-height);
 	}
 
 	&.medium {
 		font-family: @lime-heading-medium-font-family;
 		font-weight: @lime-heading-medium-font-weight;
 		font-size: @lime-heading-medium-font-size;
+		.enact-locale-line-height(@lime-heading-medium-line-height, @lime-tallglyph-heading-line-height);
 	}
 
 	&.small {
 		font-family: @lime-heading-small-font-family;
 		font-weight: @lime-heading-small-font-weight;
 		font-size: @lime-heading-small-font-size;
+		.enact-locale-line-height(@lime-heading-small-line-height, @lime-tallglyph-heading-line-height);
 	}
 
 	&.tiny {
@@ -72,6 +71,7 @@
 		font-family: @lime-heading-tiny-font-family;
 		font-weight: @lime-heading-tiny-font-weight;
 		font-size: @lime-heading-tiny-font-size;
+		.enact-locale-line-height(@lime-heading-tiny-line-height, @lime-tallglyph-heading-line-height);
 	}
 
 	// Margin-bottom is set up this way so the presence of the line does not affect the height of the Heading.
@@ -103,24 +103,6 @@
 		margin-bottom: 0;
 		min-height: 0;
 	}
-
-	.lime-custom-text({
-		&.large {
-			font-size: @lime-heading-large-font-size-large;
-		}
-
-		&.medium {
-			font-size: @lime-heading-medium-font-size-large;
-		}
-
-		&.small {
-			font-size: @lime-heading-small-font-size-large;
-		}
-
-		&.tiny {
-			font-size: @lime-heading-tiny-font-size-large;
-		}
-	});
 
 	// Skin colors
 	.applySkins({

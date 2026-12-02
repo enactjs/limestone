@@ -129,7 +129,6 @@
 @lime-body-small-font-size:         var(--semantic-typography-body-54-regular-font-size);
 @lime-button-font-size:             var(--semantic-typography-body-60-semibold-font-size);
 @lime-button-small-font-size:       var(--semantic-typography-body-54-semibold-font-size);
-@lime-button-small-fixed-font-size: var(--primitive-font-size-54); // for large-text opt-outs
 @lime-card-caption-font-size:       var(--semantic-typography-body-60-semibold-font-size);
 @lime-card-duration-font-size:      var(--semantic-typography-body-48-semibold-font-size);
 @lime-card-label-font-size:         var(--semantic-typography-body-48-regular-font-size);
@@ -142,7 +141,7 @@
 @lime-heading-medium-font-size:     var(--semantic-typography-title-66-semibold-font-size);
 @lime-heading-small-font-size:      var(--semantic-typography-headline-54-semibold-font-size);
 @lime-heading-tiny-font-size:       var(--semantic-typography-title-48-semibold-font-size);
-@lime-heading-subtitle-font-size:   #guide.header[standard-subtitle-font-size];
+@lime-heading-subtitle-font-size:   var(--semantic-typography-body-54-regular-font-size);
 @lime-heading-title-font-size:      #guide.header[standard-title-font-size];
 @lime-iconitem-description-font-size:     var(--semantic-typography-caption-42-semibold-font-size);
 @lime-iconitem-label-font-size:     var(--semantic-typography-caption-42-semibold-font-size);
@@ -191,11 +190,10 @@
 @lime-tallglyph-body-small-font-size:   ~"calc(@{lime-body-small-font-size} - 6px)";    // 48 / large 60
 @lime-non-latin-button-large-font-size: ~"calc(@{lime-button-font-size} - 6px)";        // 54 / large 66
 @lime-non-latin-button-small-font-size: ~"calc(@{lime-button-small-font-size} - 6px)";  // 48 / large 60
-@lime-non-latin-button-small-fixed-font-size: var(--primitive-font-size-48); // for large-text opt-outs
 @lime-non-latin-header-compact-title-font-size: @lime-header-compact-title-font-size;
 @lime-non-latin-header-mini-title-font-size: @lime-header-mini-title-font-size;
 @lime-non-latin-header-wizard-title-font-size: @lime-header-wizard-title-font-size;
-@lime-tallglyph-heading-subtitle-font-size: ~"calc(var(--semantic-typography-body-54-regular-font-size) - 6px)"; // Heading .subtitle size; 48 / large 60
+@lime-tallglyph-heading-subtitle-font-size: ~"calc(@{lime-heading-subtitle-font-size} - 6px)"; // 48 / large 60
 @lime-tallglyph-heading-title-font-size: (@lime-heading-title-font-size + 6px);          // 114 (latin title is fixed)
 @lime-tallglyph-imageitem-caption-font-size: ~"calc(@{lime-imageitem-caption-font-size} - 6px)"; // 54 / large 66
 @lime-tallglyph-imageitem-label-font-size: ~"calc(@{lime-imageitem-label-font-size} - 12px)";    // 36 / large 46
@@ -264,7 +262,11 @@
 @lime-heading-title-line-height: 1.3em;
 @lime-heading-subtitle-font-family: @lime-font-family;
 @lime-heading-subtitle-font-weight: var(--semantic-typography-body-54-regular-font-weight);
-@lime-heading-subtitle-line-height: @lime-heading-title-line-height;
+@lime-heading-subtitle-line-height: var(--semantic-typography-body-54-regular-line-height);
+@lime-heading-large-line-height: var(--semantic-typography-title-72-semibold-line-height);
+@lime-heading-medium-line-height: var(--semantic-typography-title-66-semibold-line-height);
+@lime-heading-small-line-height: var(--semantic-typography-headline-54-semibold-line-height);
+@lime-heading-tiny-line-height: var(--semantic-typography-title-48-semibold-line-height);
 @lime-heading-large-font-family: @lime-font-family;
 @lime-heading-large-font-weight: var(--semantic-typography-title-72-semibold-font-weight);
 @lime-heading-medium-font-family: @lime-heading-large-font-family;
@@ -458,6 +460,7 @@
 @lime-card-label-icon-margin: var(--primitive-spacing-6);
 @lime-card-label-line-height: var(--semantic-typography-body-48-regular-line-height);
 @lime-card-score-line-height: var(--semantic-typography-body-60-semibold-line-height);
+@lime-card-split-caption-label-line-height: var(--semantic-typography-body-60-semibold-line-height);
 @lime-card-split-caption-label-padding: 0 var(--semantic-spacing-inset-card);
 @lime-card-split-caption-lower-label-padding: var(--primitive-spacing-18);
 @lime-card-vertical-captions-padding: var(--semantic-spacing-content-padding-m) 0;
@@ -530,6 +533,7 @@
 @lime-datetime-fontsize: var(--semantic-typography-body-66-semibold-font-size);
 @lime-datetime-heading-margin: 0 0 var(--primitive-spacing-132);
 @lime-timepicker-colon-margin: 0 var(--primitive-spacing-6);
+@lime-timepicker-colon-font-size: var(--semantic-typography-body-60-semibold-font-size);
 
 // Dropdown
 // ---------------------------------------
@@ -587,7 +591,6 @@
 // FormCheckboxItem
 // ---------------------------------------
 @lime-formcheckboxitem-checkbox-margin-end: ~"calc((132px - @{lime-icon-tiny-size}) / 2)"; // checkbox container is a negative value, but we're only interested in positive margin values for this. It's also currently just one value, but could be more in the future, so we'll extract the "right" value.
-@lime-formcheckboxitem-font-size: var(--primitive-font-size-60); // fixed: FormCheckboxItem does not grow in large text
 
 // Header
 // ---------------------------------------
@@ -597,7 +600,10 @@
 @lime-header-popup-compact-slotafter-padding-offset: var(--primitive-spacing-24);
 @lime-header-slotabove-margin: 0 ~"calc(@{lime-component-spacing} * -1)" var(--semantic-spacing-gap-m) ~"calc(@{lime-component-spacing} * -1)"; // Negative margins accommodate the component-spacing
 @lime-header-slotbelow-margin: var(--primitive-spacing-18) ~"calc(@{lime-component-spacing} * -1)" 0 ~"calc(@{lime-component-spacing} * -1)"; // Negative margins accommodate the component-spacing
-@lime-header-subtitle-height: (@lime-heading-subtitle-font-size * @lime-heading-subtitle-line-height);
+// The Header padding / subtitle space below were tuned for a 1.3em title and subtitle line-height. The text now uses the
+// token line-heights (title 146, subtitle 72), but the layout keeps this basis so the Header geometry does not move.
+@lime-header-layout-line-height: 1.3em;
+@lime-header-subtitle-height: (#guide.header[standard-subtitle-font-size] * @lime-header-layout-line-height); // 70.2px
 @lime-header-subtitle-margin-start: var(--primitive-spacing-6);
 @lime-header-tallglyph-titleRow-height: 246px;
 @lime-header-tallglyph-centered-titleRow-height: 306px;
@@ -740,7 +746,7 @@
 @lime-iconitem-image-width: @lime-iconitem-image-height;
 @lime-iconitem-description-margin: var(--primitive-spacing-6) 0 0 0;
 @lime-iconitem-label-image-height: ~"calc("@lime-iconitem-height ~"- "@lime-iconitem-label-line-height ~"- 24px)";
-@lime-iconitem-label-line-height: 56px;
+@lime-iconitem-label-line-height: var(--semantic-typography-caption-42-semibold-line-height);
 @lime-iconitem-label-padding: 0 var(--semantic-spacing-content-padding-s);
 @lime-iconitem-description-line-height: var(--semantic-typography-caption-42-semibold-line-height);
 @lime-iconitem-title-line-height: var(--semantic-typography-title-48-semibold-line-height);

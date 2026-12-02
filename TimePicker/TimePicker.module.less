@@ -10,6 +10,7 @@
 		vertical-align: inherit;
 		display: inline-block;
 		margin: @lime-timepicker-colon-margin;
+		font-size: @lime-timepicker-colon-font-size;
 		font-weight: @lime-picker-font-weight;
 	}
 
@@ -48,12 +49,6 @@
 		// The distance depends on the orientation (`@lime-picker-horizontal/vertical-motion-distance`).
 		.lime-view-motions(.lime-carousel-in-motion(medium), .lime-carousel-out-motion(medium));
 	}
-
-	.lime-custom-text({
-		.timeSeparator {
-			font-size: @lime-timepicker-colon-fontsize-large;
-		}
-	});
 
 	.applySkins({
 		.timeSeparator {
