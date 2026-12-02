@@ -1,6 +1,10 @@
+import Spotlight from '@enact/spotlight';
+import * as spotlightContainer from '@enact/spotlight/src/container';
+import * as spotlightTarget from '@enact/spotlight/src/target';
 import '@testing-library/jest-dom';
 import {fireEvent, render, screen} from '@testing-library/react';
 
+import Chips, {Chip} from '../';
 import {ChipsBase} from '../Chips';
 import {ChipBase} from '../Chip';
 
@@ -26,6 +30,11 @@ describe('Chips', () => {
 			</ChipBase>
 		]
 	};
+
+	function renderChips ({children, ...rest}) {
+		return render(<ChipsBase {...rest}>{children}</ChipsBase>);
+	}
+
 	function getAllDeleteButtons () {
 		// Look for buttons that are inside deleteButtonContainer
 		const container = document.querySelector('.chips');
@@ -43,13 +52,13 @@ describe('Chips', () => {
 	}
 
 	it('should render correctly with default props', () => {
-		const {container} = render(<ChipsBase {...defaultProps} />);
+		const {container} = renderChips(defaultProps);
 		expect(container.firstChild.firstChild).toHaveClass('chips');
 		expect(container.firstChild.firstChild).toHaveClass('vertical');
 	});
 
 	it('should focus the correct chip on navigation', () => {
-		render(<ChipsBase {...defaultProps} />);
+		renderChips(defaultProps);
 		const chip1 = screen.getByText('Chip 1').closest('[role="checkbox"]');
 		const chip2 = screen.getByText('Chip 2').closest('[role="checkbox"]');
 
@@ -69,7 +78,7 @@ describe('Chips', () => {
 	});
 
 	it('should call handleDelete when delete button is clicked', () => {
-		render(<ChipsBase {...defaultProps} />);
+		renderChips(defaultProps);
 
 		const chipButtons = screen.getAllByRole('checkbox', {name: /Chip [12]/i});
 		fireEvent.focus(chipButtons[0]);
@@ -87,7 +96,7 @@ describe('Chips', () => {
 			...defaultProps,
 			orientation: 'horizontal'
 		};
-		const {container} = render(<ChipsBase {...horizontalProps} />);
+		const {container} = renderChips(horizontalProps);
 		expect(container.firstChild.firstChild).toHaveClass('chips');
 		expect(container.firstChild.firstChild).toHaveClass('horizontal');
 	});
@@ -97,7 +106,7 @@ describe('Chips', () => {
 			...defaultProps,
 			orientation: 'horizontal'
 		};
-		render(<ChipsBase {...horizontalProps} />);
+		renderChips(horizontalProps);
 		const chip1 = screen.getByText('Chip 1').closest('[role="checkbox"]');
 		const chip2 = screen.getByText('Chip 2').closest('[role="checkbox"]');
 
@@ -124,7 +133,7 @@ describe('Chips', () => {
 				<ChipBase key="chip2" id="chip2">Chip 2</ChipBase>
 			]
 		};
-		render(<ChipsBase {...propsWithoutDelete} />);
+		renderChips(propsWithoutDelete);
 
 		const deleteButtons = getAllDeleteButtons();
 		expect(deleteButtons).toHaveLength(0);
@@ -153,7 +162,7 @@ describe('Chips', () => {
 				</ChipBase>
 			]
 		};
-		render(<ChipsBase {...mixedPositionProps} />);
+		renderChips(mixedPositionProps);
 
 		const deleteButtons = getAllDeleteButtons();
 		expect(deleteButtons).toHaveLength(2);
@@ -175,7 +184,7 @@ describe('Chips', () => {
 				</ChipBase>
 			]
 		};
-		render(<ChipsBase {...clickableProps} />);
+		renderChips(clickableProps);
 
 		const chipButton = screen.getByText('Chip 1').closest('[role="checkbox"]');
 		fireEvent.click(chipButton);
@@ -195,7 +204,7 @@ describe('Chips', () => {
 				</ChipBase>
 			]
 		};
-		render(<ChipsBase {...iconProps} />);
+		renderChips(iconProps);
 
 		expect(screen.getByText('Chip with Star')).toBeInTheDocument();
 		expect(screen.getByText('Chip with Heart')).toBeInTheDocument();
@@ -218,7 +227,7 @@ describe('Chips', () => {
 				</ChipBase>
 			]
 		};
-		render(<ChipsBase {...disabledProps} />);
+		renderChips(disabledProps);
 
 		const disabledChips = screen.getAllByRole('checkbox');
 		disabledChips.forEach(chip => {
@@ -239,7 +248,7 @@ describe('Chips', () => {
 				</ChipBase>
 			]
 		};
-		render(<ChipsBase {...singleChipProps} />);
+		renderChips(singleChipProps);
 
 		expect(screen.getByText('Single Chip')).toBeInTheDocument();
 		const deleteButtons = getAllDeleteButtons();
@@ -251,7 +260,7 @@ describe('Chips', () => {
 			orientation: 'vertical',
 			children: []
 		};
-		const {container} = render(<ChipsBase {...emptyProps} />);
+		const {container} = renderChips(emptyProps);
 
 		expect(container.firstChild.firstChild).toHaveClass('chips');
 		expect(container.firstChild.firstChild).toHaveClass('vertical');
@@ -264,7 +273,7 @@ describe('Chips', () => {
 			...defaultProps,
 			className: 'custom-chips-class'
 		};
-		const {container} = render(<ChipsBase {...customProps} />);
+		const {container} = renderChips(customProps);
 
 		expect(container.firstChild.firstChild).toHaveClass('chips');
 		expect(container.firstChild.firstChild).toHaveClass('vertical');
@@ -276,7 +285,7 @@ describe('Chips', () => {
 			...defaultProps,
 			orientation: 'vertical'
 		};
-		render(<ChipsBase {...verticalProps} />);
+		renderChips(verticalProps);
 
 		const chip1 = screen.getByText('Chip 1').closest('[role="checkbox"]');
 		const chip2 = screen.getByText('Chip 2').closest('[role="checkbox"]');
@@ -317,7 +326,7 @@ describe('Chips', () => {
 				</ChipBase>
 			]
 		};
-		render(<ChipsBase {...propsWithParams} />);
+		renderChips(propsWithParams);
 
 		const deleteButtons = getAllDeleteButtons();
 		expect(deleteButtons.length).toBeGreaterThan(0);
@@ -326,6 +335,128 @@ describe('Chips', () => {
 
 		expect(mockDeleteWithParams).toHaveBeenCalledTimes(1);
 		expect(mockDeleteWithParams).toHaveBeenCalledWith(expect.any(Object));
+	});
+
+	describe('focus after deleting a chip', () => {
+		let focusSpy;
+
+		beforeEach(() => {
+			focusSpy = jest.spyOn(Spotlight, 'focus');
+		});
+
+		afterEach(() => {
+			jest.restoreAllMocks();
+		});
+
+		const getChip = (name) => screen.getByRole('checkbox', {name: new RegExp(name)});
+		const getDeleteButton = (name) => screen.getByRole('button', {name: new RegExp(name + ' Delete')});
+
+		it('should focus the next chip when the first chip is deleted', () => {
+			renderChips(defaultProps);
+
+			fireEvent.click(getDeleteButton('Chip 1'));
+
+			expect(focusSpy).toHaveBeenCalledWith(getChip('Chip 2'));
+		});
+
+		it('should focus the previous chip when a chip after the first one is deleted', () => {
+			renderChips(defaultProps);
+
+			fireEvent.click(getDeleteButton('Chip 2'));
+
+			expect(focusSpy).toHaveBeenCalledWith(getChip('Chip 1'));
+		});
+
+		it('should focus the nearest target outside the chips when the only chip is deleted', () => {
+			render(
+				<>
+					<button data-testid="outside" />
+					<ChipsBase data-testid="chips">
+						<ChipBase id="only" deleteButton={{onDelete: mockDeleteHandler}}>Only Chip</ChipBase>
+					</ChipsBase>
+				</>
+			);
+			const outside = screen.getByTestId('outside');
+			const chips = screen.getByTestId('chips');
+			let disabledWhileSearching;
+			jest.spyOn(spotlightContainer, 'getAllContainerIds').mockReturnValue(['chips-container', 'other-container']);
+			const nearestSpy = jest.spyOn(spotlightTarget, 'getNearestTargetFromPosition').mockImplementation((position, containerId) => {
+				disabledWhileSearching = chips.dataset.spotlightContainerDisabled;
+				return containerId === 'other-container' ? outside : null;
+			});
+
+			fireEvent.click(getDeleteButton('Only Chip'));
+
+			// The chips container is excluded from the search, then restored
+			expect(disabledWhileSearching).toBe('true');
+			expect(chips.dataset.spotlightContainerDisabled).toBe('false');
+			expect(nearestSpy).toHaveBeenCalledTimes(2);
+			expect(focusSpy).toHaveBeenCalledWith(outside);
+			expect(mockDeleteHandler).toHaveBeenCalledTimes(1);
+		});
+
+		it('should focus the remaining chip after deleting two chips in a row', () => {
+			const threeChips = [
+				...defaultProps.children,
+				<ChipBase key="chip3" id="chip3" deleteButton={{onDelete: mockDeleteHandler}}>Chip 3</ChipBase>
+			];
+			renderChips({children: threeChips});
+
+			fireEvent.click(getDeleteButton('Chip 2'));
+			// Chip 2 is no longer registered, so Chip 1 is now the previous chip of Chip 3
+			fireEvent.click(getDeleteButton('Chip 3'));
+
+			expect(focusSpy).toHaveBeenLastCalledWith(getChip('Chip 1'));
+		});
+	});
+
+	describe('5-way navigation from a delete button', () => {
+		let focusSpy;
+
+		beforeEach(() => {
+			focusSpy = jest.spyOn(Spotlight, 'focus');
+		});
+
+		afterEach(() => {
+			jest.restoreAllMocks();
+		});
+
+		const getChip = (name) => screen.getByRole('checkbox', {name: new RegExp(name)});
+		const getDeleteButton = (name) => screen.getByRole('button', {name: new RegExp(name + ' Delete')});
+
+		it.each([
+			['vertical', 'up', 38, 'Chip 2', 'Chip 1'],
+			['vertical', 'down', 40, 'Chip 1', 'Chip 2'],
+			['horizontal', 'left', 37, 'Chip 2', 'Chip 1'],
+			['horizontal', 'right', 39, 'Chip 1', 'Chip 2']
+		])('should focus the adjacent chip in a %s Chips when pressing %s', (orientation, _, keyCode, from, to) => {
+			renderChips({...defaultProps, orientation});
+
+			fireEvent.keyDown(getDeleteButton(from), {keyCode});
+
+			expect(focusSpy).toHaveBeenCalledWith(getChip(to));
+		});
+
+		it('should not move to another chip across the Chips orientation', () => {
+			renderChips(defaultProps);
+
+			// Right is not along a vertical Chips, so focus falls back to regular spatial navigation
+			fireEvent.keyDown(getDeleteButton('Chip 1'), {keyCode: 39});
+
+			expect(focusSpy).not.toHaveBeenCalledWith(getChip('Chip 2'));
+		});
+
+		it('should not move past the first chip', () => {
+			renderChips(defaultProps);
+
+			fireEvent.keyDown(getDeleteButton('Chip 1'), {keyCode: 38});
+
+			expect(focusSpy).not.toHaveBeenCalledWith(getChip('Chip 2'));
+		});
+	});
+
+	it('should expose `Chip` as `Chips.Chip`', () => {
+		expect(Chips.Chip).toBe(Chip);
 	});
 
 	beforeEach(() => {
