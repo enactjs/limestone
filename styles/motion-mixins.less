@@ -14,7 +14,7 @@ Global Motion Mixins
 //  * - `medium` - e.g. Alert, IconItem, MediaOverlay, DatePicker
 //  * - `large`  - e.g. Card, Panels, PageViews
 //  *
-//  * The timing comes from the `--semantic-motion-size-<type>-<size>` design tokens, which hold the
+//  * The timing comes from the `--semantic-motion-<type>-<size>` design tokens, which hold the
 //  * `transition` of every animated property and already follow the animation tier of the device.
 //  *
 //  * Where a motion needs one speed whatever the size (e.g. a motion that stays off), pass the speed
@@ -31,7 +31,7 @@ Global Motion Mixins
 
 // Transition of a motion type for a component size.
 .lime-motion-transition(@type, @size) when (@size = small), (@size = medium), (@size = large) {
-	transition: var(~"--semantic-motion-size-@{type}-@{size}");
+	transition: var(~"--semantic-motion-@{type}-@{size}");
 }
 
 // Transition of a motion type at a given speed.
