@@ -8,6 +8,10 @@ The following is a curated list of changes in the Enact limestone module, newest
 
 - `limestone/Icon` `files` icon shape
 
+### Fixed
+
+- `limestone/Alert` to keep showing its content and buttons while hiding when they are cleared together with `open`
+
 ## [1.14.0] - 2026-12-01
 
 ### Added
