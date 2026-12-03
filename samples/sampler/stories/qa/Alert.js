@@ -393,3 +393,39 @@ export const UnmountedWhileOpening = () => {
 };
 
 UnmountedWhileOpening.storyName = 'unmounted while opening';
+
+const ClearedWhileHidingMessage = 'Channel tuning is not supported during recording.';
+
+export const ContentClearedTogetherWithOpen = () => {
+	const [open, setOpen] = useState(false);
+	const [message, setMessage] = useState('');
+
+	const handleOpen = useCallback(() => {
+		setOpen(true);
+		setMessage(ClearedWhileHidingMessage);
+	}, []);
+
+	// Clears the message and buttons in the same update that closes the Alert. The Alert should
+	// fade out with the content it had while open instead of becoming empty and shrinking.
+	const handleClose = useCallback(() => {
+		setOpen(false);
+		setMessage('');
+	}, []);
+
+	return (
+		<>
+			<Button onClick={handleOpen}>Open Alert</Button>
+			<Alert open={open} onClose={handleClose} onHide={action('onHide')} type="overlay">
+				{message}
+				{open ? (
+					<buttons>
+						<Button size="small" onClick={handleClose}>No</Button>
+						<Button size="small" onClick={handleClose}>Yes</Button>
+					</buttons>
+				) : null}
+			</Alert>
+		</>
+	);
+};
+
+ContentClearedTogetherWithOpen.storyName = 'with content cleared together with open';

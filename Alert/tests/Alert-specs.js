@@ -1,6 +1,6 @@
 import {FloatingLayerDecorator} from '@enact/ui/FloatingLayer';
 import '@testing-library/jest-dom';
-import {render, screen} from '@testing-library/react';
+import {createEvent, fireEvent, render, screen} from '@testing-library/react';
 
 import {Alert, AlertBase, AlertImage} from '../Alert';
 import Button from '../../Button';
@@ -389,6 +389,71 @@ describe('AlertOverlay specs', () => {
 		);
 
 		expect(screen.getAllByRole('img')[0]).toHaveClass(expected);
+	});
+
+	describe('while hiding', () => {
+		const renderAlert = (props, msg, buttons) => (
+			<FloatingLayerController>
+				<Alert type="overlay" {...props}>
+					{msg}
+					{buttons ?
+						<buttons>
+							<Button>no</Button>
+							<Button>yes</Button>
+						</buttons> : null
+					}
+				</Alert>
+			</FloatingLayerController>
+		);
+
+		const fireHideTransitionEnd = () => {
+			const node = screen.getByRole('alert').parentElement;
+			const event = createEvent.transitionEnd(node);
+			Object.defineProperty(event, 'propertyName', {value: 'transform'});
+			fireEvent(node, event);
+		};
+
+		test('should keep the content and buttons when they are cleared together with `open`', () => {
+			const {rerender} = render(renderAlert({open: true}, 'alert message', true));
+
+			rerender(renderAlert({open: false}, '', false));
+
+			expect(screen.getByText('alert message')).toBeInTheDocument();
+			expect(screen.getByText('yes')).toBeInTheDocument();
+			expect(screen.getByRole('alert')).toHaveClass('medium', 'horizontal');
+		});
+
+		test('should forward `onHide` when the hide transition ends', () => {
+			const handleHide = jest.fn();
+			const {rerender} = render(renderAlert({onHide: handleHide, open: true}, 'alert message', true));
+
+			rerender(renderAlert({onHide: handleHide, open: false}, '', false));
+			fireHideTransitionEnd();
+
+			expect(handleHide).toHaveBeenCalledTimes(1);
+		});
+
+		test('should render the new content when reopened after hiding', () => {
+			const {rerender} = render(renderAlert({open: true}, 'first message', true));
+
+			rerender(renderAlert({open: false}, '', false));
+			fireHideTransitionEnd();
+			rerender(renderAlert({open: true}, 'second message', false));
+
+			expect(screen.getByText('second message')).toBeInTheDocument();
+			expect(screen.queryByText('first message')).toBeNull();
+			expect(screen.queryByText('yes')).toBeNull();
+		});
+
+		test('should render the new content when reopened before the hide transition ends', () => {
+			const {rerender} = render(renderAlert({open: true}, 'first message', true));
+
+			rerender(renderAlert({open: false}, '', false));
+			rerender(renderAlert({open: true}, 'second message', true));
+
+			expect(screen.getByText('second message')).toBeInTheDocument();
+			expect(screen.queryByText('first message')).toBeNull();
+		});
 	});
 });
 
