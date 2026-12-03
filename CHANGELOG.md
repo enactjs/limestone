@@ -8,6 +8,9 @@ The following is a curated list of changes in the Enact limestone module, newest
 
 - `limestone/Icon` `files` icon shape
 
+### Fixed
+- `limestone/MediaOverlay` to keep its size when `source` changes instead of shifting to a fallback size while the new media loads
+
 ## [1.14.0] - 2026-12-01
 
 ### Added
