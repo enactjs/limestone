@@ -14,7 +14,8 @@
 // Focus: white outline fully outside the star, and a soft shadow (matched to the design mockup)
 @star-focus-outline-color: #FFFFFF;
 @star-focus-outline-width: (17 * @star-px);
-@star-focus-shadow: drop-shadow(0 (24 * @star-px) (10 * @star-px) rgba(0, 0, 0, 0.3));
+// Its color (@lime-starratings-focus-shadow-color, the rating-focus shadow role) is skin-scoped, so drop-shadow() is built in applySkins
+@star-focus-shadow-geometry: 0 (24 * @star-px) (10 * @star-px);
 
 // Room around the glyph for the outline layer, so its mask does not cut off the outline or shadow
 @star-focus-layer-space: (40 * @star-px);
@@ -130,7 +131,7 @@
 			.star-outline-shadows(@star-focus-outline-width; @star-focus-outline-color);
 			// Shadow first (from the whole shape), then remove the glyph's own shape. The shadow
 			// under the glyph is removed with it, so nothing changes inside the star.
-			filter: @star-focus-shadow @star-knockout-filter;
+			filter: drop-shadow(@star-focus-shadow-geometry @lime-starratings-focus-shadow-color) @star-knockout-filter;
 		}
 
 		// Disabled: 30% opacity (Limestone's @lime-disabled-opacity), also while focused
