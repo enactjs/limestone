@@ -262,10 +262,10 @@ class VirtualListPage extends Page {
 			const result = window.__containerDisabledOnMouseDown = {};
 
 			window.addEventListener('mousedown', () => {
-				result.before = read();
+				result.beforeMouseDown = read();
 			}, {capture: true, once: true});
 			window.addEventListener('mousedown', () => {
-				result.after = read();
+				result.afterMouseDown = read();
 			}, {once: true});
 		}, scrollableSelector);
 

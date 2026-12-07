@@ -143,10 +143,10 @@ describe('VirtualList', function () {
 
 			// Wheeling disables the content's spotlight container until the scroll stops; mouse down while it is
 			// still disabled. No key is pressed from here on, because any key down also re-enables the container.
-			const {before, after} = await Page.wheelAndMouseDown(300);
-			expect(before).toBe('true');
+			const {beforeMouseDown, afterMouseDown} = await Page.wheelAndMouseDown(300);
+			expect(beforeMouseDown).toBe('true');
 			// The mouse down itself re-enables the container.
-			expect(after).toBe('false');
+			expect(afterMouseDown).toBe('false');
 			expect(await Page.getSpotlightContainerDisabled()).toBe('false');
 
 			// Items can be focused with the pointer again.
