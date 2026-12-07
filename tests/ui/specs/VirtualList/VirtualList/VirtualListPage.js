@@ -233,17 +233,51 @@ class VirtualListPage extends Page {
 		}, scrollContentSelector, orientation);
 	}
 
-	async scrollWheel (deltaY) {
+	async getScrollableCenter () {
 		const {x, y, width, height} = await browser.execute(function (_scrollableSelector) {
 			const el = document.querySelector(_scrollableSelector);
 			return el ? el.getBoundingClientRect().toJSON() : null;
 		}, scrollableSelector);
-		await browser.action('wheel').scroll({
-			x: Math.round(x + width / 2),
-			y: Math.round(y + height / 2),
-			deltaX: 0,
-			deltaY
-		}).perform();
+		return {x: Math.round(x + width / 2), y: Math.round(y + height / 2)};
+	}
+
+	async scrollWheel (deltaY) {
+		const {x, y} = await this.getScrollableCenter();
+		await browser.action('wheel').scroll({x, y, deltaX: 0, deltaY}).perform();
+	}
+
+	async getSpotlightContainerDisabled () {
+		return await browser.execute(function (_scrollableSelector) {
+			return document.querySelector(_scrollableSelector).getAttribute('data-spotlight-container-disabled');
+		}, scrollableSelector);
+	}
+
+	// Wheels the list and presses the mouse button on it in a single action chain, so the mouse down lands while
+	// the wheel scroll is still running. Returns the container's `data-spotlight-container-disabled` attribute
+	// right before and right after the list handled the mouse down (scroll stop would re-enable it later anyway).
+	async wheelAndMouseDown (deltaY) {
+		await browser.execute(function (_scrollableSelector) {
+			const el = document.querySelector(_scrollableSelector);
+			const read = () => el.getAttribute('data-spotlight-container-disabled');
+			const result = window.__containerDisabledOnMouseDown = {};
+
+			window.addEventListener('mousedown', () => {
+				result.before = read();
+			}, {capture: true, once: true});
+			window.addEventListener('mousedown', () => {
+				result.after = read();
+			}, {once: true});
+		}, scrollableSelector);
+
+		const {x, y} = await this.getScrollableCenter();
+		await browser.actions([
+			browser.action('wheel').scroll({x, y, deltaX: 0, deltaY}),
+			browser.action('pointer').move({x, y}).down().up()
+		]);
+
+		return await browser.execute(function () {
+			return window.__containerDisabledOnMouseDown;
+		});
 	}
 
 	// key input api
