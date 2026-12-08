@@ -9,6 +9,8 @@ The following is a curated list of changes in the Enact limestone module, newest
 - `limestone/Icon` `files` icon shape
 
 ### Fixed
+
+- `limestone/VirtualList` and `limestone/VirtualList.VirtualGridList` to remove the page-key key listener when unmounted during a page scroll
 - `limestone/MediaOverlay` to keep its size when `source` changes instead of shifting to a fallback size while the new media loads
 
 ## [1.14.0] - 2026-12-01
