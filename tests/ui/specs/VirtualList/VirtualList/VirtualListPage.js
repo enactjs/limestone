@@ -270,9 +270,10 @@ class VirtualListPage extends Page {
 		}, scrollableSelector);
 
 		const {x, y} = await this.getScrollableCenter();
+		// Mouse down after the wheel is handled, before scroll stop re-enables the container (100ms after `scrollend`)
 		await browser.actions([
 			browser.action('wheel').scroll({x, y, deltaX: 0, deltaY}),
-			browser.action('pointer').move({x, y}).down().up()
+			browser.action('pointer').move({x, y, duration: 0}).pause(50).down().up()
 		]);
 
 		return await browser.execute(function () {
