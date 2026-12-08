@@ -94,7 +94,9 @@
 @lime-focusexpand-pressed-scale: var(--semantic-scale-common-press);
 @lime-focusexpand-focus-transform: scale(@lime-focusexpand-focus-scale);
 @lime-focusexpand-pressed-transform: scale(@lime-focusexpand-pressed-scale);
-@lime-overlay-outline-width: var(--semantic-border-popup-outline);
+@lime-overlay-outline-width: var(--semantic-outline-popup);
+@lime-focus-ring-outline-width: var(--semantic-outline-focus-thick);
+@lime-focus-ring-outline-offset: var(--semantic-spacing-focus-ring-gap);
 @lime-smallest-tappable-size: 168px;
 @lime-translate-center: translate(-50%, -50%);
 
@@ -912,7 +914,7 @@
 @lime-mediaoverlay-text-margin-bottom: var(--semantic-spacing-gap-xl);
 @lime-mediaoverlay-textlayout-margin: var(--primitive-spacing-24) var(--primitive-spacing-60);
 @lime-mediaoverlay-width: 768px;
-@lime-mediaoverlay-focus-media-outline-width: var(--semantic-border-thick);
+@lime-mediaoverlay-focus-media-outline-width: var(--semantic-outline-focus);
 
 // MediaPlayer
 // ---------------------------------------
@@ -1103,7 +1105,7 @@
 @lime-slider-color-picker-bar-border-radius: (@lime-slider-color-picker-bar-height / 2);
 @lime-slider-color-picker-knob-container-size: (@lime-slider-knob-width + 12px);
 @lime-slider-color-picker-knob-container-size-focused: (@lime-slider-knob-width-large + 12px);
-@lime-slider-color-picker-knob-outline-width: var(--semantic-border-thick);
+@lime-slider-color-picker-knob-outline-width: var(--semantic-outline-thick);
 @lime-slider-bar-vertical-min-height: 240px;
 @lime-slider-bar-min-max-padding-bottom: var(--primitive-spacing-84);
 @lime-slider-bar-padding: var(--semantic-spacing-content-padding-xl);
