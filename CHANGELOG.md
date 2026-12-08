@@ -10,6 +10,7 @@ The following is a curated list of changes in the Enact limestone module, newest
 
 ### Fixed
 - `limestone/MediaOverlay` to keep its size when `source` changes instead of shifting to a fallback size while the new media loads
+- `limestone/Scroller` and `limestone/VirtualList` to allow pointer focus on mouse down while scrolling by wheel or flick when `scrollMode` is `native`, and to prevent the default mouse down action when `spotlightDisabled` is set
 
 ## [1.14.0] - 2026-12-01
 
