@@ -1,6 +1,6 @@
 import {getContainerConfig} from '@enact/spotlight/src/container';
 import '@testing-library/jest-dom';
-import {render, screen, waitFor} from '@testing-library/react';
+import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import Button from '../../Button';
@@ -305,6 +305,47 @@ describe('Panel Specs', () => {
 
 		expect(panel).not.toHaveAttribute('aria-labelledby');
 		expect(headerContainer).not.toHaveAttribute('id');
+	});
+
+	describe('scroll reset', () => {
+		const renderScrolledPanel = (handleScroll) => {
+			render(
+				<PanelBase data-testid="panel" onScroll={handleScroll}>
+					<div data-testid="child" />
+				</PanelBase>
+			);
+
+			const panel = screen.getByTestId('panel');
+			panel.scrollTop = 100;
+			panel.scrollLeft = 50;
+
+			return panel;
+		};
+
+		test('should reset the scroll position when the panel itself scrolls', () => {
+			const handleScroll = jest.fn();
+			const panel = renderScrolledPanel(handleScroll);
+
+			fireEvent.scroll(panel);
+
+			expect(panel.scrollTop).toBe(0);
+			expect(panel.scrollLeft).toBe(0);
+			expect(handleScroll).toHaveBeenCalledTimes(1);
+		});
+
+		test('should not reset the scroll position when a descendant scrolls', () => {
+			const panel = renderScrolledPanel();
+			const child = screen.getByTestId('child');
+			child.scrollTop = 30;
+
+			// Bubble the event so the descendant's scroll reaches the panel even if the
+			// browser or React propagates it
+			fireEvent.scroll(child, {bubbles: true});
+
+			expect(panel.scrollTop).toBe(100);
+			expect(panel.scrollLeft).toBe(50);
+			expect(child.scrollTop).toBe(30);
+		});
 	});
 
 	describe('last focused element persistence', () => {
