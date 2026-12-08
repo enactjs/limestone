@@ -2,6 +2,12 @@
 
 The following is a curated list of changes in the Enact limestone module, newest changes on the top.
 
+## [unreleased]
+
+### Fixed
+
+- `limestone/VirtualList` and `limestone/VirtualList.VirtualGridList` to remove the page-key key listener when unmounted during a page scroll
+
 ## [1.14.0] - 2026-12-01
 
 ### Added
