@@ -145,31 +145,33 @@ describe('VirtualList useEvent', () => {
 	});
 
 	test('should scroll by focus navigation using arrow-down key', () => {
-		const spy = jest.fn(() => {});
+		const spy = jest.fn();
 		const scrollToFn = global.Element.prototype.scrollTo;
 		global.Element.prototype.scrollTo = spy;
 
-		render(
-			<VirtualList
-				clientSize={clientSize}
-				dataSize={dataSize}
-				itemRenderer={renderItem}
-				itemSize={itemSize}
-			/>
-		);
+		try {
+			render(
+				<VirtualList
+					clientSize={clientSize}
+					dataSize={dataSize}
+					itemRenderer={renderItem}
+					itemSize={itemSize}
+				/>
+			);
 
-		const list = screen.getByRole('list');
-		const item13 = list.children.item(13).children.item(0);
+			const list = screen.getByRole('list');
+			const item13 = list.children.item(13).children.item(0);
 
-		focus(item13);
-		expect(currentFocusIndex).toBe(13);
+			focus(item13);
+			expect(currentFocusIndex).toBe(13);
 
-		pressDownKey(item13);
-		expect(currentFocusIndex).toBe(14);
+			pressDownKey(item13);
+			expect(currentFocusIndex).toBe(14);
 
-		expect(spy).toHaveBeenCalled();
-
-		global.Element.prototype.scrollTo = scrollToFn;
+			expect(spy).toHaveBeenCalled();
+		} finally {
+			global.Element.prototype.scrollTo = scrollToFn;
+		}
 	});
 
 	test('should handle repeat keydown when data-index jumps unexpectedly without error', () => {
@@ -196,6 +198,39 @@ describe('VirtualList useEvent', () => {
 
 		// Release the held key so the key hold state does not carry over to other tests
 		fireEvent.keyUp(item1, {keyCode: 40});
+	});
+
+	test('should scroll by page-down key', () => {
+		const spy = jest.fn();
+		const scrollToFn = global.Element.prototype.scrollTo;
+		global.Element.prototype.scrollTo = spy;
+
+		try {
+			render(
+				<VirtualList
+					clientSize={clientSize}
+					dataSize={dataSize}
+					itemRenderer={renderItem}
+					itemSize={itemSize}
+				/>
+			);
+
+			const list = screen.getByRole('list');
+			const item9 = list.children.item(9).children.item(0);
+			const item10 = list.children.item(10).children.item(0);
+
+			focus(item9);
+			expect(currentFocusIndex).toBe(9);
+
+			pressDownKey(item9);
+			expect(currentFocusIndex).toBe(10);
+
+			pressPageDownKey(item10);
+
+			expect(spy).toHaveBeenCalled();
+		} finally {
+			global.Element.prototype.scrollTo = scrollToFn;
+		}
 	});
 
 	describe('wrap', () => {
@@ -260,36 +295,5 @@ describe('VirtualList useEvent', () => {
 
 			expect(focusedIndexes()).not.toContain('0');
 		});
-	});
-
-	test('should scroll by page-down key', () => {
-		const spy = jest.fn(() => {});
-		const scrollToFn = global.Element.prototype.scrollTo;
-		global.Element.prototype.scrollTo = spy;
-
-		render(
-			<VirtualList
-				clientSize={clientSize}
-				dataSize={dataSize}
-				itemRenderer={renderItem}
-				itemSize={itemSize}
-			/>
-		);
-
-		const list = screen.getByRole('list');
-		const item9 = list.children.item(9).children.item(0);
-		const item10 = list.children.item(10).children.item(0);
-
-		focus(item9);
-		expect(currentFocusIndex).toBe(9);
-
-		pressDownKey(item9);
-		expect(currentFocusIndex).toBe(10);
-
-		pressPageDownKey(item10);
-
-		expect(spy).toHaveBeenCalled();
-
-		global.Element.prototype.scrollTo = scrollToFn;
 	});
 });
