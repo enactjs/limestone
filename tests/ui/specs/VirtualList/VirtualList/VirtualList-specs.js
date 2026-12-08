@@ -1,5 +1,5 @@
 const Page = require('./VirtualListPage'),
-	{expectFocusedItem, expectNoFocusedItem, waitUntilFocused} = require('../VirtualList-utils');
+	{expectFocusedItem, expectNoFocusedItem, focusedElement, waitUntilFocused} = require('../VirtualList-utils');
 
 describe('VirtualList', function () {
 	it('should meet initial conditions', async function () {
@@ -127,6 +127,35 @@ describe('VirtualList', function () {
 			await expectFocusedItem(1, 'focus Item 01');
 			await (await Page.item(5)).moveTo();
 			await expectFocusedItem(5, 'focus Item 05');
+		});
+	});
+
+	describe('mouse down in native scroll mode', function () {
+		beforeEach(async function () {
+			await Page.open();
+		});
+
+		it('should re-enable the spotlight container on mouse down while scrolling by wheel', async function () {
+			// The app renders the list with `scrollMode="native"` by default.
+			await Page.showPointerByKeycode();
+			await (await Page.item(2)).moveTo();
+			await expectFocusedItem(2);
+
+			// Wheeling disables the content's spotlight container until the scroll stops; mouse down while it is
+			// still disabled. No key is pressed from here on, because any key down also re-enables the container.
+			const {beforeMouseDown, afterMouseDown} = await Page.wheelAndMouseDown(300);
+			expect(beforeMouseDown).toBe('true');
+			// The mouse down itself re-enables the container.
+			expect(afterMouseDown).toBe('false');
+			expect(await Page.getSpotlightContainerDisabled()).toBe('false');
+
+			// Items can be focused with the pointer again.
+			const {x, y} = await Page.getScrollableCenter();
+			await browser.action('pointer').move({x, y: y + 60}).perform();
+			await browser.waitUntil(async () => /^item\d+$/.test(await focusedElement()), {
+				timeout: 1500,
+				timeoutMsg: 'timed out waiting for an item to be focused by the pointer'
+			});
 		});
 	});
 
