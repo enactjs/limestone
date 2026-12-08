@@ -185,16 +185,6 @@
 	.enact-locale(non-latin, @rules, @target);
 }
 
-//
-// Custom Text Size Mixins
-//
-// 1 arg: Generic rule applicator, accepts an entire rule-set to add for large text mode
-.lime-custom-text(@lrules) when (isruleset(@lrules)) {
-	&:global(.largeText) {
-		@lrules();
-	}
-}
-
 .lime-font-number() {
 	// content: "Applying .lime-font-number";
 	.lime-font(@lime-number-font-family; @lime-number-font-family);
