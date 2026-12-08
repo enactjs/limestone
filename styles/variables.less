@@ -173,8 +173,7 @@
 @lime-pageviews-number-steps-number-font-size: @lime-base-font-size;
 @lime-picker-font-size:             var(--semantic-typography-body-54-semibold-font-size);
 @lime-picker-joined-font-size:      var(--semantic-typography-body-66-semibold-font-size);
-@lime-radioitem-icon-font-size: var(--semantic-typography-body-48-semibold-font-size);
-@lime-radioitem-icon-font-size-large: var(--primitive-font-size-56);
+@lime-radioitem-icon-font-size: var(--semantic-size-icon-xs4);
 @lime-steps-step-number-font-size: var(--semantic-typography-body-48-semibold-font-size);
 @lime-switch-icon-font-size:        var(--semantic-typography-body-84-semibold-font-size);
 @lime-tablayout-tab-small-font-size: var(--semantic-typography-body-48-semibold-font-size);
@@ -399,8 +398,7 @@
 @lime-button-small-min-width-default: 720px;
 @lime-button-colordot-bottom: var(--primitive-spacing-12);
 @lime-button-colordot-border-radius: var(--semantic-radius-full);
-@lime-button-colordot-width: var(--semantic-size-icon-s);
-@lime-button-colordot-width-font-size-large: ~"calc(@{lime-button-colordot-width} * 1.2)";
+@lime-button-colordot-width: var(--semantic-size-icon-xs3);
 @lime-button-colordot-h-margin: var(--primitive-spacing-84);
 @lime-button-colordot-height: 24px;
 @lime-button-colordot-height-font-size-large: 30px;
@@ -420,22 +418,18 @@
 
 // Card
 // ---------------------------------------
-@lime-card-caption-image-icon-size: var(--semantic-size-icon-xl);
+@lime-card-caption-image-icon-size: var(--semantic-size-card-caption-image);
 @lime-card-caption-image-icon-margin: var(--semantic-spacing-gap-m);
 @lime-card-caption-image-icon-spacing: var(--semantic-spacing-gap-m);
 @lime-card-margin: @lime-item-margin;
 @lime-card-border-radius: var(--semantic-radius-container);
 @lime-card-image-border-width: var(--semantic-border-thick);
 @lime-card-resting-border-width: var(--semantic-border-default);
-@lime-card-selection-check-icon-size: 48px;
-@lime-card-selection-check-icon-size-large: 58px;
-@lime-card-selection-icon-size: 144px;
-@lime-card-selection-icon-size-large: (@lime-card-selection-icon-size * 1.2);
+@lime-card-selection-check-icon-size: var(--semantic-size-icon-xs4);
+@lime-card-selection-icon-size: var(--semantic-size-icon-xl8);
 @lime-card-selection-icon-border-radius: 50%;
 @lime-card-selection-icon-margin: 0;
-@lime-card-selection-check-icon-container-large: 72px;
-@lime-card-selection-check-icon-line-height: 60px;
-@lime-card-selection-check-icon-line-height-large: 70px;
+@lime-card-selection-check-icon-line-height: var(--semantic-size-icon-xs3);
 @lime-card-selection-icon-line-height: 180px;
 @lime-card-badge-size: 108px;
 @lime-card-badge-margin: 0;
@@ -468,6 +462,7 @@
 @lime-card-vertical-duration-spacing: var(--semantic-spacing-gap-m);
 @lime-card-vertical-progress-spacing: var(--primitive-spacing-48);
 @lime-card-vertical-image-icon-size: 180px;
+@lime-card-vertical-centered-title-image-icon-size: var(--semantic-size-card-centered-title-image);
 @lime-card-vertical-image-icon-margin: 0;
 @lime-card-vertical-caption-overlay-captions-padding: var(--semantic-spacing-content-padding-m) var(--semantic-spacing-inset-card);
 @lime-card-vertical-has-container-captions-padding: var(--semantic-spacing-content-padding-m) var(--semantic-spacing-inset-card);
@@ -719,13 +714,9 @@
 // Icon
 // ---------------------------------------
 @lime-icon-large-size: var(--semantic-size-icon-l);
-@lime-icon-large-size-large: ~"calc(@{lime-icon-large-size} * 1.2)";
-@lime-icon-medium-size: 78px;
-@lime-icon-medium-size-large: (@lime-icon-medium-size * 1.2);
-@lime-icon-small-size: var(--semantic-size-icon-m);
-@lime-icon-small-size-large: ~"calc(@{lime-icon-small-size} * 1.2)";
-@lime-icon-tiny-size: var(--semantic-size-icon-s);
-@lime-icon-tiny-size-large: ~"calc(@{lime-icon-tiny-size} * 1.2)";
+@lime-icon-medium-size: var(--semantic-size-icon-m);
+@lime-icon-small-size: var(--semantic-size-icon-xs);
+@lime-icon-tiny-size: var(--semantic-size-icon-xs3);
 @lime-icon-margin: var(--semantic-spacing-gap-m);
 
 // IconItem
@@ -738,10 +729,8 @@
 @lime-iconitem-border-style: solid;
 @lime-iconitem-border-width: var(--semantic-border-medium);
 @lime-iconitem-icon-margin: 0;
-@lime-iconitem-icon-height: 120px;
-@lime-iconitem-icon-height-large: 146px;
+@lime-iconitem-icon-height: var(--semantic-size-icon-xl5);
 @lime-iconitem-icon-width: @lime-iconitem-icon-height;
-@lime-iconitem-icon-width-large: @lime-iconitem-icon-height-large;
 @lime-iconitem-image-height: 230px;
 @lime-iconitem-image-width: @lime-iconitem-image-height;
 @lime-iconitem-description-margin: var(--primitive-spacing-6) 0 0 0;
@@ -774,8 +763,7 @@
 @lime-imageitem-horizontal-wideimage-padding: var(--semantic-spacing-content-padding-l);
 @lime-imageitem-horizontal-wideimage-image-width: 426px;
 @lime-imageitem-horizontal-wideimage-image-height: 240px;
-@lime-imageitem-horizontal-selection-icon-size: var(--semantic-size-icon-s);
-@lime-imageitem-horizontal-selection-icon-size-large: ~"calc(@{lime-imageitem-horizontal-selection-icon-size} * 1.2)";
+@lime-imageitem-horizontal-selection-icon-size: var(--semantic-size-icon-xs3);
 @lime-imageitem-vertical-padding: var(--primitive-spacing-24) var(--primitive-spacing-24) var(--primitive-spacing-30);
 @lime-imageitem-vertical-full-image-padding: var(--semantic-spacing-content-padding-xl); // 24px(for expanding) + 36px(for showing shadow)
 @lime-imageitem-vertical-full-image-border-width: var(--semantic-border-default);
@@ -784,10 +772,8 @@
 @lime-imageitem-vertical-label-height: 64px;
 @lime-imageitem-vertical-focus-image-transform: @lime-focusexpand-focus-transform;
 @lime-imageitem-vertical-image-icon-margin: 0 var(--semantic-spacing-gap-m) 0 0;
-@lime-imageitem-vertical-image-icon-size: 132px;
-@lime-imageitem-vertical-image-icon-size-large: (@lime-imageitem-vertical-image-icon-size * 1.2);
-@lime-imageitem-vertical-selection-icon-size: 120px;
-@lime-imageitem-vertical-selection-icon-size-large: (@lime-imageitem-vertical-selection-icon-size * 1.2);
+@lime-imageitem-vertical-image-icon-size: var(--semantic-size-icon-xl7);
+@lime-imageitem-vertical-selection-icon-size: var(--semantic-size-icon-xl5);
 
 // Input
 // ---------------------------------------
@@ -890,11 +876,9 @@
 
 // Keyguide
 // ---------------------------------------
-@lime-keyguide-colordot-height: 12px;
-@lime-keyguide-colordot-height-large: calc(@lime-keyguide-colordot-height * 1.2);
+@lime-keyguide-colordot-height: var(--semantic-size-icon-xs9);
 @lime-keyguide-colordot-margin: 0 ~"calc((@{lime-icon-large-size} - @{lime-keyguide-colordot-width}) / 2)"; // Keep this centered by adapting its margins
-@lime-keyguide-colordot-width: 60px;
-@lime-keyguide-colordot-width-large: calc(@lime-keyguide-colordot-width * 1.2);
+@lime-keyguide-colordot-width: var(--semantic-size-icon-xs3);
 @lime-keyguide-colordot-border-radius: var(--semantic-radius-full);
 @lime-keyguide-font-weight: var(--semantic-typography-body-60-regular-font-weight);
 @lime-keyguide-icon-border-radius: var(--semantic-radius-container);
@@ -934,8 +918,7 @@
 // ---------------------------------------
 @lime-mediaplayer-button-border-radius: 96px;
 @lime-mediaplayer-button-height: 180px;
-@lime-mediaplayer-button-icon-size: 108px;
-@lime-mediaplayer-button-icon-size-large: 130px;
+@lime-mediaplayer-button-icon-size: var(--semantic-size-icon-xl4);
 @lime-mediaplayer-button-padding: var(--semantic-spacing-content-padding-m);
 @lime-mediaplayer-controls-actionguide-height: 168px;
 @lime-mediaplayer-controls-actionguide-padding-bottom: 0;
@@ -1020,8 +1003,7 @@
 // PopupTabLayout
 // ---------------------------------------
 @lime-popuptablayout-margin: var(--primitive-spacing-60) auto var(--primitive-spacing-132) var(--primitive-spacing-60);
-@lime-popuptablayout-tab-icon-size: var(--semantic-size-icon-xl);
-@lime-popuptablayout-tab-icon-size-large: ~"calc(@{lime-popuptablayout-tab-icon-size} * 1.2)";
+@lime-popuptablayout-tab-icon-size: var(--semantic-size-icon-xl2);
 @lime-popuptablayout-tabs-border-radius: var(--semantic-radius-container);
 @lime-popuptablayout-tabs-content-spacing: var(--semantic-spacing-gap-xl);
 @lime-popuptablayout-content-border-radius: var(--semantic-radius-overlay);
@@ -1175,27 +1157,20 @@
 @lime-steps-step-current-opacity: 1;
 @lime-steps-step-future-opacity: 1;
 @lime-steps-step-highlight-current-only-future-opacity: 1;
-@lime-steps-pageindicator-size: 18px;
-@lime-steps-pageindicator-size-large: calc(@lime-steps-pageindicator-size * 1.2);
+@lime-steps-pageindicator-size: var(--semantic-size-icon-xs7);
 @lime-steps-pageindicator-border-radius: var(--semantic-radius-full);
-@lime-steps-pageindicator-current-size: 24px;
-@lime-steps-pageindicator-current-size-large: calc(@lime-steps-pageindicator-current-size * 1.2);
+@lime-steps-pageindicator-current-size: var(--semantic-size-icon-xs5);
 @lime-steps-highlight-current-only-gap: var(--semantic-spacing-gap-m);
 @lime-steps-highlight-current-only-margin-top: var(--semantic-spacing-gap-l);
 
 // Switch
 // ---------------------------------------
 @lime-switch-border-radius: var(--semantic-radius-full);
-@lime-switch-height: 60px;
-@lime-switch-width: 120px;
-@lime-switch-icon-height: 48px;
-@lime-switch-icon-height-large: 57px;
+@lime-switch-height: var(--semantic-size-switch-track-height);
+@lime-switch-width: var(--semantic-size-switch-track-width);
+@lime-switch-icon-height: var(--semantic-size-switch-knob-width);
 @lime-switch-icon-line-height: @lime-switch-height;
-@lime-switch-icon-line-height-large: @lime-switch-height-large;
-@lime-switch-height-large: 72px;
-@lime-switch-width-large: 144px;
-@lime-switch-icon-top: ((@lime-switch-height - @lime-switch-icon-height) / 2);
-@lime-switch-icon-top-large: ((@lime-switch-height-large - @lime-switch-icon-height-large) / 2);
+@lime-switch-icon-top: ~"calc((@{lime-switch-height} - @{lime-switch-icon-height}) / 2)";
 @lime-switch-spottable-margin: @lime-component-spacing;
 @lime-switch-spottable-border-radius: var(--primitive-radius-24);
 @lime-switch-spottable-position: ~"calc(@{lime-component-spacing} * -1)"; // These correlate with the numbers from 'margin" above
@@ -1271,7 +1246,6 @@
 @lime-video-slider-tooltip-thumbnail-height: 240px;
 @lime-video-slider-tooltip-deactivated-thumbnail-opacity: 0.5;
 @lime-video-feedback-icon-font-size:               1.25em;
-@lime-video-feedback-icon-font-size-large:         1.5em;
 @lime-video-feedback-mini-font-size:               var(--semantic-typography-body-66-regular-font-size);
 @lime-video-feedback-mini-font-weight:             var(--semantic-typography-body-66-regular-font-weight);
 @lime-video-feedback-mini-padding:                 var(--primitive-spacing-18) var(--primitive-spacing-60);

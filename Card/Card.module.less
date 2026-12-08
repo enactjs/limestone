@@ -258,10 +258,10 @@
 			}
 
 			.imageIcon {
-				font-size: @lime-card-selection-icon-size;
-				line-height: @lime-card-selection-icon-size;
-				width: @lime-card-selection-icon-size;
-				height: @lime-card-selection-icon-size;
+				font-size: @lime-card-vertical-centered-title-image-icon-size;
+				line-height: @lime-card-vertical-centered-title-image-icon-size;
+				width: @lime-card-vertical-centered-title-image-icon-size;
+				height: @lime-card-vertical-centered-title-image-icon-size;
 			}
 		}
 
@@ -434,19 +434,6 @@
 			});
 		}
 	}
-
-	.lime-custom-text({
-		.selectionContainer .selectionIcon {
-			--icon-size: @lime-card-selection-icon-size-large;
-		}
-
-		&:is(.isCheckIcon) .selectionContainer .selectionIcon {
-			--icon-size: @lime-card-selection-check-icon-size-large;
-			width: @lime-card-selection-check-icon-container-large;
-			height: @lime-card-selection-check-icon-container-large;
-			line-height: @lime-card-selection-check-icon-line-height-large;
-		}
-	});
 
 	// Skin colors
 	.applySkins({
