@@ -194,14 +194,6 @@
 		@lrules();
 	}
 }
-// 2 args: Generic rule applicator, accepts 2 entire rule-sets to add both latin and non-latin for large text mode
-.lime-custom-text(@lrules; @nlrules) when (isruleset(@lrules)) and (isruleset(@nlrules)) {
-	.lime-custom-text(@lrules);
-
-	.enact-locale(non-latin, {
-		.lime-custom-text(@nlrules);
-	});
-}
 
 .lime-font-number() {
 	// content: "Applying .lime-font-number";
