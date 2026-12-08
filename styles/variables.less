@@ -1017,7 +1017,7 @@
 @lime-progressbar-margin: var(--semantic-spacing-gap-m) 0;
 @lime-progressbar-vertical-min-height: 240px;
 @lime-progressbar-radial-size: 68px;
-@lime-progressbar-radial-thickness: 6px;
+@lime-progressbar-radial-thickness: var(--semantic-size-progress-bar-radial-thickness);
 @lime-progressbar-anchor-width: 6px;
 @lime-progressbar-anchor-height: 48px;
 @lime-progressbar-tooltip-offset: var(--primitive-spacing-12);
@@ -1073,8 +1073,8 @@
 @lime-scrollbar-thumb-focus-left: -9px;
 @lime-scrollbar-thumb-focus-border-radius: var(--semantic-radius-full);
 @lime-scrollbar-thumb-focus-box-shadow: 0 6px 18px;
-@lime-scrollbar-thumb-focus-direction-indicator-width: 18px;
-@lime-scrollbar-thumb-focus-direction-indicator-height: 12px;
+@lime-scrollbar-thumb-focus-direction-indicator-width: var(--semantic-size-scrollbar-direction-indicator-width);
+@lime-scrollbar-thumb-focus-direction-indicator-height: var(--semantic-size-scrollbar-direction-indicator-height);
 @lime-scrollbar-thumb-focus-direction-indicator-top: 9px;
 @lime-scrollbar-thumb-focus-direction-indicator-left: var(--primitive-spacing-6);
 
@@ -1225,8 +1225,8 @@
 // ---------------------------------------
 @lime-video-back-button-left:                      var(--primitive-spacing-132);
 @lime-video-back-button-top:                       var(--primitive-spacing-102);
-@lime-video-slider-tooltip-arrow-border-left-right: 18px;
-@lime-video-slider-tooltip-arrow-border-top:       24px;
+@lime-video-slider-tooltip-arrow-border-left-right: var(--semantic-size-video-player-tooltip-arrow-half-width);
+@lime-video-slider-tooltip-arrow-border-top:       var(--semantic-size-video-player-tooltip-arrow-height);
 @lime-video-slider-tooltip-content-padding:        0 var(--semantic-spacing-content-padding-m);
 @lime-video-slider-tooltip-position-bottom:        var(--primitive-spacing-42);
 @lime-video-slider-tooltip-shift-position-bottom:  ~"calc(@{lime-video-slider-tooltip-position-bottom} + @{lime-video-slider-tooltip-arrow-border-top})";
