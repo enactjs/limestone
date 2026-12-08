@@ -308,7 +308,7 @@ describe('Panel Specs', () => {
 	});
 
 	describe('scroll reset', () => {
-		const renderScrolledPanel = (handleScroll) => {
+		const setupScrolledPanel = (handleScroll) => {
 			render(
 				<PanelBase data-testid="panel" onScroll={handleScroll}>
 					<div data-testid="child" />
@@ -324,7 +324,7 @@ describe('Panel Specs', () => {
 
 		test('should reset the scroll position when the panel itself scrolls', () => {
 			const handleScroll = jest.fn();
-			const panel = renderScrolledPanel(handleScroll);
+			const panel = setupScrolledPanel(handleScroll);
 
 			fireEvent.scroll(panel);
 
@@ -334,7 +334,7 @@ describe('Panel Specs', () => {
 		});
 
 		test('should not reset the scroll position when a descendant scrolls', () => {
-			const panel = renderScrolledPanel();
+			const panel = setupScrolledPanel();
 			const child = screen.getByTestId('child');
 			child.scrollTop = 30;
 
