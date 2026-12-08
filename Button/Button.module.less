@@ -18,23 +18,6 @@
 	vertical-align: middle;
 	--button-height: $height;
 
-	.lime-custom-text({
-		&.red,
-		&.green,
-		&.yellow,
-		&.blue {
-			.client::before {
-				bottom: @lime-button-colordot-bottom;
-				height: @lime-button-colordot-height-font-size-large;
-			}
-
-			&:not(.minWidth) .client::before {
-				width: @lime-button-icon-only-colordot-width;
-				height: @lime-button-icon-only-colordot-height;
-			}
-		}
-	});
-
 	&.focusStatic {
 		/* Defined to prevent global export */
 	}
@@ -94,13 +77,6 @@
 				width: @lime-button-icon-only-colordot-width;
 				height: @lime-button-icon-only-colordot-height;
 			}
-
-			.lime-custom-text({
-				.client::before {
-					width: @lime-button-icon-only-colordot-width;
-					height: @lime-button-icon-only-colordot-height;
-				}
-			});
 		}
 
 		// Standard Button Scenario
@@ -200,13 +176,6 @@
 					width: @lime-button-icon-only-colordot-width;
 					height: @lime-button-icon-only-colordot-height;
 				}
-
-				.lime-custom-text({
-					.client::before {
-						width: @lime-button-icon-only-colordot-width;
-						height: @lime-button-icon-only-colordot-height;
-					}
-				});
 			}
 
 			// Standard Button Scenario
@@ -232,23 +201,6 @@
 				}
 			}
 		}
-
-		.lime-custom-text({
-			&.red,
-			&.green,
-			&.yellow,
-			&.blue {
-				.client::before {
-					width: @lime-button-small-colordot-width-font-size-large;
-					height: @lime-button-small-colordot-height-font-size-large;
-				}
-
-				&:not(.minWidth) .client::before {
-					width: @lime-button-icon-only-colordot-width;
-					height: @lime-button-icon-only-colordot-height;
-				}
-			}
-		});
 	}
 
 	// IconButton rules
