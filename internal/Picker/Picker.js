@@ -620,7 +620,6 @@ const PickerBase = (props) => {
 					aria-hidden
 					arranger={arranger}
 					className={css.viewManager}
-					duration={100}
 					index={index}
 					noAnimation={noAnimation}
 					reverseTransition={reverseTransition.current}
