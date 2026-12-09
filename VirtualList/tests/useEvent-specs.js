@@ -233,6 +233,51 @@ describe('VirtualList useEvent', () => {
 		}
 	});
 
+	test('should not leave a document keydown listener after unmounting during a page scroll', () => {
+		const spy = jest.fn();
+		const scrollToFn = global.Element.prototype.scrollTo;
+		global.Element.prototype.scrollTo = spy;
+		let unmount;
+
+		try {
+			({unmount} = render(
+				<VirtualList
+					clientSize={clientSize}
+					dataSize={dataSize}
+					itemRenderer={renderItem}
+					itemSize={itemSize}
+				/>
+			));
+
+			const list = screen.getByRole('list');
+			const item9 = list.children.item(9).children.item(0);
+			const item10 = list.children.item(10).children.item(0);
+
+			focus(item9);
+			pressDownKey(item9);
+			pressPageDownKey(item10);
+
+			// The mocked scroll never finishes, so the list unmounts while the page-key listener is still on document.
+			expect(spy).toHaveBeenCalled();
+		} finally {
+			if (unmount) {
+				unmount();
+			}
+			global.Element.prototype.scrollTo = scrollToFn;
+		}
+
+		// A leftover capture listener calls stopPropagation() before the event reaches body.
+		const handleKeyDown = jest.fn();
+		document.body.addEventListener('keydown', handleKeyDown);
+
+		try {
+			fireEvent.keyDown(document.body, {keyCode: 40});
+			expect(handleKeyDown).toHaveBeenCalled();
+		} finally {
+			document.body.removeEventListener('keydown', handleKeyDown);
+		}
+	});
+
 	describe('wrap', () => {
 		let focusSpy;
 

@@ -114,7 +114,7 @@ const useSpottable = (props, instances) => {
 		}
 
 		if (bool) {
-			// A page-key scroll disables the container only while it is mounted.
+			// Only a mounted list can be disabled; a scroll that ends after unmount has nothing to disable.
 			if (scrollContainerRef.current) {
 				addGlobalKeyDownEventListener(handleGlobalKeyDown);
 			}

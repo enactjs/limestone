@@ -3,6 +3,7 @@ import Spotlight from '@enact/spotlight';
 import {act, render, fireEvent, screen} from '@testing-library/react';
 import {Profiler} from 'react';
 
+import Item from '../../Item';
 import Scroller from '../Scroller';
 
 const focus = (elm) => fireEvent.focus(elm);
@@ -14,6 +15,7 @@ const keyDownUp = (keyCode) => (elm) => {
 
 const pressEnterKey = keyDownUp(14);
 const pressDownKey = keyDownUp(40);
+const pressPageDownKey = keyDownUp(34);
 
 describe('Scroller', () => {
 	let contents;
@@ -352,5 +354,71 @@ describe('Scroller', () => {
 			pointerSpy.mockRestore();
 			global.Element.prototype.scrollTo = scrollToFn;
 		});
+	});
+
+	test('should remove the document keydown listener when unmounted during a page scroll', () => {
+		const scrollToFn = global.Element.prototype.scrollTo;
+		global.Element.prototype.scrollTo = jest.fn();
+		const currentSpy = jest.spyOn(Spotlight, 'getCurrent');
+
+		const added = [];
+		const originalAdd = document.addEventListener;
+		const originalRemove = document.removeEventListener;
+		const isCapture = (options) => options === true || (options && options.capture);
+
+		document.addEventListener = function (type, listener, options) {
+			if (type === 'keydown' && isCapture(options)) {
+				added.push(listener);
+			}
+			return originalAdd.call(this, type, listener, options);
+		};
+		document.removeEventListener = function (type, listener, options) {
+			if (type === 'keydown' && isCapture(options)) {
+				const index = added.indexOf(listener);
+				if (index !== -1) {
+					added.splice(index, 1);
+				}
+			}
+			return originalRemove.call(this, type, listener, options);
+		};
+
+		const pageContents = (
+			<>
+				<Item>Account 0</Item>
+				<div style={{height: '2000px'}} />
+			</>
+		);
+		let unmount;
+		let rerender;
+		let pageListeners = [];
+
+		try {
+			({rerender, unmount} = render(<Scroller>{pageContents}</Scroller>));
+
+			const content = document.querySelector('[id^="scroller_"][id$="_content"]');
+			Object.defineProperty(content, 'clientHeight', {configurable: true, value: 100});
+			Object.defineProperty(content, 'scrollHeight', {configurable: true, value: 2000});
+			rerender(<Scroller>{pageContents}</Scroller>);
+
+			const item = screen.getByText('Account 0').closest('.spottable');
+			currentSpy.mockReturnValue(item);
+
+			const before = added.length;
+			pressPageDownKey(item);
+			pageListeners = added.slice(before);
+
+			// The mocked scroll never finishes, so the page-scroll listener is still installed.
+			expect(pageListeners.length).toBeGreaterThan(0);
+		} finally {
+			if (unmount) {
+				unmount();
+			}
+			currentSpy.mockRestore();
+			document.addEventListener = originalAdd;
+			document.removeEventListener = originalRemove;
+			global.Element.prototype.scrollTo = scrollToFn;
+		}
+
+		expect(pageListeners.every((listener) => !added.includes(listener))).toBe(true);
 	});
 });
