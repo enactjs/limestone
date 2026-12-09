@@ -390,7 +390,7 @@ describe('Scroller', () => {
 		);
 		let unmount;
 		let rerender;
-		let pageListeners = [];
+		let pageListeners;
 
 		try {
 			({rerender, unmount} = render(<Scroller>{pageContents}</Scroller>));
