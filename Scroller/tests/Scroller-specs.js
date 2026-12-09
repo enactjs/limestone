@@ -360,27 +360,10 @@ describe('Scroller', () => {
 		const scrollToFn = global.Element.prototype.scrollTo;
 		global.Element.prototype.scrollTo = jest.fn();
 		const currentSpy = jest.spyOn(Spotlight, 'getCurrent');
-
-		const added = [];
-		const originalAdd = document.addEventListener;
-		const originalRemove = document.removeEventListener;
-		const isCapture = (options) => options === true || (options && options.capture);
-
-		document.addEventListener = function (type, listener, options) {
-			if (type === 'keydown' && isCapture(options)) {
-				added.push(listener);
-			}
-			return originalAdd.call(this, type, listener, options);
-		};
-		document.removeEventListener = function (type, listener, options) {
-			if (type === 'keydown' && isCapture(options)) {
-				const index = added.indexOf(listener);
-				if (index !== -1) {
-					added.splice(index, 1);
-				}
-			}
-			return originalRemove.call(this, type, listener, options);
-		};
+		const addSpy = jest.spyOn(document, 'addEventListener');
+		const removeSpy = jest.spyOn(document, 'removeEventListener');
+		const isCaptureKeyDown = ([type, , options]) => type === 'keydown' && (options === true || options?.capture);
+		const captureKeyDownListeners = (calls) => calls.filter(isCaptureKeyDown).map(([, listener]) => listener);
 
 		const pageContents = (
 			<>
@@ -391,6 +374,7 @@ describe('Scroller', () => {
 		let unmount;
 		let rerender;
 		let pageListeners;
+		let removedListeners;
 
 		try {
 			({rerender, unmount} = render(<Scroller>{pageContents}</Scroller>));
@@ -403,9 +387,9 @@ describe('Scroller', () => {
 			const item = screen.getByText('Account 0').closest('.spottable');
 			currentSpy.mockReturnValue(item);
 
-			const before = added.length;
+			const before = addSpy.mock.calls.length;
 			pressPageDownKey(item);
-			pageListeners = added.slice(before);
+			pageListeners = captureKeyDownListeners(addSpy.mock.calls.slice(before));
 
 			// The mocked scroll never finishes, so the page-scroll listener is still installed.
 			expect(pageListeners.length).toBeGreaterThan(0);
@@ -413,12 +397,13 @@ describe('Scroller', () => {
 			if (unmount) {
 				unmount();
 			}
+			removedListeners = captureKeyDownListeners(removeSpy.mock.calls);
 			currentSpy.mockRestore();
-			document.addEventListener = originalAdd;
-			document.removeEventListener = originalRemove;
+			addSpy.mockRestore();
+			removeSpy.mockRestore();
 			global.Element.prototype.scrollTo = scrollToFn;
 		}
 
-		expect(pageListeners.every((listener) => !added.includes(listener))).toBe(true);
+		expect(pageListeners.every((listener) => removedListeners.includes(listener))).toBe(true);
 	});
 });
