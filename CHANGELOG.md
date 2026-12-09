@@ -9,6 +9,9 @@ The following is a curated list of changes in the Enact limestone module, newest
 - `limestone/Icon` `files` icon shape
 
 ### Fixed
+
+- `limestone/Scroller` to remove its document keydown listener when unmounted while a page-key or wheel scroll is in progress
+- `limestone/VirtualList` and `limestone/VirtualList.VirtualGridList` to not block key input after being unmounted while a page-key or wheel scroll is in progress
 - `limestone/MediaOverlay` to keep its size when `source` changes instead of shifting to a fallback size while the new media loads
 - `limestone/Scroller` and `limestone/VirtualList` to allow pointer focus on mouse down while scrolling by wheel or flick when `scrollMode` is `native`, and to prevent the default mouse down action when `spotlightDisabled` is set
 
