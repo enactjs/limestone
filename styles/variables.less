@@ -785,7 +785,7 @@
 @lime-portrait-input-fullscreen-padding-top: .extract(@lime-popup-padding, top)[];
 @lime-portrait-input-fullscreen-padding-right: .extract(@lime-popup-padding, right)[];
 @lime-portrait-input-fullscreen-padding-left: .extract(@lime-popup-padding, left)[];
-@lime-portrait-input-fullscreen-padding: ~"calc(var(--primitive-spacing-96) - @{lime-portrait-input-fullscreen-padding-top})" ~"calc(var(--primitive-spacing-132) - @{lime-portrait-input-fullscreen-padding-right})" 0 ~"calc(var(--primitive-spacing-132) - @{lime-portrait-input-fullscreen-padding-left})";
+@lime-portrait-input-fullscreen-padding: ~"calc(var(--primitive-spacing-96) - @{lime-portrait-input-fullscreen-padding-top})" ~"calc(var(--semantic-spacing-inset-panel) - @{lime-portrait-input-fullscreen-padding-right})" 0 ~"calc(var(--semantic-spacing-inset-panel) - @{lime-portrait-input-fullscreen-padding-left})";
 @lime-input-fullscreen-title-height: 228px;
 @lime-input-fullscreen-vkb-height: 876px;
 @lime-input-fullscreen-footer-height: 240px;
@@ -1177,7 +1177,7 @@
 @lime-tablayout-collapse-duration: 250ms;
 @lime-tablayout-vertical-content-margin-top: 0;
 @lime-tablayout-horizontal-content-margin-top: var(--primitive-spacing-96);
-@lime-tablayout-horizontal-scrollable-tabs-padding: 0 var(--primitive-spacing-132);
+@lime-tablayout-horizontal-scrollable-tabs-padding: 0 var(--semantic-spacing-inset-panel);
 @lime-tablayout-horizontal-tabs-padding: var(--semantic-spacing-content-padding-s);
 @lime-tablayout-horizontal-tabs-spacing: var(--semantic-spacing-gap-xl2);
 @lime-tablayout-vertical-tabs-padding: var(--semantic-spacing-content-padding-m);
@@ -1273,6 +1273,6 @@
 @lime-wizardpanels-steps-margin-top: ~"calc(var(--primitive-spacing-84) * -1)"; // The negative value (-84px = steps height (60px) + additional spacing between the title and steps (24px)), ensures the steps component doesn't affect the padding between title and top of the container
 @lime-wizardpanels-content-margin-left: .extract(@lime-panel-body-padding, left)[];
 @lime-wizardpanels-content-margin: var(--primitive-spacing-60) ~"calc(324px - @{lime-wizardpanels-content-margin-left})";
-@lime-wizardpanels-footer-margin: 0 0 var(--primitive-spacing-132) 0;
+@lime-wizardpanels-footer-margin: 0 0 var(--semantic-spacing-inset-panel) 0;
 @lime-wizardpanels-motion-distance: 4000px;
 @lime-wizardpanels-button-icon-text-gap: var(--semantic-spacing-gap-xl);
