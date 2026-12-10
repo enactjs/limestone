@@ -195,7 +195,6 @@ const ChipBase = (props) => {
 				onClick={onClick}
 				ref={chipRef}
 				role="checkbox"
-				roundBorder
 			>
 				{multiline ? <div className={css.multiline}>{children}</div> : children}
 			</Button>
