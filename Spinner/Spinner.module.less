@@ -35,7 +35,7 @@
 
 	.bg {
 		position: relative;
-		border-radius: 999px;
+		border-radius: @lime-spinner-border-radius;
 		width: @lime-spinner-size;
 		height: @lime-spinner-size;
 		padding: @lime-spinner-line-margin;
@@ -48,7 +48,7 @@
 		height: @lime-spinner-size;
 		position: relative;
 		background-size: cover;
-		border-radius: 999px;
+		border-radius: @lime-spinner-border-radius;
 		overflow: hidden;
 		margin: 0 auto;
 		-webkit-mask-image: radial-gradient(transparent (@lime-spinner-size / 2 - @lime-spinner-line-width - 1px), black (@lime-spinner-size / 2 - @lime-spinner-line-width)); // These colors control masking, not visible colors
