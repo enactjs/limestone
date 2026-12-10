@@ -446,7 +446,7 @@
 @lime-card-score-min-height: var(--primitive-spacing-108);
 @lime-card-duration-line-height: var(--semantic-typography-body-48-semibold-line-height);
 @lime-card-duration-padding: var(--primitive-spacing-6) var(--primitive-spacing-12);
-@lime-card-label-container-spacing: var(--primitive-spacing-12);
+@lime-card-label-container-spacing: var(--semantic-spacing-gap-s2);
 @lime-card-label-icon-margin: var(--primitive-spacing-6);
 @lime-card-label-line-height: var(--semantic-typography-body-48-regular-line-height);
 @lime-card-score-line-height: var(--semantic-typography-body-60-semibold-line-height);
@@ -455,7 +455,7 @@
 @lime-card-split-caption-lower-label-padding: var(--primitive-spacing-18);
 @lime-card-vertical-captions-padding: var(--semantic-spacing-content-padding-m) 0;
 @lime-card-vertical-captions-overflow-width: 1140px;
-@lime-card-vertical-captions-gap: var(--primitive-spacing-48);
+@lime-card-vertical-captions-gap: var(--semantic-spacing-gap-xl2);
 @lime-card-vertical-captions-centered-title-gap: var(--semantic-spacing-gap-m);
 @lime-card-vertical-duration-spacing: var(--semantic-spacing-gap-m);
 @lime-card-vertical-progress-spacing: var(--primitive-spacing-48);
@@ -490,7 +490,7 @@
 @lime-chip-margin: 0;
 @lime-chip-padding-icon-left: var(--semantic-spacing-content-padding-m);
 @lime-chip-border-radius: var(--semantic-radius-container);
-@lime-chip-button-spacing: var(--primitive-spacing-12);
+@lime-chip-button-spacing: var(--semantic-spacing-gap-s2);
 @lime-chip-line-height: var(--semantic-typography-body-54-semibold-line-height);
 @lime-chip-font-size: var(--semantic-typography-body-54-semibold-font-size);
 @lime-chip-min-width: 108px;
@@ -649,8 +649,8 @@
 @lime-header-compact-titles-row-padding: 0 0 #guide.header[compact-subtitle-height];
 @lime-header-compact-subtitle-padding: 0;
 @lime-header-compact-subtitle-margin-top: (#guide.header[compact-subtitle-height] - #guide.header[compact-subtitle-line-height]);
-@lime-header-compact-slotbefore-margin-end: var(--primitive-spacing-12);
-@lime-header-compact-slotafter-margin-start: var(--primitive-spacing-12);
+@lime-header-compact-slotbefore-margin-end: var(--semantic-spacing-gap-s2);
+@lime-header-compact-slotafter-margin-start: var(--semantic-spacing-gap-s2);
 @lime-header-mini-margin: #guide.header[mini-margin];
 @lime-header-mini-padding:
 	(
@@ -672,8 +672,8 @@
 	)
 	.extract(#guide.header[mini-padding], left)[];
 @lime-header-mini-title-line-height: @lime-header-compact-title-line-height;
-@lime-header-mini-slotbefore-margin-end: var(--primitive-spacing-12);
-@lime-header-mini-slotafter-margin-start: var(--primitive-spacing-12);
+@lime-header-mini-slotbefore-margin-end: var(--semantic-spacing-gap-s2);
+@lime-header-mini-slotafter-margin-start: var(--semantic-spacing-gap-s2);
 @lime-header-wizard-nosubtitle-padding-bottom: ~"calc(@{lime-header-subtitle-height} + var(--primitive-spacing-6))";
 @lime-header-wizard-margin: 0;
 @lime-header-wizard-padding:
@@ -755,7 +755,7 @@
 @lime-imageitem-horizontal-padding: var(--primitive-spacing-30);
 @lime-imageitem-horizontal-image-width: var(--semantic-size-thumbnail-m);
 @lime-imageitem-horizontal-image-height: @lime-imageitem-horizontal-image-width;
-@lime-imageitem-horizontal-image-margin: var(--primitive-spacing-48);
+@lime-imageitem-horizontal-image-margin: var(--semantic-spacing-gap-xl2);
 @lime-imageitem-horizontal-wideimage-padding: var(--semantic-spacing-content-padding-l);
 @lime-imageitem-horizontal-wideimage-image-width: 426px;
 @lime-imageitem-horizontal-wideimage-image-height: 240px;
@@ -862,8 +862,8 @@
 @lime-item-withlabel-padding: var(--semantic-spacing-content-padding-l) var(--semantic-spacing-content-padding-l);
 @lime-item-inline-max-width: 480px;
 @lime-item-border-radius: var(--semantic-radius-button);
-@lime-item-slotafter-spacing: var(--primitive-spacing-48);
-@lime-item-slotbefore-spacing: var(--primitive-spacing-48);
+@lime-item-slotafter-spacing: var(--semantic-spacing-gap-xl2);
+@lime-item-slotbefore-spacing: var(--semantic-spacing-gap-xl2);
 @lime-item-margin: 0 @lime-component-spacing @lime-component-spacing-bottom @lime-component-spacing;
 @lime-item-padding: var(--semantic-spacing-content-padding-m) var(--semantic-spacing-content-padding-l);
 @lime-item-small-height: 126px;
@@ -878,7 +878,7 @@
 @lime-keyguide-colordot-border-radius: var(--semantic-radius-full);
 @lime-keyguide-font-weight: var(--semantic-typography-body-60-regular-font-weight);
 @lime-keyguide-icon-border-radius: var(--semantic-radius-container);
-@lime-keyguide-icon-icon-margin-right: var(--primitive-spacing-48);
+@lime-keyguide-icon-icon-margin-right: var(--semantic-spacing-gap-xl2);
 @lime-keyguide-icon-gap: var(--primitive-spacing-42);
 @lime-keyguide-icon-padding: var(--semantic-spacing-content-padding-l);
 @lime-keyguide-icon-position-bottom: var(--primitive-spacing-120);
@@ -891,7 +891,7 @@
 @lime-keyguide-image-item-width: 856px;
 @lime-keyguide-image-image-width: var(--semantic-size-thumbnail-m);
 @lime-keyguide-image-image-height: var(--semantic-size-thumbnail-m);
-@lime-keyguide-image-image-margin-right: var(--primitive-spacing-48);
+@lime-keyguide-image-image-margin-right: var(--semantic-spacing-gap-xl2);
 @lime-keyguide-arrow-border-width: 30px;
 
 // MediaOverlay
@@ -1039,7 +1039,7 @@
 	)[@result]
 ) + 10px;
 @lime-quickguidepanels-close-button-margin-end: 150px;
-@lime-quickguidepanels-navigation-button-margin: 0 var(--primitive-spacing-12);
+@lime-quickguidepanels-navigation-button-margin: 0 var(--semantic-spacing-gap-s2);
 @lime-quickguidepanels-steps-margin-top: var(--primitive-spacing-90);
 @lime-quickguidepanels-steps-min-height: 48px;
 
@@ -1179,7 +1179,7 @@
 @lime-tablayout-horizontal-content-margin-top: var(--primitive-spacing-96);
 @lime-tablayout-horizontal-scrollable-tabs-padding: 0 var(--primitive-spacing-132);
 @lime-tablayout-horizontal-tabs-padding: var(--semantic-spacing-content-padding-s);
-@lime-tablayout-horizontal-tabs-spacing: var(--primitive-spacing-48);
+@lime-tablayout-horizontal-tabs-spacing: var(--semantic-spacing-gap-xl2);
 @lime-tablayout-vertical-tabs-padding: var(--semantic-spacing-content-padding-m);
 @lime-tablayout-vertical-tabs-spacing: @lime-tablayout-vertical-tabs-padding;
 @lime-tablayout-tab-vertical-button-height: var(--semantic-size-control-min-height-l);
