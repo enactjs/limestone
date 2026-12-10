@@ -274,12 +274,14 @@ Global Motion Mixins
 .lime-exit-large-low-motion(@translateX-to: 0, @translateY-to: 0) { .lime-exit-slow-motion(@translateX-to, @translateY-to); }
 
 /* carousel-in */
+// The fast carousel motion (Picker family) is a plain slide without a fade: the entering view is
+// opaque from the start and the leaving view only turns transparent once it has slid out.
 .lime-carousel-in-fast-motion(@translateX-to: 0, @translateY-to: 0) {
 	transform: translate(@translateX-to, @translateY-to);
 	opacity: 1;
 	transition:
-		transform 470ms var(--lime-motion-30-delay) var(--lime-EO-motion-easing-function),
-		opacity 380ms var(--lime-motion-120-delay) var(--lime-EO-motion-easing-function);
+		transform var(--lime-motion-short2-duration) 0ms var(--lime-Linear-motion-easing-function),
+		opacity 0ms 0ms var(--lime-Linear-motion-easing-function);
 }
 .lime-carousel-in-default-motion(@translateX-to: 0, @translateY-to: 0) {
 	transform: translate(@translateX-to, @translateY-to);
@@ -315,8 +317,8 @@ Global Motion Mixins
 	transform: translate(@translateX-to, @translateY-to);
 	opacity: 0;
 	transition:
-		transform var(--lime-motion-long2-duration) 0ms var(--lime-EIO-motion-easing-function),
-		opacity var(--lime-motion-medium1-duration) 0ms var(--lime-EIO-motion-easing-function);
+		transform var(--lime-motion-short2-duration) 0ms var(--lime-Linear-motion-easing-function),
+		opacity 0ms var(--lime-motion-short2-duration) var(--lime-Linear-motion-easing-function);
 }
 .lime-carousel-out-default-motion(@translateX-to: 0, @translateY-to: 0) {
 	transform: translate(@translateX-to, @translateY-to);

@@ -46,7 +46,7 @@ describe('Picker Arrangers Specs', () => {
 	});
 
 	describe('without view motions', () => {
-		test('should slide and fade in the entering view with the default enter timing', () => {
+		test('should slide in the entering view with the default enter timing', () => {
 			const node = createNode();
 
 			FastHorizontalCarouselArranger.enter({node, reverse: false});
@@ -54,12 +54,12 @@ describe('Picker Arrangers Specs', () => {
 			const {position, opacity} = getAnimations(node);
 
 			expect(position.keyframes).toEqual([{transform: 'translateX(270px)'}, {transform: 'translateX(0)'}]);
-			expect(position.options).toMatchObject({duration: 470, delay: 30, easing: 'ease-out'});
+			expect(position.options).toMatchObject({duration: 100, delay: 0, easing: 'linear'});
 			expect(opacity.keyframes).toEqual([{opacity: 0}, {opacity: 1}]);
-			expect(opacity.options).toMatchObject({duration: 380, delay: 120, easing: 'ease-out'});
+			expect(opacity.options).toMatchObject({duration: 0, delay: 0, easing: 'linear'});
 		});
 
-		test('should slide and fade out the leaving view with the default exit timing', () => {
+		test('should slide out the leaving view with the default exit timing', () => {
 			const node = createNode();
 
 			FastHorizontalCarouselArranger.leave({node, reverse: false});
@@ -67,9 +67,9 @@ describe('Picker Arrangers Specs', () => {
 			const {position, opacity} = getAnimations(node);
 
 			expect(position.keyframes).toEqual([{transform: 'translateX(-270px)'}]);
-			expect(position.options).toMatchObject({duration: 500, delay: 0, easing: 'ease-in-out'});
+			expect(position.options).toMatchObject({duration: 100, delay: 0, easing: 'linear'});
 			expect(opacity.keyframes).toEqual([{opacity: 0}]);
-			expect(opacity.options).toMatchObject({duration: 250, delay: 0, easing: 'ease-in-out'});
+			expect(opacity.options).toMatchObject({duration: 0, delay: 100, easing: 'linear'});
 		});
 	});
 
@@ -130,7 +130,7 @@ describe('Picker Arrangers Specs', () => {
 			const {position, opacity} = getAnimations(node);
 
 			expect(position.options).toMatchObject({duration: 600, delay: 10, easing: EO});
-			expect(opacity.options).toMatchObject({duration: 380, delay: 120, easing: 'ease-out'});
+			expect(opacity.options).toMatchObject({duration: 0, delay: 0, easing: 'linear'});
 		});
 
 		test('should keep the translation distance of the arranger when no distance is set', () => {
