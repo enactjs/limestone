@@ -135,14 +135,19 @@ const useSpottable = (props, instances) => {
 	const setContainerDisabled = useCallback(function self (bool) {
 		if (scrollContainerRef.current) {
 			scrollContainerRef.current.dataset.spotlightContainerDisabled = bool;
+		}
 
-			if (bool) {
+		if (bool) {
+			// Only a mounted scroller can be disabled; a scroll that ends after unmount has nothing to disable.
+			if (scrollContainerRef.current) {
 				addGlobalKeyDownEventListener(() => {
 					self(false);
 				});
-			} else {
-				removeGlobalKeyDownEventListener();
 			}
+		} else {
+			// Unmount clears the container ref before this effect cleanup runs, but the
+			// document capture listener must still be removed.
+			removeGlobalKeyDownEventListener();
 		}
 	}, [addGlobalKeyDownEventListener, removeGlobalKeyDownEventListener, scrollContainerRef]);
 
