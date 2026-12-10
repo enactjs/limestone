@@ -801,12 +801,12 @@
 @lime-input-fullscreen-numberfield-margin: auto;
 @lime-input-fullscreen-numberfield-padding: 0 var(--semantic-spacing-content-padding-l);
 @lime-input-fullscreen-numberfield-letter-spacing: var(--semantic-spacing-gap-l);
-@lime-input-fullscreen-keypad-margin: var(--primitive-spacing-132) auto 0 auto;
+@lime-input-fullscreen-keypad-margin: @lime-input-keypad-margin-top auto 0 auto;
 @lime-input-fullscreen-buttonarea-margin: 0;
 @lime-input-fullscreen-invalid-tooltip-width: 3240px;
 @lime-input-fullscreen-back-button-top: var(--semantic-spacing-back-button-top);
 @lime-input-fullscreen-back-button-start: var(--semantic-spacing-inset-panel);
-@lime-portrait-input-fullscreen-keypad-margin: var(--primitive-spacing-132) auto 0 auto;
+@lime-portrait-input-fullscreen-keypad-margin: @lime-input-keypad-margin-top auto 0 auto;
 @lime-portrait-input-fullscreen-number-inputarea-margin: var(--primitive-spacing-96) 0 0 0;
 @lime-input-overlay-body-padding: var(--primitive-spacing-84) var(--primitive-spacing-60);
 @lime-input-overlay-border-radius: var(--semantic-radius-popup);
@@ -821,7 +821,7 @@
 @lime-input-overlay-numberfield-padding: 0 var(--semantic-spacing-content-padding-l);
 @lime-input-overlay-numberfield-letter-spacing: var(--semantic-spacing-gap-l);
 @lime-input-overlay-keypad-gap: var(--primitive-spacing-60);
-@lime-input-overlay-keypad-margin: var(--primitive-spacing-132) 198px var(--primitive-spacing-60) 198px;
+@lime-input-overlay-keypad-margin: @lime-input-keypad-margin-top 198px var(--primitive-spacing-60) 198px;
 @lime-input-overlay-keypad-width: 624px;
 @lime-input-overlay-buttonarea-margin: 0;
 @lime-input-overlay-submitbutton-margin: var(--primitive-spacing-60) auto 0 auto;
@@ -829,7 +829,10 @@
 @lime-input-overlay-textfield-width: 1032px;
 @lime-input-overlay-no-title-height: 120px;
 @lime-input-overlay-title-margin: 0 var(--primitive-spacing-144) 0 var(--primitive-spacing-144);
-@lime-input-invalid-tooltip-margin-top: var(--semantic-spacing-gap-m);
+@lime-input-invalid-tooltip-margin-top: var(--semantic-spacing-gap-s2);
+@lime-input-invalid-tooltip-height: var(--semantic-size-input-invalid-message-height);
+@lime-input-invalid-tooltip-keypad-gap: var(--semantic-spacing-input-numpad-gap);
+@lime-input-keypad-margin-top: ~"calc(@{lime-input-invalid-tooltip-margin-top} + @{lime-input-invalid-tooltip-height} + @{lime-input-invalid-tooltip-keypad-gap})"; // The space between the number field and the keypad holds the invalid message
 @lime-input-invalid-tooltip-line-height: var(--semantic-typography-body-48-semibold-line-height);
 
 // InputField
