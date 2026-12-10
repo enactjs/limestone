@@ -335,7 +335,7 @@
 @lime-alert-buttons-margin-top: var(--semantic-spacing-alert-buttons-top);
 @lime-alert-fullscreen-content-margin: var(--semantic-spacing-gap-xl) 0 0 0;
 @lime-alert-fullscreen-image-spacing: var(--semantic-spacing-alert-fullscreen-image-bottom);
-@lime-alert-fullscreen-max-width: 2400px;
+@lime-alert-fullscreen-max-width: var(--semantic-size-alert-fullscreen-max-width);
 @lime-portrait-alert-fullscreen-max-width: 1896px;
 @lime-alert-overlay-buttons-margin-top: var(--primitive-spacing-72);
 @lime-alert-overlay-max-height: 2028px;
@@ -351,8 +351,8 @@
 
 // AlertImage
 // ---------------------------------------
-@lime-alert-image-thumbnail-width: 960px;
-@lime-alert-image-thumbnail-height: 540px;
+@lime-alert-image-thumbnail-width: var(--semantic-size-alert-fullscreen-thumbnail-width);
+@lime-alert-image-thumbnail-height: var(--semantic-size-alert-fullscreen-thumbnail-height);
 @lime-alert-image-thumbnail-large-width: 2004px;
 @lime-alert-image-thumbnail-large-height: 855px;
 @lime-alert-image-icon-large-size: 252px;
@@ -386,7 +386,7 @@
 @lime-button-icon-small-margin-end: @lime-button-icon-small-h-margin;
 @lime-button-icon-small-margin-start: 0;
 @lime-button-icon-small-padding: 0 ~"calc((@{lime-button-small-height} - @{lime-icon-small-size}) / 2)";
-@lime-button-max-width: 1200px;
+@lime-button-max-width: var(--semantic-size-button-max-width-l);
 @lime-button-min-width: 300px;
 @lime-button-min-width-default: 840px;
 @lime-button-focus-duration: @lime-spotlight-focus-animation-duration;
@@ -394,7 +394,7 @@
 @lime-button-small-focusexpand-margin: @lime-button-focusexpand-margin;
 @lime-button-small-h-padding: var(--semantic-spacing-inset-button);
 @lime-button-small-height: var(--semantic-size-control-min-height-s);
-@lime-button-small-max-width: 1020px;
+@lime-button-small-max-width: var(--semantic-size-button-max-width-s);
 @lime-button-small-min-width: 264px;
 @lime-button-small-min-width-default: 720px;
 @lime-button-colordot-bottom: var(--primitive-spacing-12);
@@ -495,7 +495,7 @@
 @lime-chip-font-size: var(--semantic-typography-body-54-semibold-font-size);
 @lime-chip-min-width: 108px;
 @lime-chip-multiline-padding: var(--semantic-spacing-chip-padding-vertical);
-@lime-chip-multiline-max-width: 1200px;
+@lime-chip-multiline-max-width: var(--semantic-size-chip-multiline-max-width);
 @lime-chips-gap: var(--semantic-spacing-gap-xl);
 
 // ContextualMenu
@@ -718,8 +718,8 @@
 
 // IconItem
 // ---------------------------------------
-@lime-iconitem-height: 256px;
-@lime-iconitem-width: 334px;
+@lime-iconitem-height: var(--semantic-size-icon-item-height);
+@lime-iconitem-width: var(--semantic-size-icon-item-width);
 @lime-iconitem-description-height: ~"calc("@lime-iconitem-height ~"+ "@lime-iconitem-title-line-height ~" + "@lime-iconitem-description-line-height ~" + 30px)"; // 24 margin title + 6 margin description
 @lime-iconitem-title-height: ~"calc("@lime-iconitem-height ~"+ "@lime-iconitem-title-line-height ~"+ 24px)";
 @lime-iconitem-border-radius: var(--semantic-radius-container);
@@ -863,7 +863,7 @@
 @lime-item-withlabel-height: 240px;
 @lime-item-withsecondlabel-height: 304px;
 @lime-item-withlabel-padding: var(--semantic-spacing-content-padding-l) var(--semantic-spacing-content-padding-l);
-@lime-item-inline-max-width: 480px;
+@lime-item-inline-max-width: var(--semantic-size-item-inline-max-width);
 @lime-item-border-radius: var(--semantic-radius-button);
 @lime-item-slotafter-spacing: var(--semantic-spacing-gap-xl2);
 @lime-item-slotbefore-spacing: var(--semantic-spacing-gap-xl2);
@@ -924,7 +924,7 @@
 @lime-mediaplayer-controls-actionguide-padding-top: var(--primitive-spacing-72);
 @lime-mediaplayer-controls-actionguide-time: 0.2s;		// Length of the animation
 @lime-mediaplayer-controls-gap: var(--semantic-spacing-media-player-controls-gap);
-@lime-mediaplayer-controls-height: 180px;
+@lime-mediaplayer-controls-height: var(--semantic-size-media-player-controls-height);
 @lime-mediaplayer-controls-margin-top: var(--semantic-spacing-gap-xl);
 @lime-mediaplayer-controls-moreComponents-gap: 204px;
 @lime-mediaplayer-controls-moreComponents-margin-top: var(--semantic-spacing-content-padding-xl);
@@ -1066,7 +1066,7 @@
 @lime-scrollbar-focusable-size: 60px;
 @lime-scrollbar-track-margin: var(--primitive-spacing-12);
 @lime-scrollbar-track-focusable-margin: var(--semantic-spacing-gap-m);
-@lime-scrollbar-track-width: 12px;
+@lime-scrollbar-track-width: var(--semantic-size-scrollbar-thickness);
 @lime-scrollbar-track-border-radius: var(--semantic-radius-full);
 @lime-scrollbar-thumb-border-radius: var(--semantic-radius-full);
 @lime-scrollbar-thumb-focus-width: 30px;
