@@ -2,26 +2,14 @@
 //
 @import "../../styles/variables.less";
 @import "../../styles/mixins.less";
-@import "../../styles/motion-mixins.less";
 @import "../../styles/skin.less";
 
 // Resets the view motions so a picker does not inherit the ones set by a container (e.g. Panels).
-// Without an animation tier (e.g. no `ThemeDecorator`), the arranger then uses its fallback values.
-// `:where()` keeps the specificity at 0 so any component rule overrides it.
+// The motion is set by each picker component with `.lime-view-motions()`; without it, the arranger
+// uses its default animation. `:where()` keeps the specificity at 0 so any component rule overrides it.
 :where(.picker) {
 	--lime-view-enter-motion: initial;
 	--lime-view-exit-motion: initial;
-}
-
-// Default value transition motion, read by the Picker arranger (`.lime-view-motions()`).
-// Carousel motion: size small, speed fast, same motion in high/low tier. It applies to every
-// picker built on this component (Picker, RangePicker, DateComponentPicker, ...); a component that
-// needs another motion overrides it with `.lime-view-motions()` (e.g. DatePicker, TimePicker).
-:where(.picker) {
-	.applyMotions(
-		.lime-view-motions(.lime-carousel-in-small-high-motion(), .lime-carousel-out-small-high-motion()),
-		.lime-view-motions(.lime-carousel-in-small-low-motion(), .lime-carousel-out-small-low-motion())
-	);
 }
 
 // Travel distance of the value transition. Set on the picker so it doesn't inherit the distance

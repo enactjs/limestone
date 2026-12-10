@@ -7,7 +7,6 @@ The following is a curated list of changes in the Enact limestone module, newest
 ### Changed
 
 - `limestone/Icon` `files` icon shape
-- `limestone/DatePicker`, `limestone/Picker`, `limestone/RangePicker`, and `limestone/TimePicker` to apply a common value transition motion internally
 
 ### Fixed
 - `limestone/MediaOverlay` to keep its size when `source` changes instead of shifting to a fallback size while the new media loads
