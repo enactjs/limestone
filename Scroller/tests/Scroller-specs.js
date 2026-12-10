@@ -3,6 +3,7 @@ import Spotlight from '@enact/spotlight';
 import {act, render, fireEvent, screen} from '@testing-library/react';
 import {Profiler} from 'react';
 
+import Item from '../../Item';
 import Scroller from '../Scroller';
 
 const focus = (elm) => fireEvent.focus(elm);
@@ -14,6 +15,7 @@ const keyDownUp = (keyCode) => (elm) => {
 
 const pressEnterKey = keyDownUp(14);
 const pressDownKey = keyDownUp(40);
+const pressPageDownKey = keyDownUp(34);
 
 describe('Scroller', () => {
 	let contents;
@@ -352,5 +354,56 @@ describe('Scroller', () => {
 			pointerSpy.mockRestore();
 			global.Element.prototype.scrollTo = scrollToFn;
 		});
+	});
+
+	test('should remove the document keydown listener when unmounted during a page scroll', () => {
+		const scrollToFn = global.Element.prototype.scrollTo;
+		global.Element.prototype.scrollTo = jest.fn();
+		const currentSpy = jest.spyOn(Spotlight, 'getCurrent');
+		const addSpy = jest.spyOn(document, 'addEventListener');
+		const removeSpy = jest.spyOn(document, 'removeEventListener');
+		const isCaptureKeyDown = ([type, , options]) => type === 'keydown' && (options === true || options?.capture);
+		const captureKeyDownListeners = (calls) => calls.filter(isCaptureKeyDown).map(([, listener]) => listener);
+
+		const pageContents = (
+			<>
+				<Item>Account 0</Item>
+				<div style={{height: '2000px'}} />
+			</>
+		);
+		let unmount;
+		let rerender;
+		let pageListeners;
+		let removedListeners;
+
+		try {
+			({rerender, unmount} = render(<Scroller>{pageContents}</Scroller>));
+
+			const content = document.querySelector('[id^="scroller_"][id$="_content"]');
+			Object.defineProperty(content, 'clientHeight', {configurable: true, value: 100});
+			Object.defineProperty(content, 'scrollHeight', {configurable: true, value: 2000});
+			rerender(<Scroller>{pageContents}</Scroller>);
+
+			const item = screen.getByText('Account 0').closest('.spottable');
+			currentSpy.mockReturnValue(item);
+
+			const before = addSpy.mock.calls.length;
+			pressPageDownKey(item);
+			pageListeners = captureKeyDownListeners(addSpy.mock.calls.slice(before));
+
+			// The mocked scroll never finishes, so the page-scroll listener is still installed.
+			expect(pageListeners.length).toBeGreaterThan(0);
+		} finally {
+			if (unmount) {
+				unmount();
+			}
+			removedListeners = captureKeyDownListeners(removeSpy.mock.calls);
+			currentSpy.mockRestore();
+			addSpy.mockRestore();
+			removeSpy.mockRestore();
+			global.Element.prototype.scrollTo = scrollToFn;
+		}
+
+		expect(pageListeners.every((listener) => removedListeners.includes(listener))).toBe(true);
 	});
 });
