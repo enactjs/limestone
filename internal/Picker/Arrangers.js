@@ -2,19 +2,19 @@ import {getViewMotion, getViewMotionDistance, negateLength} from '../util/motion
 
 /**
  * Fallback values for the enter motion, used when no motion is set with `.lime-view-motions()`
- * (e.g. no `ThemeDecorator`). They match the values the arranger used before reading the motion
- * tokens.
+ * (e.g. no `ThemeDecorator`). They match the fast carousel motion (`styles/motion-mixins.less`):
+ * a plain slide without a fade.
  *
  * @type {Object}
  * @private
  */
 const carouselInDefaults = {
-	positionDelay: 30,
-	positionDuration: 470,
-	positionEasing: 'ease-out',
-	opacityDelay: 120,
-	opacityDuration: 380,
-	opacityEasing: 'ease-out'
+	positionDelay: 0,
+	positionDuration: 100,
+	positionEasing: 'linear',
+	opacityDelay: 0,
+	opacityDuration: 0,
+	opacityEasing: 'linear'
 };
 
 /**
@@ -25,11 +25,11 @@ const carouselInDefaults = {
  */
 const carouselOutDefaults = {
 	positionDelay: 0,
-	positionDuration: 500,
-	positionEasing: 'ease-in-out',
-	opacityDelay: 0,
-	opacityDuration: 250,
-	opacityEasing: 'ease-in-out'
+	positionDuration: 100,
+	positionEasing: 'linear',
+	opacityDelay: 100,
+	opacityDuration: 0,
+	opacityEasing: 'linear'
 };
 
 /**
