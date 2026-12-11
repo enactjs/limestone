@@ -159,6 +159,39 @@ describe('VirtualList', function () {
 		});
 	});
 
+	describe('focus moving while the list scrolls to the focused item', function () {
+		beforeEach(async function () {
+			await Page.open();
+		});
+
+		// Item 11 is below the viewport, so focusing it scrolls the list until item 11 is the last visible item.
+		// Item 10 is visible once that scroll ends, so moving the focus to item 10 while the list is still scrolling
+		// must not change where the list stops.
+		const focusItem10WhileScrollingToItem11 = async function () {
+			await Page.buttonLeft.moveTo();
+			await Page.spotlightRight();
+			await expectFocusedItem(0);
+
+			await Page.focusItemWhileScrollingTo(11, 10);
+			await Page.delay(1000);
+
+			await expectFocusedItem(10);
+			expect(await Page.bottomVisibleItemId()).toBe('item11');
+		};
+
+		it('should finish scrolling to the previously focused item in native scroll mode', async function () {
+			// The app renders the list with `scrollMode="native"` by default.
+			await focusItem10WhileScrollingToItem11();
+		});
+
+		it('should finish scrolling to the previously focused item in translate scroll mode', async function () {
+			await Page.buttonNativeScroll.moveTo();
+			await Page.spotlightSelect();
+
+			await focusItem10WhileScrollingToItem11();
+		});
+	});
+
 	describe('overscroll effect with item margin', function () {
 		beforeEach(async function () {
 			await Page.open();

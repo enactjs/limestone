@@ -281,6 +281,31 @@ class VirtualListPage extends Page {
 		});
 	}
 
+	// Focuses `#item<first>`, which scrolls the list to it, and focuses `#item<second>` as soon as the list reports that
+	// the scroll started, so the second focus lands while the list is still scrolling to the first item. Focuses with
+	// `preventScroll` as Spotlight does inside a scroller.
+	async focusItemWhileScrollingTo (first, second) {
+		await browser.execute(function (_first, _second) {
+			const scrolling = document.getElementById('scrolling');
+			const focusItem = (index) => document.getElementById(`item${index}`).focus({preventScroll: true});
+
+			focusItem(_first);
+
+			// `translate` mode starts scrolling right away; `native` mode once the browser fires the first `scroll` event
+			if (scrolling.textContent === 'Scrolling') {
+				focusItem(_second);
+			} else {
+				const observer = new window.MutationObserver(() => {
+					if (scrolling.textContent === 'Scrolling') {
+						observer.disconnect();
+						focusItem(_second);
+					}
+				});
+				observer.observe(scrolling, {childList: true, characterData: true, subtree: true});
+			}
+		}, first, second);
+	}
+
 	// key input api
 	async fiveWayToItem (itemNum) {
 		const currentItem = Number((await focusedElement()).slice(4));
