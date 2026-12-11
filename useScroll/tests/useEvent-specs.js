@@ -633,6 +633,65 @@ describe('useScroll useEventFocus', () => {
 		expect(handle.start).not.toHaveBeenCalled();
 	});
 
+	describe('while a scroll to a previously focused item is ongoing', () => {
+		const lastScrollPositionOnFocus = {left: 300, top: 600};
+
+		test('should measure from the vertical target of an ongoing animation in translate mode', () => {
+			const calculatePositionOnFocus = jest.fn(() => ({left: 0, top: 900}));
+			const {handleFocus} = setupFocus({
+				handle: {animator: {isAnimating: () => true}},
+				props: {direction: 'vertical'},
+				spottable: {lastScrollPositionOnFocus},
+				theme: {calculatePositionOnFocus}
+			});
+
+			handleFocus({target: item});
+
+			expect(calculatePositionOnFocus).toHaveBeenCalledWith({item, scrollPosition: 600});
+		});
+
+		test('should measure from the horizontal target of an ongoing scroll in native mode', () => {
+			const calculatePositionOnFocus = jest.fn(() => ({left: 600, top: 0}));
+			const {handleFocus} = setupFocus({
+				handle: {canScrollHorizontally: jest.fn(() => true), scrolling: true},
+				props: {direction: 'horizontal', scrollMode: 'native'},
+				spottable: {lastScrollPositionOnFocus},
+				theme: {calculatePositionOnFocus}
+			});
+
+			handleFocus({target: item});
+
+			expect(calculatePositionOnFocus).toHaveBeenCalledWith({item, scrollPosition: 300});
+		});
+
+		test('should measure from the current position once the scroll is over', () => {
+			const calculatePositionOnFocus = jest.fn(() => ({left: 0, top: 900}));
+			const {handleFocus} = setupFocus({
+				props: {direction: 'vertical'},
+				spottable: {lastScrollPositionOnFocus},
+				theme: {calculatePositionOnFocus}
+			});
+
+			handleFocus({target: item});
+
+			expect(calculatePositionOnFocus).toHaveBeenCalledWith({item});
+		});
+
+		test('should measure from the current position when the ongoing scroll was not started by focus', () => {
+			const calculatePositionOnFocus = jest.fn(() => ({left: 0, top: 900}));
+			const {handleFocus} = setupFocus({
+				handle: {animator: {isAnimating: () => true}},
+				props: {direction: 'vertical'},
+				spottable: {lastScrollPositionOnFocus: null},
+				theme: {calculatePositionOnFocus}
+			});
+
+			handleFocus({target: item});
+
+			expect(calculatePositionOnFocus).toHaveBeenCalledWith({item});
+		});
+	});
+
 	test('should report whether the focus is inside the scroller', () => {
 		const {hasFocus} = setupFocus();
 
