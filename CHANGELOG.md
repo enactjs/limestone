@@ -10,6 +10,7 @@ The following is a curated list of changes in the Enact limestone module, newest
 
 ### Fixed
 
+- `limestone/DatePicker` and `limestone/TimePicker` to forward `onKeyDown` and to ignore Enter when `disabled`
 - `limestone/Scroller` to remove its document keydown listener when unmounted while a page-key or wheel scroll is in progress
 - `limestone/VirtualList` and `limestone/VirtualList.VirtualGridList` to not block key input after being unmounted while a page-key or wheel scroll is in progress
 - `limestone/MediaOverlay` to keep its size when `source` changes instead of shifting to a fallback size while the new media loads
