@@ -210,7 +210,7 @@
 			.endLabel {
 				position: absolute;
 				width: @lime-slider-side-label-width;
-				top: ~"calc("@v-gap ~"+" (@lime-slider-bar-height / 2) ~")";
+				top: ~"calc(@{v-gap} + @{lime-slider-bar-height} / 2)";
 				transform: translateY(-50%);
 			}
 
@@ -246,7 +246,7 @@
 	}
 
 	&.vertical {
-		@h-gap: (@lime-slider-knob-height - @lime-slider-bar-height);
+		@h-gap: ~"calc(@{lime-slider-knob-height} - @{lime-slider-bar-height})";
 		@v-gap: (@lime-slider-knob-width / 2);
 		padding: @v-gap @h-gap;
 		min-height: @lime-slider-bar-vertical-min-height;

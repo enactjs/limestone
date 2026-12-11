@@ -465,7 +465,7 @@
 @lime-card-vertical-caption-overlay-captions-padding: var(--semantic-spacing-content-padding-m) var(--semantic-spacing-inset-card);
 @lime-card-vertical-has-container-captions-padding: var(--semantic-spacing-content-padding-m) var(--semantic-spacing-inset-card);
 @lime-card-horizontal-width: 1192px;
-@lime-card-horizontal-height: 336px;
+@lime-card-horizontal-height: var(--semantic-size-card-image-height-s);
 @lime-card-horizontal-captions-padding: var(--semantic-spacing-inset-card);
 
 // Checkbox
@@ -535,17 +535,17 @@
 @lime-dropdown-title-padding: var(--semantic-spacing-content-padding-m) var(--semantic-spacing-gap-m);
 @lime-dropdown-title-padding-left: .extract(@lime-dropdown-title-padding, left)[];
 @lime-dropdown-title-min-width: ~"calc(@{lime-dropdown-min-width} - @{lime-dropdown-title-padding-left} * 2)";
-@lime-dropdown-tiny-width: 480px;
+@lime-dropdown-tiny-width: var(--semantic-size-dropdown-width-tiny);
 @lime-dropdown-tiny-title-width: ~"calc(@{lime-dropdown-tiny-width} - @{lime-dropdown-title-padding-left} * 2)";
 @lime-dropdown-small-width: 540px;
 @lime-dropdown-small-title-width: ~"calc(@{lime-dropdown-small-width} - @{lime-dropdown-title-padding-left} * 2)";
-@lime-dropdown-medium-width: 690px;
+@lime-dropdown-medium-width: var(--semantic-size-dropdown-width-medium);
 @lime-dropdown-medium-title-width: ~"calc(@{lime-dropdown-medium-width} - @{lime-dropdown-title-padding-left} * 2)";
 @lime-dropdown-large-width: 840px;
 @lime-dropdown-large-title-width: ~"calc(@{lime-dropdown-large-width} - @{lime-dropdown-title-padding-left} * 2)";
-@lime-dropdown-x-large-width: 1050px;
+@lime-dropdown-x-large-width: var(--semantic-size-dropdown-width-x-large);
 @lime-dropdown-x-large-title-width: ~"calc(@{lime-dropdown-x-large-width} - @{lime-dropdown-title-padding-left} * 2)";
-@lime-dropdown-huge-width: 1380px;
+@lime-dropdown-huge-width: var(--semantic-size-dropdown-width-huge);
 @lime-dropdown-huge-title-width: ~"calc(@{lime-dropdown-huge-width} - @{lime-dropdown-title-padding-left} * 2)";
 @lime-dropdown-list-tiny-width: calc(@lime-dropdown-tiny-width - @lime-button-border-width);
 @lime-dropdown-list-small-width: calc(@lime-dropdown-small-width - @lime-button-border-width);
@@ -559,8 +559,8 @@
 
 // FixedPopupPanels
 // ---------------------------------------
-@lime-fixedpopuppanels-width: 1200px;
-@lime-fixedpopuppanels-half-width: 1716px;
+@lime-fixedpopuppanels-width: var(--semantic-size-fixed-popup-panels-width-narrow);
+@lime-fixedpopuppanels-half-width: var(--semantic-size-fixed-popup-panels-width-half);
 @lime-fixedpopuppanels-margin: var(--semantic-spacing-content-padding-xl) var(--semantic-spacing-content-padding-xl) var(--semantic-spacing-inset-panel);
 @lime-fixedpopuppanels-border-radius: var(--semantic-radius-overlay);
 @lime-fixedpopuppanels-panel-body-padding: var(--semantic-spacing-content-padding-xl);
@@ -576,7 +576,7 @@
 @lime-flexiblepopuppanels-body-padding: 0 var(--primitive-spacing-108);
 @lime-flexiblepopuppanels-navbutton-margin: 0;
 @lime-flexiblepopuppanels-small-width: 600px;
-@lime-flexiblepopuppanels-large-width: 1320px;
+@lime-flexiblepopuppanels-large-width: var(--semantic-size-flexible-popup-panels-panel-width-l);
 
 // FormCheckboxItem
 // ---------------------------------------
@@ -1012,14 +1012,14 @@
 
 // ProgressBar
 // ---------------------------------------
-@lime-progressbar-bar-thickness: 12px;
+@lime-progressbar-bar-thickness: var(--semantic-size-progress-bar-bar-thickness);
 @lime-progressbar-bar-border-radius: var(--semantic-radius-full);
 @lime-progressbar-margin: var(--semantic-spacing-gap-m) 0;
 @lime-progressbar-vertical-min-height: 240px;
-@lime-progressbar-radial-size: 68px;
+@lime-progressbar-radial-size: var(--semantic-size-progress-bar-radial-box);
 @lime-progressbar-radial-thickness: var(--semantic-size-progress-bar-radial-thickness);
-@lime-progressbar-anchor-width: 6px;
-@lime-progressbar-anchor-height: 48px;
+@lime-progressbar-anchor-width: var(--semantic-size-progress-bar-anchor-width);
+@lime-progressbar-anchor-height: var(--semantic-size-progress-bar-anchor-height);
 @lime-progressbar-tooltip-offset: var(--semantic-spacing-progress-bar-tooltip-gap);
 @lime-progressbar-tooltip-above-offset: ~"calc(@{lime-progressbar-tooltip-offset} + @{lime-progressbar-bar-thickness})";
 @lime-progressbar-tooltip-below-offset: @lime-progressbar-tooltip-above-offset;
@@ -1106,12 +1106,12 @@
 @lime-slider-bar-vertical-min-height: 240px;
 @lime-slider-bar-min-max-padding-bottom: var(--primitive-spacing-84);
 @lime-slider-bar-padding: var(--semantic-spacing-content-padding-xl);
-@lime-slider-tick-width: 6px;
-@lime-slider-tick-height: 36px;
+@lime-slider-tick-width: var(--semantic-size-slider-tick-width);
+@lime-slider-tick-height: var(--semantic-size-slider-tick-height);
 @lime-slider-tick-border-radius: var(--semantic-radius-full);
 @lime-slider-tick-margin: var(--primitive-spacing-12);
 @lime-slider-tick-label-margin-top: var(--primitive-spacing-12);
-@lime-slider-tick-label-offset: ~"calc("@lime-slider-tick-label-margin-top ~"+" ((@lime-slider-tick-height - @lime-slider-bar-height) / 2) ~")";
+@lime-slider-tick-label-offset: ~"calc(@{lime-slider-tick-label-margin-top} + (@{lime-slider-tick-height} - @{lime-slider-bar-height}) / 2)";
 @lime-slider-tick-label-font-size: var(--semantic-typography-body-48-regular-font-size);
 @lime-slider-tick-label-font-weight: var(--semantic-typography-body-48-regular-font-weight);
 @lime-slider-tick-label-line-height: var(--semantic-typography-body-48-regular-line-height);
@@ -1130,15 +1130,15 @@
 @lime-slider-min-max-font-weight: var(--semantic-typography-body-48-regular-font-weight);
 @lime-slider-min-max-line-height: var(--semantic-typography-body-48-regular-line-height);
 @lime-slider-vertical-min-max-margin-left: var(--semantic-spacing-gap-m);
-@lime-slider-tooltip-above-offset: (-@lime-progressbar-bar-thickness);
-@lime-slider-tooltip-below-offset: (@lime-progressbar-bar-thickness);
-@lime-slider-tooltip-before-offset: (-@lime-progressbar-bar-thickness);
-@lime-slider-tooltip-after-offset: (@lime-progressbar-bar-thickness);
+@lime-slider-tooltip-above-offset: ~"calc(@{lime-progressbar-bar-thickness} * -1)";
+@lime-slider-tooltip-below-offset: @lime-progressbar-bar-thickness;
+@lime-slider-tooltip-before-offset: ~"calc(@{lime-progressbar-bar-thickness} * -1)";
+@lime-slider-tooltip-after-offset: @lime-progressbar-bar-thickness;
 
 // Spinner
 // ---------------------------------------
 @lime-spinner-border-radius: var(--semantic-radius-full);
-@lime-spinner-size: 96px;
+@lime-spinner-size: var(--semantic-size-spinner-large-circle);
 @lime-spinner-small-size: var(--semantic-size-spinner-small);
 @lime-spinner-time: 1.25s;		// Length of the spinner animation
 @lime-spinner-line-width: 6px;
@@ -1273,7 +1273,7 @@
 
 // WizardPanels
 // ---------------------------------------
-@lime-wizardpanels-steps-height: 60px;
+@lime-wizardpanels-steps-height: var(--semantic-size-wizard-step-indicator);
 @lime-wizardpanels-steps-margin-top: ~"calc(var(--primitive-spacing-84) * -1)"; // The negative value (-84px = steps height (60px) + additional spacing between the title and steps (24px)), ensures the steps component doesn't affect the padding between title and top of the container
 @lime-wizardpanels-content-margin-left: .extract(@lime-panel-body-padding, left)[];
 @lime-wizardpanels-content-margin: var(--primitive-spacing-60) ~"calc(324px - @{lime-wizardpanels-content-margin-left})";

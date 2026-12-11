@@ -51,7 +51,7 @@
 		border-radius: @lime-spinner-border-radius;
 		overflow: hidden;
 		margin: 0 auto;
-		-webkit-mask-image: radial-gradient(transparent (@lime-spinner-size / 2 - @lime-spinner-line-width - 1px), black (@lime-spinner-size / 2 - @lime-spinner-line-width)); // These colors control masking, not visible colors
+		-webkit-mask-image: radial-gradient(transparent calc(@lime-spinner-size / 2 - @lime-spinner-line-width - 1px), black calc(@lime-spinner-size / 2 - @lime-spinner-line-width)); // These colors control masking, not visible colors
 		animation: none @lime-spinner-time linear infinite;
 		animation-name: spin;
 		animation-play-state: paused;
