@@ -5,9 +5,8 @@
  * @private
  */
 
-import {forKey, forProp, forward, forwardCustom} from '@enact/core/handle';
+import handle, {forKey, forProp, forward, forwardCustom} from '@enact/core/handle';
 import hoc from '@enact/core/hoc';
-import {is} from '@enact/core/keymap';
 import {checkPropTypes, memoize} from '@enact/core/util';
 import {I18nContextDecorator} from '@enact/i18n/I18nDecorator';
 import Spotlight from '@enact/spotlight';
@@ -26,8 +25,6 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 const toTime = (date) => {
 	return date && date.getTime();
 };
-
-const isEnter = is('enter');
 
 /**
  * {@link limestone/internal/DateTimeDecorator.DateTimeDecorator} provides common behavior for
@@ -56,7 +53,6 @@ const DateTimeDecorator = hoc((config, Wrapped) => {
 		const newValue = toTime(props.value);
 		const [initialValue, setInitialValue] = useState(null);
 		const [value, setValue] = useState(newValue || Date.now());
-		const [pickerValue, setPickerValue] = useState(null);
 		// The `value` prop seen by the previous run of the sync effect below
 		const prevPropValue = useRef(newValue);
 
@@ -131,9 +127,8 @@ const DateTimeDecorator = hoc((config, Wrapped) => {
 			prevPropValue.current = newestValue;
 
 			if (props.open && !props.disabled && initialValue == null && value == null) {
-				// when the expandable opens, we cache the prop value so it can be restored on
-				// cancel and set value to be the current time if unset in order to initialize the
-				// pickers
+				// When the expandable opens with no value, initialize the pickers to the current
+				// time. initialValue latches this so it only happens once per open.
 				setInitialValue(newestValue);
 				setValue(newestValue || Date.now());
 			} else if (value !== newestValue && (newestValue != null || propChanged)) {
@@ -145,17 +140,6 @@ const DateTimeDecorator = hoc((config, Wrapped) => {
 			}
 		}, [initialValue, props, value]);
 
-		const handleCancel = () => { // eslint-disable-line no-unused-vars
-			// if we're cancelling, reset our state and emit an onChange with the initial value
-			setValue(null);
-			setInitialValue(null);
-			setPickerValue(value);
-
-			if (initialValue !== value) {
-				emitChange(toIDate(initialValue));
-			}
-		};
-
 		const handleEnter = useCallback((ev) => {
 			if (ev.target && ev.target.dataset.lastElement === 'true') {
 				const newestValue = value ? toIDate(value) : null;
@@ -166,17 +150,17 @@ const DateTimeDecorator = hoc((config, Wrapped) => {
 			}
 		}, [props, toIDate, value]);
 
+		// Forward every key. Enter handling runs only for Enter, and only when `disabled` is false.
 		const handleKeyDown = useCallback((ev) => {
-			forward('onKeyDown');
-			forKey('enter');
-			forProp('disabled', false);
-			if (isEnter(ev.keyCode)) handleEnter(ev);
-		}, [handleEnter]);
+			handle(
+				forward('onKeyDown'),
+				forKey('enter'),
+				forProp('disabled', false),
+				handleEnter
+			)(ev, props);
+		}, [handleEnter, props]);
 
 		const finalValue = toIDate(value);
-		// pickerValue is only set when cancelling to prevent the unexpected changing of the
-		// picker values before closing.
-		const finalPickerValue = pickerValue ? toIDate(pickerValue) : finalValue;
 
 		let label = null;
 		let finalProps = null;
@@ -187,7 +171,7 @@ const DateTimeDecorator = hoc((config, Wrapped) => {
 			if (finalValue) {
 				label = i18nConfig.formatter.format(finalValue);
 			}
-			finalProps = customProps(i18nConfig, finalPickerValue, props);
+			finalProps = customProps(i18nConfig, finalValue, props);
 			order = i18nConfig.order;
 		}
 

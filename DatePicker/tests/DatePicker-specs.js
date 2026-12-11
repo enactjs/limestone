@@ -1,3 +1,4 @@
+import Spotlight from '@enact/spotlight';
 import ilib from 'ilib';
 import '@testing-library/jest-dom';
 import {act, fireEvent, render, screen} from '@testing-library/react';
@@ -68,6 +69,49 @@ describe('DatePicker', () => {
 		const actual = handleComplete.mock.calls.length && handleComplete.mock.calls[0][0];
 
 		expect(actual).toMatchObject(expected);
+	});
+
+	test('should forward onKeyDown for keys other than enter', () => {
+		const handleKeyDown = jest.fn();
+		const handleComplete = jest.fn();
+		render(<DatePicker locale="en-US" onComplete={handleComplete} onKeyDown={handleKeyDown} value={new Date(2000, 6, 15)} />);
+		const year = screen.getByLabelText('2000 year change a value with up down button');
+
+		// Direction keys are consumed by the picker before they reach DateTimeDecorator.
+		fireEvent.keyDown(year, {keyCode: 65});
+
+		expect(handleKeyDown).toHaveBeenCalledTimes(1);
+		expect(handleComplete).not.toHaveBeenCalled();
+	});
+
+	test('should forward onKeyDown and complete when enter is pressed on an enabled picker', () => {
+		const handleKeyDown = jest.fn();
+		const handleComplete = jest.fn();
+		render(<DatePicker locale="en-US" onComplete={handleComplete} onKeyDown={handleKeyDown} value={new Date(2000, 6, 15)} />);
+		const year = screen.getByLabelText('2000 year change a value with up down button');
+
+		act(() => year.focus());
+		fireEvent.keyDown(year, {which: 13, keyCode: 13, code: 13});
+
+		expect(handleKeyDown).toHaveBeenCalledTimes(1);
+		expect(handleComplete).toHaveBeenCalledTimes(1);
+	});
+
+	test('should forward onKeyDown and not complete or move focus when enter is pressed while disabled', () => {
+		const handleKeyDown = jest.fn();
+		const handleComplete = jest.fn();
+		const moveSpy = jest.spyOn(Spotlight, 'move').mockReturnValue(true);
+		render(<DatePicker disabled locale="en-US" onComplete={handleComplete} onKeyDown={handleKeyDown} value={new Date(2000, 6, 15)} />);
+		const year = screen.getByLabelText('2000 year change a value with up down button');
+
+		act(() => year.focus());
+		fireEvent.keyDown(year, {which: 13, keyCode: 13, code: 13});
+
+		expect(handleKeyDown).toHaveBeenCalledTimes(1);
+		expect(handleComplete).not.toHaveBeenCalled();
+		expect(moveSpy).not.toHaveBeenCalled();
+
+		moveSpy.mockRestore();
 	});
 
 	test('should fire onSpotlightLeft event with type when spotlight is leaving via left key', () => {

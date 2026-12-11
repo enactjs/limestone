@@ -1,3 +1,4 @@
+import Spotlight from '@enact/spotlight';
 import ilib from 'ilib';
 import '@testing-library/jest-dom';
 import {act, fireEvent, render, screen} from '@testing-library/react';
@@ -77,6 +78,49 @@ describe('TimePicker', () => {
 		const actual = handleComplete.mock.calls.length && handleComplete.mock.calls[0][0];
 
 		expect(actual).toMatchObject(expected);
+	});
+
+	test('should forward onKeyDown for keys other than enter', () => {
+		const handleKeyDown = jest.fn();
+		const handleComplete = jest.fn();
+		render(<TimePicker locale="en-US" onComplete={handleComplete} onKeyDown={handleKeyDown} value={new Date(2000, 6, 15, 3, 30)} />);
+		const meridiemPicker = screen.getByLabelText('AM change a value with up down button');
+
+		// Direction keys are consumed by the picker before they reach DateTimeDecorator.
+		fireEvent.keyDown(meridiemPicker, {keyCode: 65});
+
+		expect(handleKeyDown).toHaveBeenCalledTimes(1);
+		expect(handleComplete).not.toHaveBeenCalled();
+	});
+
+	test('should forward onKeyDown and complete when enter is pressed on an enabled picker', () => {
+		const handleKeyDown = jest.fn();
+		const handleComplete = jest.fn();
+		render(<TimePicker locale="en-US" onComplete={handleComplete} onKeyDown={handleKeyDown} value={new Date(2000, 6, 15, 3, 30)} />);
+		const meridiemPicker = screen.getByLabelText('AM change a value with up down button');
+
+		act(() => meridiemPicker.focus());
+		fireEvent.keyDown(meridiemPicker, {which: 13, keyCode: 13, code: 13});
+
+		expect(handleKeyDown).toHaveBeenCalledTimes(1);
+		expect(handleComplete).toHaveBeenCalledTimes(1);
+	});
+
+	test('should forward onKeyDown and not complete or move focus when enter is pressed while disabled', () => {
+		const handleKeyDown = jest.fn();
+		const handleComplete = jest.fn();
+		const moveSpy = jest.spyOn(Spotlight, 'move').mockReturnValue(true);
+		render(<TimePicker disabled locale="en-US" onComplete={handleComplete} onKeyDown={handleKeyDown} value={new Date(2000, 6, 15, 3, 30)} />);
+		const meridiemPicker = screen.getByLabelText('AM change a value with up down button');
+
+		act(() => meridiemPicker.focus());
+		fireEvent.keyDown(meridiemPicker, {which: 13, keyCode: 13, code: 13});
+
+		expect(handleKeyDown).toHaveBeenCalledTimes(1);
+		expect(handleComplete).not.toHaveBeenCalled();
+		expect(moveSpy).not.toHaveBeenCalled();
+
+		moveSpy.mockRestore();
 	});
 
 	test('should accept a JavaScript Date for its value prop', () => {
