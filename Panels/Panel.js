@@ -124,8 +124,10 @@ const PanelBase = kind({
 	handlers: {
 		onScroll: handle(
 			forward('onScroll'),
-			({currentTarget, eventTarget}) => {
-				if (currentTarget === eventTarget) {
+			({currentTarget, target}) => {
+				// Only reset when the panel itself was scrolled (e.g. by the browser to reveal a
+				// focused child), not when a descendant such as a Scroller scrolls
+				if (currentTarget === target) {
 					currentTarget.scrollTop = 0;
 					currentTarget.scrollLeft = 0;
 				}
