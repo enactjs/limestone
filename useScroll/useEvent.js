@@ -77,7 +77,7 @@ const useEventFocus = (props, instances) => {
 
 			// If scroll animation is ongoing, we need to pass last target position to
 			// determine correct scroll position.
-			if (lastPos & (
+			if (lastPos && (
 				scrollMode === 'translate' && scrollContainerHandle.current.animator.isAnimating() ||
 				scrollMode === 'native' && scrollContainerHandle.current.scrolling
 			)) {

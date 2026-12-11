@@ -1,5 +1,7 @@
 import '@testing-library/jest-dom';
 import Spotlight from '@enact/spotlight';
+// Registers the back key as `cancel`, as apps do through Panels and Popup
+import '@enact/ui/Cancelable';
 import {act, render, fireEvent, screen} from '@testing-library/react';
 import {Profiler} from 'react';
 
@@ -405,5 +407,117 @@ describe('Scroller', () => {
 		}
 
 		expect(pageListeners.every((listener) => removedListeners.includes(listener))).toBe(true);
+	});
+
+	describe('focusable body', () => {
+		const thumbLabel = 'scroll up or down with up down button press ok button to read text';
+		let focusSpy;
+
+		beforeEach(() => {
+			focusSpy = jest.spyOn(Spotlight, 'focus').mockReturnValue(true);
+			jest.spyOn(Spotlight, 'getPointerMode').mockReturnValue(false);
+		});
+
+		afterEach(() => {
+			jest.restoreAllMocks();
+		});
+
+		const renderBody = (props) => {
+			render(
+				<Scroller focusableScrollbar="byEnter" verticalScrollbar="visible" {...props}>
+					{contents}
+				</Scroller>
+			);
+
+			const body = document.querySelector('.focusableBody');
+
+			return {body, spotlightId: body.parentElement.dataset.spotlightId};
+		};
+
+		test('should move the focus from the body to the scroll thumb with Enter', () => {
+			const {body, spotlightId} = renderBody();
+			const thumb = screen.getByLabelText(thumbLabel);
+			const descendants = jest.spyOn(Spotlight, 'getSpottableDescendants').mockReturnValue([thumb]);
+
+			const notPrevented = fireEvent.keyDown(body, {keyCode: 13});
+
+			expect(descendants).toHaveBeenCalledWith(spotlightId);
+			expect(focusSpy).toHaveBeenCalledWith(thumb);
+			expect(notPrevented).toBe(false);
+		});
+
+		test('should move the focus to the vertical thumb when both scrollbars are visible', () => {
+			const {body} = renderBody({horizontalScrollbar: 'visible'});
+			const [verticalThumb, horizontalThumb] = document.querySelectorAll('.thumb');
+			jest.spyOn(Spotlight, 'getSpottableDescendants').mockReturnValue([verticalThumb, horizontalThumb]);
+
+			fireEvent.keyDown(body, {keyCode: 13});
+
+			expect(focusSpy).toHaveBeenCalledWith(verticalThumb);
+		});
+
+		test('should return the focus from the scroll thumb to the body with Enter', () => {
+			const {body} = renderBody();
+
+			fireEvent.keyDown(screen.getByLabelText(thumbLabel), {keyCode: 13});
+
+			expect(focusSpy).toHaveBeenCalledWith(body);
+		});
+
+		test('should return the focus to the body with the back key and consume only its key up', () => {
+			const {body} = renderBody();
+			const documentKeyUp = jest.fn();
+			document.addEventListener('keyup', documentKeyUp);
+
+			try {
+				fireEvent.keyDown(screen.getByLabelText(thumbLabel), {keyCode: 27});
+
+				expect(focusSpy).toHaveBeenCalledWith(body);
+
+				// The key up of the back key lands on the body that just got the focus
+				fireEvent.keyUp(body, {keyCode: 27});
+
+				expect(documentKeyUp).not.toHaveBeenCalled();
+
+				fireEvent.keyUp(body, {keyCode: 27});
+
+				expect(documentKeyUp).toHaveBeenCalledTimes(1);
+			} finally {
+				document.removeEventListener('keyup', documentKeyUp);
+			}
+		});
+
+		test('should keep 5-way navigation from moving between the body and the thumb', () => {
+			const {body, spotlightId} = renderBody();
+			const thumb = screen.getByLabelText(thumbLabel);
+			const set = jest.spyOn(Spotlight, 'set');
+			const other = document.createElement('div');
+
+			fireEvent.focusIn(body);
+			const bodyFilter = set.mock.lastCall[1].navigableFilter;
+
+			expect(set.mock.lastCall[0]).toBe(spotlightId);
+			expect(bodyFilter(thumb)).toBe(false);
+			expect(bodyFilter(other)).toBe(true);
+
+			fireEvent.focusIn(thumb);
+			const thumbFilter = set.mock.lastCall[1].navigableFilter;
+
+			expect(thumbFilter(body)).toBe(false);
+			expect(thumbFilter(thumb)).toBe(true);
+		});
+
+		test('should exclude the body from 5-way navigation once the focus leaves it', () => {
+			const {body} = renderBody();
+			const thumb = screen.getByLabelText(thumbLabel);
+			const set = jest.spyOn(Spotlight, 'set');
+
+			fireEvent.focusOut(body);
+
+			const filter = set.mock.lastCall[1].navigableFilter;
+
+			expect(filter(body)).toBe(false);
+			expect(filter(thumb)).toBe(true);
+		});
 	});
 });
