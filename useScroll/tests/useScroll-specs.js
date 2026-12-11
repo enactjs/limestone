@@ -523,5 +523,4 @@ describe('limestone useScroll', () => {
 
 		expect(content).toHaveClass(fadeClass);
 	});
-
 });

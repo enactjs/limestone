@@ -520,5 +520,4 @@ describe('Scroller', () => {
 			expect(filter(thumb)).toBe(true);
 		});
 	});
-
 });

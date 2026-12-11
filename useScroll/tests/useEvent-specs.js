@@ -120,12 +120,16 @@ describe('useScroll useEventMouse', () => {
 			const item = document.createElement('div');
 			const blur = jest.spyOn(item, 'blur');
 			const getCurrent = jest.spyOn(Spotlight, 'getCurrent').mockReturnValue(item);
-			const {handleFlick} = setup({scrollMode: 'native'});
 
-			handleFlick({direction: 'horizontal'});
+			try {
+				const {handleFlick} = setup({scrollMode: 'native'});
 
-			expect(blur).toHaveBeenCalled();
-			getCurrent.mockRestore();
+				handleFlick({direction: 'horizontal'});
+
+				expect(blur).toHaveBeenCalled();
+			} finally {
+				getCurrent.mockRestore();
+			}
 		});
 	});
 });
