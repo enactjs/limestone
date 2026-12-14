@@ -227,7 +227,7 @@ const animateCarouselStay = ({node}, isHorizontal) => {
 };
 
 /**
- * Creates a carousel arranger that transitions panels with translation and fade animations.
+ * Creates a carousel arranger that transitions picker values with translation and opacity animations.
  *
  * The timing (duration, delay and easing of `transform` and `opacity`) comes from the motion set
  * with `.lime-view-motions()` in the component's styles (`styles/motion-mixins.less`), e.g.:
