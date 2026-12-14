@@ -86,7 +86,7 @@ describe('TimePicker', () => {
 		render(<TimePicker locale="en-US" onComplete={handleComplete} onKeyDown={handleKeyDown} value={new Date(2000, 6, 15, 3, 30)} />);
 		const meridiemPicker = screen.getByLabelText('AM change a value with up down button');
 
-		// Direction keys are consumed by the picker before they reach DateTimeDecorator.
+		// Use a non-direction key: the picker can stop direction keys before they reach DateTimeDecorator.
 		fireEvent.keyDown(meridiemPicker, {keyCode: 65});
 
 		expect(handleKeyDown).toHaveBeenCalledTimes(1);

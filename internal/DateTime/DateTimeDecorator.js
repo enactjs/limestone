@@ -127,8 +127,8 @@ const DateTimeDecorator = hoc((config, Wrapped) => {
 			prevPropValue.current = newestValue;
 
 			if (props.open && !props.disabled && initialValue == null && value == null) {
-				// When the expandable opens with no value, initialize the pickers to the current
-				// time. initialValue latches this so it only happens once per open.
+				// Left over from the expandable pickers: initialize the pickers to the current time
+				// when opened with no value. Limestone pickers never set `open` themselves.
 				setInitialValue(newestValue);
 				setValue(newestValue || Date.now());
 			} else if (value !== newestValue && (newestValue != null || propChanged)) {

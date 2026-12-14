@@ -77,7 +77,7 @@ describe('DatePicker', () => {
 		render(<DatePicker locale="en-US" onComplete={handleComplete} onKeyDown={handleKeyDown} value={new Date(2000, 6, 15)} />);
 		const year = screen.getByLabelText('2000 year change a value with up down button');
 
-		// Direction keys are consumed by the picker before they reach DateTimeDecorator.
+		// Use a non-direction key: the picker can stop direction keys before they reach DateTimeDecorator.
 		fireEvent.keyDown(year, {keyCode: 65});
 
 		expect(handleKeyDown).toHaveBeenCalledTimes(1);
