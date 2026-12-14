@@ -78,8 +78,12 @@ const WindowEventable = hoc(defaultConfig, ({globalNode, ...events}, Wrapped) =>
 		}, []); // eslint-disable-line react-hooks/exhaustive-deps
 
 		const rest = Object.assign({}, props);
-		for (const eventName of Object.keys(events)) {
+		for (const [eventName, fn] of Object.entries(events)) {
 			delete rest[eventName];
+			// Also drop the prop named by a string value; it is consumed here, not by Wrapped
+			if (typeof fn === 'string') {
+				delete rest[fn];
+			}
 		}
 
 		return (<Wrapped {...rest} />);

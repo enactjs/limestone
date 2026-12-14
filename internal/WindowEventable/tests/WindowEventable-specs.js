@@ -51,6 +51,17 @@ describe('WindowEventable', () => {
 		expect(() => fireEvent.keyDown(window, {keyCode: 13})).not.toThrow();
 	});
 
+	test('should not pass the prop named by a string config value to the wrapped component', () => {
+		const Wrapped = jest.fn(() => <div />);
+		const Component = WindowEventable({onKeyDown: 'onWindowKeyDown'}, Wrapped);
+
+		render(<Component onWindowKeyDown={() => {}} title="keys" />);
+		const wrappedProps = Wrapped.mock.calls[0][0];
+
+		expect(wrappedProps).not.toHaveProperty('onWindowKeyDown');
+		expect(wrappedProps).toHaveProperty('title', 'keys');
+	});
+
 	test('should listen on the document when `globalNode` is "document"', () => {
 		const handleClick = jest.fn();
 		const Component = WindowEventable({globalNode: 'document', onClick: handleClick}, Base);
