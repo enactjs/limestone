@@ -51,7 +51,13 @@ const backgrounds = {
 
 const skins = {
 	'Neutral': 'neutral',
-	'Light': 'light'
+	'Light': 'light',
+	'Paper': 'paper',
+	'Christmas': 'christmas',
+	'India Gold': 'indiaGold',
+	'Arcade': 'arcade',
+	'Kids': 'kids',
+	'Typewriter': 'typewriter'
 };
 
 const animationTiers = {

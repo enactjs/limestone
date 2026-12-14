@@ -13,6 +13,12 @@ const defaultConfig = {
 	skins: {
 		neutral: 'neutral',
 		light: 'light',
+		paper: 'paper',
+		christmas: 'christmas',
+		indiaGold: 'indiaGold',
+		arcade: 'arcade',
+		kids: 'kids',
+		typewriter: 'typewriter',
 		game: 'game'
 	},
 	allowedVariants: ['focusRing', 'highContrast', 'largeText', 'grayscale'],
