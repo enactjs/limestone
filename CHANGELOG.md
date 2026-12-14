@@ -4,9 +4,30 @@ The following is a curated list of changes in the Enact limestone module, newest
 
 ## [unreleased]
 
+### Changed
+
+- `limestone/Icon` `files` icon shape
+
+### Fixed
+
+- `limestone/MediaOverlay` to keep its size when `source` changes instead of shifting to a fallback size while the new media loads
+- `limestone/Panels.Panel` to reset its scroll position when the panel itself is scrolled, such as when the browser scrolls a focused child into view
+- `limestone/Scroller` and `limestone/VirtualList` to allow pointer focus on mouse down while scrolling by wheel or flick when `scrollMode` is `native`, and to prevent the default mouse down action when `spotlightDisabled` is set
+- `limestone/Scroller` to remove its document keydown listener when unmounted while a page-key or wheel scroll is in progress
+- `limestone/VirtualList` and `limestone/VirtualList.VirtualGridList` to not block key input after being unmounted while a page-key or wheel scroll is in progress
+
+## [1.14.0] - 2026-12-01
+
 ### Added
 
+- `limestone/CardSports` `secondaryScore` on `leftTeam` and `rightTeam`, shown under each team's score
 - `limestone/StarRatings` to display a star rating or let the user select one
+
+### Fixed
+
+- `limestone/Alert` and `limestone/Popup` to not pause Spotlight when `open` changes between falsy values
+- `limestone/Alert` and `limestone/Popup` to resume Spotlight when unmounted while opening
+- `limestone/PopupTabLayout` to not show the vertical tab collapse animation when opening
 
 ## [1.13.0] - 2026-11-19
 
@@ -20,6 +41,8 @@ The following is a curated list of changes in the Enact limestone module, newest
 - `limestone/FixedPopupPanels`, `limestone/FlexiblePopupPanels`, `limestone/PageViews`, `limestone/Panels`, and `limestone/WizardPanels` transitions to follow the motion tokens of the `animationTier`
 - `limestone/DatePicker`, `limestone/Picker`, `limestone/RangePicker`, and `limestone/TimePicker` transitions to follow the motion tokens of the `animationTier`
 - `limestone/Scroller`, `limestone/VirtualList`, and `limestone/VirtualGridList` scroll animation to use motion tokens (`default` speed on the high tier, `fast` speed on the low tier)
+- `limestone/Scroller` styling to match the latest GUI
+- `limestone/VirtualList` styling to match the lasted GUI
 - `limestone/WizardPanels` prop `noContentAnimation` to be removed
 
 ### Fixed

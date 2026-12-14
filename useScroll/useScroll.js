@@ -97,7 +97,7 @@ const useThemeScroll = (props, instances) => {
 
 	useEventMonitor({}, instances, {lastPointer, scrollByPageOnPointerMode});
 
-	const {handleFlick, handleMouseDown} = useEventMouse({}, instances);
+	const {handleFlick, handleMouseDown} = useEventMouse(props, instances);
 
 	const {handleTouchStart} = useEventTouch();
 
@@ -480,6 +480,7 @@ const useScroll = (props) => {
 			css.scroll,
 			overscrollCss.scroll,
 			focusableScrollbar ? css.focusableScrollbar : null,
+			focusableScrollbar === 'byEnter' ? css.focusableBodyExtend : null,
 			focusableScrollbar && isVerticalScrollbarVisible ? css.verticalPadding : null,
 			isVerticalScrollbarVisible && isHorizontalScrollbarVisible ? css.bidirectional : null
 		],

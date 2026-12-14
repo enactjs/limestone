@@ -34,7 +34,9 @@ export const _Scroller = (args) => {
 				args['focusableScrollbar']
 			],
 		horizontalScrollbar = args['horizontalScrollbar'],
-		verticalScrollbar = args['verticalScrollbar'];
+		verticalScrollbar = args['verticalScrollbar'],
+		isHorizontal = direction !== 'vertical',
+		isVertical = direction !== 'horizontal';
 	const className = classnames({
 		[css.verticalPadding]:
 			(direction !== 'horizontal' && verticalScrollbar !== 'hidden') ||
@@ -71,8 +73,8 @@ export const _Scroller = (args) => {
 		>
 			<div
 				style={{
-					height: ri.scaleToRem(2004),
-					width: ri.scaleToRem(4002)
+					height: isVertical ? ri.scaleToRem(2004) : null,
+					width: isHorizontal ? ri.scaleToRem(4002) : null
 				}}
 			>
 				<BodyText>
@@ -83,7 +85,7 @@ export const _Scroller = (args) => {
 				</BodyText>
 				<div
 					style={{
-						marginTop: ri.scaleToRem(1602)
+						marginTop: isVertical ? ri.scaleToRem(1602) : null
 					}}
 				>
 					<BodyText>
