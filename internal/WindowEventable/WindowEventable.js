@@ -17,7 +17,7 @@
 import hoc from '@enact/core/hoc';
 import {handle, forward} from '@enact/core/handle';
 import {on, off} from '@enact/core/dispatcher';
-import {useEffect} from 'react';
+import {useEffect, useRef} from 'react';
 
 /*
  * Use the `globalNode` key in the config to change which node the relevant events are attached to.
@@ -30,6 +30,10 @@ const defaultConfig = {
 const WindowEventable = hoc(defaultConfig, ({globalNode, ...events}, Wrapped) => {
 	// eslint-disable-next-line no-shadow
 	const WindowEventable = (props) => {
+		// Keep the latest props available to the listeners, which are only attached once on mount
+		const propsRef = useRef(props);
+		propsRef.current = props;
+
 		useEffect(() => {
 			switch (globalNode) {
 				case 'window':
@@ -52,7 +56,9 @@ const WindowEventable = hoc(defaultConfig, ({globalNode, ...events}, Wrapped) =>
 					localEvents[eventName] = handle(eventPayload => fn(eventPayload, props));
 				} else if (typeof fn === 'string') {
 					// Support strings, representing a callback in the props list
-					localEvents[eventName] = handle(forward(fn, props));
+					// `forward` is curried as (name, ev, props), so supply the event and the current props
+					const forwardToProp = handle(forward(fn));
+					localEvents[eventName] = (ev) => forwardToProp(ev, propsRef.current);
 				}
 			}
 

@@ -18,6 +18,39 @@ describe('WindowEventable', () => {
 		expect(handleKeyDown.mock.calls[0][1]).toMatchObject({title: 'keys'});
 	});
 
+	test('should forward window events to the prop named by a string config value', () => {
+		const handleWindowKeyDown = jest.fn();
+		const Component = WindowEventable({onKeyDown: 'onWindowKeyDown'}, Base);
+
+		render(<Component onWindowKeyDown={handleWindowKeyDown} />);
+		fireEvent.keyDown(window, {keyCode: 13});
+
+		expect(handleWindowKeyDown).toHaveBeenCalledTimes(1);
+		expect(handleWindowKeyDown.mock.calls[0][0]).toMatchObject({type: 'keydown', keyCode: 13});
+	});
+
+	test('should forward window events to the current prop when it changes after mount', () => {
+		const firstHandler = jest.fn();
+		const secondHandler = jest.fn();
+		const Component = WindowEventable({onKeyDown: 'onWindowKeyDown'}, Base);
+
+		const {rerender} = render(<Component onWindowKeyDown={firstHandler} />);
+		rerender(<Component onWindowKeyDown={secondHandler} />);
+		fireEvent.keyDown(window, {keyCode: 13});
+
+		expect(firstHandler).not.toHaveBeenCalled();
+		expect(secondHandler).toHaveBeenCalledTimes(1);
+		expect(secondHandler.mock.calls[0][0]).toMatchObject({type: 'keydown', keyCode: 13});
+	});
+
+	test('should not throw when the prop named by a string config value is not set', () => {
+		const Component = WindowEventable({onKeyDown: 'onWindowKeyDown'}, Base);
+
+		render(<Component />);
+
+		expect(() => fireEvent.keyDown(window, {keyCode: 13})).not.toThrow();
+	});
+
 	test('should listen on the document when `globalNode` is "document"', () => {
 		const handleClick = jest.fn();
 		const Component = WindowEventable({globalNode: 'document', onClick: handleClick}, Base);
