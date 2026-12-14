@@ -6,15 +6,29 @@
 	// and updates dynamically based on which variable-set is loaded.
 	@import "./color-mixins.less";
 
-	// Neutral Skin
-	&:global(.neutral) {
+	// Neutral Skin and the design token theme skins
+	// These skins use the neutral rules. Their look comes from the design token themes
+	// (paper.css, game.css, game_green.css, ...), which override token values under the skin class.
+	&:global(.neutral),
+	&:global(.paper),
+	&:global(.christmas),
+	&:global(.indiaGold),
+	&:global(.arcade),
+	&:global(.kids),
+	&:global(.typewriter),
+	&:global(.game) {
 		// Load the limestone neutral rules into this scope
 		@import (multiple) "./variables-base.less";
 		@import (multiple) "./colors.less";
 
 		@componentRules();
+	}
 
-		// High Contrast Variant
+	// High Contrast Variant
+	&:global(.neutral) {
+		@import (multiple) "./variables-base.less";
+		@import (multiple) "./colors.less";
+
 		:global(.enact-a11y-high-contrast) &:global(.highContrast) {
 			@import "./colors-highcontrast.less";
 
@@ -28,75 +42,5 @@
 		@import (multiple) "./colors.less";
 
 		@componentRules();
-	}
-
-	// Paper Skin
-	&:global(.paper) {
-		@import (multiple) "./variables-base.less";
-		@import (multiple) "./colors.less";
-
-		@componentRules();
-	}
-
-	// Christmas Skin
-	&:global(.christmas) {
-		@import (multiple) "./variables-base.less";
-		@import (multiple) "./colors.less";
-
-		@componentRules();
-	}
-
-	// India Gold Skin
-	&:global(.indiaGold) {
-		@import (multiple) "./variables-base.less";
-		@import (multiple) "./colors.less";
-
-		@componentRules();
-	}
-
-	// Arcade Skin
-	&:global(.arcade) {
-		@import (multiple) "./variables-base.less";
-		@import (multiple) "./colors.less";
-
-		@componentRules();
-	}
-
-	// Kids Skin
-	&:global(.kids) {
-		@import (multiple) "./variables-base.less";
-		@import (multiple) "./colors.less";
-
-		@componentRules();
-	}
-
-	// Typewriter Skin
-	&:global(.typewriter) {
-		@import (multiple) "./variables-base.less";
-		@import (multiple) "./colors.less";
-
-		@componentRules();
-	}
-
-	// Game Skin
-	&:global(.game) {
-		@import (multiple) "./variables-base.less";
-		@import (multiple) "./colors.less";
-		@import "./variables-game.less";
-		@import "./colors-game.less";
-
-		@componentRules();
-
-		:global(.green) & {
-			@import "./colors-game-green.less";
-
-			@componentRules();
-		}
-
-		:global(.orange) & {
-			@import "./colors-game-orange.less";
-
-			@componentRules();
-		}
 	}
 }

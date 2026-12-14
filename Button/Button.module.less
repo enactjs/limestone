@@ -274,11 +274,17 @@
 
 		.bg {
 			.lime-button-resting-bg-colors();
-			border-width: @lime-button-bg-border-width;
-			border-style: @lime-button-bg-border-style;
+			border-style: none;
 			border-color: @lime-button-outline-border-color;
 			border-radius: @lime-button-border-radius;
 			.lime-focus-out-motion(small);
+		}
+
+		// A theme can draw a border around the background (border.button-bg). Icon-only buttons
+		// never take it, and .bordered below replaces it.
+		&:not(.iconOnly) .bg {
+			border-width: @lime-button-bg-border-width;
+			border-style: solid;
 		}
 
 		&.bordered {
@@ -334,7 +340,6 @@
 
 		&.iconOnly {
 			.bg {
-				border: @lime-button-icononly-bg-border;
 				border-radius: @lime-button-icononly-border-radius;
 			}
 		}

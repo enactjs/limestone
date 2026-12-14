@@ -28,10 +28,9 @@
 
 // Overlay Alert
 // ---------------------------------------
-@lime-alert-overlay-bg-color: var(--semantic-color-background-popup-default);
-@lime-alert-overlay-bg-color-opacity: 1;
+@lime-alert-overlay-bg-color: var(--semantic-color-background-alert-overlay);
 @lime-alert-overlay-button-bg-color: var(--semantic-color-surface-popup-default);
-@lime-alert-overlay-label-color: var(--semantic-color-on-background-popup-main);
+@lime-alert-overlay-label-color: var(--semantic-color-on-background-alert-overlay);
 @lime-alert-overlay-label-sub-color: var(--semantic-color-on-background-popup-sub);
 @lime-alert-overlay-outline-style: none;
 
@@ -62,7 +61,7 @@
 // Alert
 // ---------------------------------------
 @lime-alert-full-bg-color: var(--semantic-color-background-full-default);
-@lime-alert-overlay-shadow: @lime-shadow-medium;
+@lime-alert-overlay-shadow: var(--semantic-shadow-alert-overlay-offset-x) var(--semantic-shadow-alert-overlay-offset-y) var(--semantic-shadow-alert-overlay-blur) var(--semantic-shadow-alert-overlay-color), inset 0 0 0 var(--semantic-border-alert-overlay-ring) var(--semantic-color-stroke-alert-overlay-ring);
 
 // Button
 // ---------------------------------------
@@ -93,7 +92,7 @@
 @lime-button-text-shadow: @lime-header-text-shadow;
 @lime-button-filter-focused: none;
 @lime-button-filter-selected: none;
-@lime-button-icononly-bg-focused-color: '';
+@lime-button-icononly-bg-focused-color: var(--semantic-color-surface-icon-button-focused);
 
 // Card
 // ---------------------------------------
@@ -188,7 +187,7 @@
 @lime-heading-label-main-color: var(--semantic-color-on-background-main);
 @lime-heading-label-sub-color: var(--semantic-color-on-background-sub);
 @lime-heading-label-tiny-color: var(--semantic-color-on-background-heading);
-@lime-heading-border-color: @lime-heading-label-main-color;
+@lime-heading-border-color: var(--semantic-color-stroke-heading-line);
 
 // HolePunchScrim
 // ---------------------------------------
@@ -266,11 +265,12 @@
 // ---------------------------------------
 @lime-item-label-main-selected-color: var(--semantic-color-on-background-main);
 @lime-item-label-sub-color: var(--semantic-color-on-background-sub);
-@lime-item-label-sub-focused-color: var(--semantic-color-on-surface-sub-focused);
+@lime-item-label-sub-focused-color: var(--semantic-color-on-surface-item-sub-focused);
 @lime-item-label-sub-selected-color: var(--semantic-color-on-background-sub);
 @lime-item-container-selected-color: ~"color(from" var(--semantic-color-surface-default-translucent) ~"srgb r g b / 0.1)";
 @lime-item-container-disabled-focused-color: var(--semantic-color-surface-default-disabled-focused);
-@lime-item-focus-background: '';
+@lime-item-focus-bg-color: var(--semantic-color-surface-item-focused);
+@lime-item-focus-gradient-color: var(--semantic-color-surface-item-focus-gradient);
 
 // KeyGuide
 // ---------------------------------------
@@ -351,7 +351,7 @@
 @lime-radioitem-item-container-selected-color: transparent;
 @lime-radioitem-container-color: transparent;
 @lime-radioitem-container-focused-color: transparent;
-@lime-radioitem-container-selected-color: var(--semantic-color-surface-highlight);
+@lime-radioitem-container-selected-color: var(--semantic-color-surface-radio-item-selected);
 @lime-radioitem-container-selected-focused-color: @lime-radioitem-container-selected-color;
 @lime-radioitem-border-color: var(--semantic-color-stroke-selection-inactive);
 @lime-radioitem-border-focused-color: var(--semantic-color-stroke-selection-inactive-focused);
