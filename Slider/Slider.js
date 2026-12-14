@@ -36,7 +36,7 @@ import classnames from 'classnames';
 import PropTypes from 'prop-types';
 import anyPass from 'ramda/src/anyPass';
 import compose from 'ramda/src/compose';
-import {useEffect, useLayoutEffect, useMemo, useRef} from 'react';
+import {memo, useEffect, useLayoutEffect, useMemo, useRef} from 'react';
 
 import {ProgressBarTooltip} from '../ProgressBar';
 import Skinnable from '../Skinnable';
@@ -674,9 +674,10 @@ const SliderDecorator = compose(
  * @public
  */
 
-const Slider = SliderDecorator(SliderBase);
+const DecoratedSlider = SliderDecorator(SliderBase);
+DecoratedSlider.defaultPropValues = sliderDefaultProps;
 
-Slider.defaultPropValues = sliderDefaultProps;
+const Slider = memo(DecoratedSlider);
 
 /**
  * A {@link limestone/TooltipDecorator.Tooltip|Tooltip} specifically adapted for use with

@@ -59,7 +59,7 @@ export const _Sprite = (args) => {
 
 boolean('stopped', _Sprite, Config);
 range('duration', _Sprite, Config, {min: 500, max: 10000, step: 250}, 1000);
-select('iterations', _Sprite, prop.iterations, Config);
+select('iterations', _Sprite, prop.iterations, Sprite);
 
 _Sprite.storyName = 'Sprite';
 _Sprite.parameters = {
