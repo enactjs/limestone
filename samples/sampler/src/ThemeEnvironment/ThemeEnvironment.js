@@ -52,7 +52,7 @@ const StorybookDecorator = (story, config = {}) => {
 
 	const {globals} = config;
 
-	const componentName = config.kind.replace(/^([^/]+)\//, '');
+	const componentName = config.title.replace(/^([^/]+)\//, '');
 
 	// NOTE: 'config' object is not extensible.
 	const hasInfoText = config.parameters && config.parameters.info && config.parameters.info.text;
@@ -97,7 +97,7 @@ const StorybookDecorator = (story, config = {}) => {
 	return (
 		<Theme
 			className={classnames(classes)}
-			title={componentName === config.name ? `${config.kind}`.replace(/\//g, ' ').trim() : `${componentName} ${config.name}`}
+			title={componentName === config.name ? `${config.title}`.replace(/\//g, ' ').trim() : `${componentName} ${config.name}`}
 			description={hasInfoText ? config.parameters.info.text : null}
 			locale={globals.locale}
 			textSize={JSON.parse(globals['large text']) ? 'large' : 'normal'}
