@@ -62,6 +62,18 @@ describe('WindowEventable', () => {
 		expect(wrappedProps).toHaveProperty('title', 'keys');
 	});
 
+	test('should call a configured function with the current props when they change after mount', () => {
+		const handleKeyDown = jest.fn();
+		const Component = WindowEventable({onKeyDown: handleKeyDown}, Base);
+
+		const {rerender} = render(<Component title="a" />);
+		rerender(<Component title="b" />);
+		fireEvent.keyDown(window, {keyCode: 13});
+
+		expect(handleKeyDown).toHaveBeenCalledTimes(1);
+		expect(handleKeyDown.mock.calls[0][1]).toMatchObject({title: 'b'});
+	});
+
 	test('should listen on the document when `globalNode` is "document"', () => {
 		const handleClick = jest.fn();
 		const Component = WindowEventable({globalNode: 'document', onClick: handleClick}, Base);

@@ -15,9 +15,9 @@
  */
 
 import hoc from '@enact/core/hoc';
-import {handle, forward} from '@enact/core/handle';
+import {forward} from '@enact/core/handle';
 import {on, off} from '@enact/core/dispatcher';
-import {useEffect, useRef} from 'react';
+import {useEffect, useLayoutEffect, useRef} from 'react';
 
 /*
  * Use the `globalNode` key in the config to change which node the relevant events are attached to.
@@ -32,7 +32,10 @@ const WindowEventable = hoc(defaultConfig, ({globalNode, ...events}, Wrapped) =>
 	const WindowEventable = (props) => {
 		// Keep the latest props available to the listeners, which are only attached once on mount
 		const propsRef = useRef(props);
-		propsRef.current = props;
+
+		useLayoutEffect(() => {
+			propsRef.current = props;
+		});
 
 		useEffect(() => {
 			switch (globalNode) {
@@ -53,12 +56,10 @@ const WindowEventable = hoc(defaultConfig, ({globalNode, ...events}, Wrapped) =>
 
 				if (typeof fn === 'function') {
 					// Support functions passed directly into the config
-					localEvents[eventName] = handle(eventPayload => fn(eventPayload, props));
+					localEvents[eventName] = (ev) => fn(ev, propsRef.current);
 				} else if (typeof fn === 'string') {
 					// Support strings, representing a callback in the props list
-					// `forward` is curried as (name, ev, props), so supply the event and the current props
-					const forwardToProp = handle(forward(fn));
-					localEvents[eventName] = (ev) => forwardToProp(ev, propsRef.current);
+					localEvents[eventName] = (ev) => forward(fn, ev, propsRef.current);
 				}
 			}
 
