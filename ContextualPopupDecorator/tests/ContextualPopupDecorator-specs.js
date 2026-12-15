@@ -4,6 +4,7 @@ import {FloatingLayerDecorator} from '@enact/ui/FloatingLayer';
 import '@testing-library/jest-dom';
 import {act, fireEvent, render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {createRef} from 'react';
 
 import Button from '../../Button';
 import {ContextualPopupDecorator} from '../ContextualPopupDecorator';
@@ -637,6 +638,68 @@ describe('ContextualPopupDecorator Specs', () => {
 		expect(scrimAfter.style.getPropertyValue('--hole-height')).toBe(toRem(updatedRect.height));
 		expect(scrimAfter.style.getPropertyValue('--hole-top')).toBe(toRem(updatedRect.top));
 		expect(scrimAfter.style.getPropertyValue('--hole-left')).toBe(toRem(updatedRect.left));
+	});
+
+	// The ref API is registered through ApiDecorator. It has to keep working after re-renders and
+	// move an open popup when its measured size changes.
+	test('should reposition an open popup when positionContextualPopup is called', () => {
+		const ref = createRef();
+		const Root = FloatingLayerDecorator('div');
+		const activatorRect = {width: 100, height: 40, top: 800, left: 400, bottom: 840, right: 500};
+		let popupRect = {width: 120, height: 80, top: 0, left: 0, bottom: 80, right: 120};
+		const originalInnerWidth = window.innerWidth;
+		const originalInnerHeight = window.innerHeight;
+
+		window.innerWidth = 1920;
+		window.innerHeight = 1080;
+		global.Element.prototype.getBoundingClientRect = jest.fn(function () {
+			if (typeof this.closest === 'function' && this.closest('[role="alert"]')) {
+				return {...popupRect};
+			}
+
+			return {...activatorRect};
+		});
+
+		try {
+			const popup = () => <div>Item</div>;
+			const {rerender} = render(
+				<Root>
+					<ContextualButton direction="above" popupComponent={popup} ref={ref}>
+						Hello
+					</ContextualButton>
+				</Root>
+			);
+
+			expect(ref.current.positionContextualPopup).toEqual(expect.any(Function));
+
+			rerender(
+				<Root>
+					<ContextualButton direction="above" open popupComponent={popup} ref={ref}>
+						Hello
+					</ContextualButton>
+				</Root>
+			);
+
+			const popupContainer = screen.getByRole('alert').querySelector('[class][style]');
+			const topBefore = popupContainer.style.top;
+
+			expect(topBefore).not.toBe('');
+
+			// Content grew. Nothing else repositions the popup until the ref API is called.
+			popupRect = {width: 120, height: 280, top: 0, left: 0, bottom: 280, right: 120};
+
+			act(() => {
+				ref.current.positionContextualPopup();
+			});
+
+			const topAfter = screen.getByRole('alert').querySelector('[class][style]').style.top;
+
+			expect(topAfter).not.toBe(topBefore);
+			expect(parseFloat(topAfter)).toBeLessThan(parseFloat(topBefore));
+		} finally {
+			window.innerWidth = originalInnerWidth;
+			window.innerHeight = originalInnerHeight;
+		}
 	});
 
 	test('should create and observe with `ResizeObserver` when the popup opened and disconnect when the popup closed', () => {

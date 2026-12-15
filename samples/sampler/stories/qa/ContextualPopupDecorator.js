@@ -5,7 +5,7 @@ import Slider from '@enact/limestone/Slider';
 import {select} from '@enact/storybook-utils/addons/controls';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
 import ri from '@enact/ui/resolution';
-import {Component} from 'react';
+import {Component, createRef} from 'react';
 
 const ContextualButton = ContextualPopupDecorator(Button);
 const Config = mergeComponentMetadata('ContextualButton', ContextualButton);
@@ -280,3 +280,59 @@ select(
 );
 
 WithSliderTooltip.storyName = 'with Slider Tooltip';
+
+class ContextualPopupWithResizableContent extends Component {
+	constructor (props) {
+		super(props);
+
+		this.state = {count: 1, open: false};
+		this.contextualPopupRef = createRef();
+	}
+
+	handleOpenToggle = () => {
+		this.setState(({open}) => ({open: !open}));
+	};
+
+	handleAddItem = () => {
+		this.setState(({count}) => ({count: count + 1}), () => {
+			this.contextualPopupRef.current.positionContextualPopup();
+		});
+	};
+
+	renderPopup = () => (
+		<div>
+			{Array.from({length: this.state.count}, (_, index) => (
+				<Button key={index} style={buttonMargin()}>{`Item ${index + 1}`}</Button>
+			))}
+			<Button onClick={this.handleAddItem} style={buttonMargin()}>Add Item</Button>
+		</div>
+	);
+
+	render () {
+		return (
+			<ContextualButton
+				direction="above center"
+				onClose={this.handleOpenToggle}
+				onClick={this.handleOpenToggle}
+				open={this.state.open}
+				popupComponent={this.renderPopup}
+				ref={this.contextualPopupRef}
+			>
+				Open Popup
+			</ContextualButton>
+		);
+	}
+}
+
+export const WithResizableContent = () => (
+	<div style={{textAlign: 'center', marginTop: ri.scaleToRem(540)}}>
+		<ContextualPopupWithResizableContent />
+	</div>
+);
+
+WithResizableContent.storyName = 'with resizable content';
+WithResizableContent.parameters = {
+	controls: {
+		hideNoControlsWarning: true
+	}
+};

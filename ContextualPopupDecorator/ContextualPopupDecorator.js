@@ -22,7 +22,7 @@ import FloatingLayer from '@enact/ui/FloatingLayer';
 import ri from '@enact/ui/resolution';
 import compose from 'ramda/src/compose';
 import PropTypes from 'prop-types';
-import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 
 import {ContextualPopup} from './ContextualPopup';
 import HolePunchScrim from './HolePunchScrim';
@@ -121,12 +121,13 @@ const Decorator = hoc(defaultConfig, (config, Wrapped) => {
 
 		const keyDownRef = useRef(null);
 		const keyUpRef = useRef(null);
+		// Stable object passed to ApiDecorator. Its method always calls the latest callback.
+		const positionContextualPopupRef = useRef(null);
+		const apiProvider = useRef({
+			positionContextualPopup: () => positionContextualPopupRef.current()
+		});
 
 		const containerId = useMemo(() => Spotlight.add(componentProps.popupSpotlightId), [componentProps.popupSpotlightId]);
-
-		if (componentProps.setApiProvider) {
-			componentProps.setApiProvider();
-		}
 
 		const distances = useCallback(() => {
 			const MARGIN = ri.scale(noArrow ? 0 : 12);
@@ -417,6 +418,16 @@ const Decorator = hoc(defaultConfig, (config, Wrapped) => {
 				}
 			}
 		}, [adjustDirection, arrowPosition, calcOverflow, componentProps, containerPosition, direction, getArrowPosition, getContainerPosition]);
+
+		positionContextualPopupRef.current = positionContextualPopup;
+
+		// Register once. Later renders only update the ref, so the ref API is not stale.
+		const {setApiProvider} = componentProps;
+		useLayoutEffect(() => {
+			if (setApiProvider) {
+				setApiProvider(apiProvider.current);
+			}
+		}, [setApiProvider]);
 
 		const getContainerNode = useCallback((node) => {
 			containerNode.current = node;
