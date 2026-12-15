@@ -420,7 +420,11 @@ describe('AlertOverlay specs', () => {
 
 			expect(screen.getByText('alert message')).toBeInTheDocument();
 			expect(screen.getByText('yes')).toBeInTheDocument();
-			expect(screen.getByRole('alert')).toHaveClass('medium', 'horizontal');
+
+			const alert = screen.getByRole('alert');
+
+			expect(alert).toHaveClass('horizontal');
+			expect(alert).not.toHaveClass('vertical');
 		});
 
 		test('should forward `onHide` when the hide transition ends', () => {
