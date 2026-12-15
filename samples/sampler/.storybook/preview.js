@@ -57,7 +57,10 @@ const skins = {
 	'India Gold': 'indiaGold',
 	'Arcade': 'arcade',
 	'Kids': 'kids',
-	'Typewriter': 'typewriter'
+	'Typewriter': 'typewriter',
+	'Game': 'game',
+	'Game Green': 'game-green',
+	'Game Orange': 'game-orange'
 };
 
 const animationTiers = {

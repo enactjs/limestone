@@ -46,6 +46,12 @@ const PanelsBase = kind({
 
 const Theme = ThemeDecorator({overlay: false, rootId: 'storybook-root'}, PanelsBase);
 
+// The game colour variants are the game skin under an ancestor class (game_green.css matches `.green .game`).
+const gameColorVariants = {
+	'game-green': 'green',
+	'game-orange': 'orange'
+};
+
 const StorybookDecorator = (story, config = {}) => {
 	// Executing `story` here allows the story controls to register and render before the global variable below.
 	const sample = story();
@@ -67,6 +73,17 @@ const StorybookDecorator = (story, config = {}) => {
 	if (Object.keys(classes).length > 0) {
 		classes.debug = true;
 	}
+
+	const gameColorVariant = gameColorVariants[globals.skin];
+	const skin = gameColorVariant ? 'game' : globals.skin;
+
+	// Put the colour variant class on <body> so it is an ancestor of the theme root and the floating layer.
+	useEffect(() => {
+		if (!gameColorVariant) return;
+
+		document.body.classList.add(gameColorVariant);
+		return () => document.body.classList.remove(gameColorVariant);
+	}, [gameColorVariant]);
 
 	/* Custom theme support for the webOS device only */
 	useEffect(() => {
@@ -107,7 +124,7 @@ const StorybookDecorator = (story, config = {}) => {
 			style={{
 				'--lime-env-background': globals.background === 'default' ? '' : globals.background
 			}}
-			skin={globals.skin}
+			skin={skin}
 			{...hasProps ? config.parameters.props : null}
 		>
 			{sample}
