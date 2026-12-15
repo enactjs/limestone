@@ -76,7 +76,7 @@ const WindowEventable = hoc(defaultConfig, ({globalNode, ...events}, Wrapped) =>
 					}
 				}
 			};
-		}, []); // eslint-disable-line react-hooks/exhaustive-deps
+		}, []);
 
 		const rest = Object.assign({}, props);
 		for (const [eventName, fn] of Object.entries(events)) {
