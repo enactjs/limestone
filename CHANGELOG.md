@@ -4,9 +4,18 @@ The following is a curated list of changes in the Enact limestone module, newest
 
 ## [unreleased]
 
+### Deprecated
+
+- `applySkins` LESS mixin in `limestone/styles/skin.less`, to be removed in 2.0.0. Write the rules without the wrapper instead; the skin look comes from the design token themes
+
+### Added
+
+- `limestone/Skinnable` `skinnable` class on every skinnable component
+
 ### Changed
 
 - `limestone/Icon` `files` icon shape
+- Limestone styles to output each component rule once instead of once per skin, and to take the high contrast colors from the design token `high_contrast` theme
 
 ### Fixed
 

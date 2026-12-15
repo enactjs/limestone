@@ -2,7 +2,7 @@
 //
 @import "../styles/skin.less";
 
-.applySkins({
+:where(:global(.skinnable)) {
 	.switchItem {
 		&.selected {
 			.bg {
@@ -10,4 +10,4 @@
 			}
 		}
 	}
-});
+}

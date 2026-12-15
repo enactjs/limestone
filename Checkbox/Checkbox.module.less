@@ -162,51 +162,49 @@
 	// asChild depends on the status of the parent for focus and disabled states.
 	//
 
-	.applySkins({
-		// Set up the background for standalone (and independently spottable) versions
-		&.standalone {
-			@checkbox-standalone-rules();
-		}
-		// Spottable version of the Checkbox
-		.spottable(@checkbox-standalone-rules);
+	// Set up the background for standalone (and independently spottable) versions
+	&.standalone {
+		@checkbox-standalone-rules();
+	}
+	// Spottable version of the Checkbox
+	.spottable(@checkbox-standalone-rules);
 
-		// Resting
-		@checkbox-resting();
+	// Resting
+	@checkbox-resting();
 
-		// Focus
+	// Focus
+	.focus({
+		@checkbox-focus();
+	});
+
+	:global(.noAnimation) & {
 		.focus({
-			@checkbox-focus();
-		});
+			.bg {
+				box-shadow: none;
+			}
+		})
+	}
 
-		:global(.noAnimation) & {
-			.focus({
-				.bg {
-					box-shadow: none;
-				}
-			})
+	// Disabled
+	.lime-disabled({
+		.icon {
+			.lime-disabled-colors();
 		}
 
-		// Disabled
-		.lime-disabled({
+		// Disabled + Focus
+		.focus({
+			@checkbox-disabled-focus();
+
 			.icon {
-				.lime-disabled-colors();
+				.lime-disabled-focus-content-colors();
 			}
-
-			// Disabled + Focus
-			.focus({
-				@checkbox-disabled-focus();
-
-				.icon {
-					.lime-disabled-focus-content-colors();
-				}
-			});
 		});
 	});
 }
 
 // The following target instances where the checkbox is inside another component and that
 // component is receiving the disabled/focused etc states, rather than checkbox directly.
-.applySkins({
+:where(:global(.skinnable)) {
 	.focus({
 		& .checkbox {
 			@checkbox-focus();
@@ -220,17 +218,17 @@
 			}
 		});
 	}
-});
+}
 
-.applySkins({
+:where(:global(.skinnable)) {
 	.disabled({
 		&.checkbox {
 			@checkbox-disabled-resting();
 		}
 	});
-});
+}
 
-.applySkins({
+:where(:global(.skinnable)) {
 	.focus({
 		.disabled({
 			& .checkbox {
@@ -244,4 +242,4 @@
 			}
 		});
 	});
-});
+}

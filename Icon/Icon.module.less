@@ -45,16 +45,14 @@
 	}
 
 	// Skin colors
-	.applySkins({
-		color: inherit;
-	});
+	color: inherit;
 }
 
-.applySkins({
+:where(:global(.skinnable)) {
 	.focus({
 		.icon {
 			background-position: center 100%;
 			color: inherit;
 		}
 	}, parent);
-});
+}

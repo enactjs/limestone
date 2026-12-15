@@ -76,83 +76,81 @@
 		}
 	}
 
-	.applySkins({
-		background: @lime-keyguide-container-color;
-		outline-color: @lime-keyguide-outline-color;
-		outline-width: @lime-overlay-outline-width;
-		outline-style: @lime-overlay-outline-style;
-		outline-offset: calc(-1 * @lime-overlay-outline-width);
+	background: @lime-keyguide-container-color;
+	outline-color: @lime-keyguide-outline-color;
+	outline-width: @lime-overlay-outline-width;
+	outline-style: @lime-overlay-outline-style;
+	outline-offset: calc(-1 * @lime-overlay-outline-width);
 
-		.red {
-			background-color: @lime-keyguide-colordot-red-color;
+	.red {
+		background-color: @lime-keyguide-colordot-red-color;
+	}
+
+	.green {
+		background-color: @lime-keyguide-colordot-green-color;
+	}
+
+	.yellow {
+		background-color: @lime-keyguide-colordot-yellow-color;
+	}
+
+	.blue {
+		background-color: @lime-keyguide-colordot-blue-color;
+	}
+
+	.item {
+		color: @lime-keyguide-label-color;
+
+		.icon {
+			color: @lime-keyguide-icon-color;
 		}
+	}
 
-		.green {
-			background-color: @lime-keyguide-colordot-green-color;
-		}
-
-		.yellow {
-			background-color: @lime-keyguide-colordot-yellow-color;
-		}
-
-		.blue {
-			background-color: @lime-keyguide-colordot-blue-color;
-		}
-
-		.item {
+	.imageItem {
+		.bodyText {
 			color: @lime-keyguide-label-color;
+		}
+	}
 
-			.icon {
-				color: @lime-keyguide-icon-color;
-			}
-		}
+	&.iconGuide {
+		box-shadow: @lime-keyguide-icon-shadow;
+	}
 
-		.imageItem {
-			.bodyText {
-				color: @lime-keyguide-label-color;
-			}
-		}
+	&.imageGuide {
+		box-shadow: @lime-keyguide-image-shadow;
+	}
 
-		&.iconGuide {
-			box-shadow: @lime-keyguide-icon-shadow;
-		}
+	&:not(.noArrow):after {
+		position: absolute;
+		border-width: @lime-keyguide-arrow-border-width;
+		border-style: solid;
+		content: '';
+	}
 
-		&.imageGuide {
-			box-shadow: @lime-keyguide-image-shadow;
-		}
+	&.bottomArrow:after {
+		border-color: @lime-keyguide-container-color transparent transparent transparent;
+		left: 50%;
+		top: 100%;
+		transform: translateX(-50%);
+	}
 
-		&:not(.noArrow):after {
-			position: absolute;
-			border-width: @lime-keyguide-arrow-border-width;
-			border-style: solid;
-			content: '';
-		}
+	&.topArrow:after {
+		border-color: transparent transparent @lime-keyguide-container-color transparent;
+		left: 50%;
+		bottom: 100%;
+		transform: translateX(-50%);
+	}
+	&.leftArrow:after {
+		border-color: transparent @lime-keyguide-container-color transparent transparent ;
+		right: 100%;
+		top: 50%;
+		transform: translateY(-50%);
+	}
 
-		&.bottomArrow:after {
-			border-color: @lime-keyguide-container-color transparent transparent transparent;
-			left: 50%;
-			top: 100%;
-			transform: translateX(-50%);
-		}
-
-		&.topArrow:after {
-			border-color: transparent transparent @lime-keyguide-container-color transparent;
-			left: 50%;
-			bottom: 100%;
-			transform: translateX(-50%);
-		}
-		&.leftArrow:after {
-			border-color: transparent @lime-keyguide-container-color transparent transparent ;
-			right: 100%;
-			top: 50%;
-			transform: translateY(-50%);
-		}
-
-		&.rightArrow:after {
-			border-color: transparent transparent transparent @lime-keyguide-container-color;
-			left: 100%;
-			top: 50%;
-			transform: translateY(-50%);
-		}
-	});
+	&.rightArrow:after {
+		border-color: transparent transparent transparent @lime-keyguide-container-color;
+		left: 100%;
+		top: 50%;
+		transform: translateY(-50%);
+	}
 }

@@ -118,22 +118,20 @@
 	}
 
 	// Skin colors
-	.applySkins({
-		.fullscreen {
-			.miniFeedback {
-				background-color: @lime-video-tooltip-background-color;
-				color: @lime-video-player-label-color;
-			}
-
-			.bottom {
-				background-color: @lime-video-player-bottom-bg-color;
-			}
+	.fullscreen {
+		.miniFeedback {
+			background-color: @lime-video-tooltip-background-color;
+			color: @lime-video-player-label-color;
 		}
 
-		.overlay {
-			&.scrim::after {
-				background: @lime-video-player-scrim-gradient-color;
-			}
+		.bottom {
+			background-color: @lime-video-player-bottom-bg-color;
 		}
-	});
+	}
+
+	.overlay {
+		&.scrim::after {
+			background: @lime-video-player-scrim-gradient-color;
+		}
+	}
 }

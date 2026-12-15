@@ -130,68 +130,66 @@
 	.locale-japanese-line-break();
 
 	// Skin colors
-	.applySkins({
+	.bg {
+		.lime-spotlight-resting-bg-colors();
+	}
+
+	.label {
+		color: @lime-item-label-sub-color;
+	}
+
+	&.selected {
+		color: @lime-item-label-main-selected-color;
+
 		.bg {
-			.lime-spotlight-resting-bg-colors();
+			opacity: 1;
+			background-color: @lime-item-container-selected-color;
 		}
 
 		.label {
-			color: @lime-item-label-sub-color;
+			color: @lime-item-label-sub-selected-color;
+		}
+	}
+
+	.focus({
+		.lime-spotlight-focus-text-colors();
+
+		.bg {
+			.lime-spotlight-focus-bg-colors();
+			background-color: @lime-item-focus-bg-color;
+			background-image: linear-gradient(270deg, transparent, @lime-item-focus-gradient-color);
 		}
 
-		&.selected {
-			color: @lime-item-label-main-selected-color;
+		.label {
+			color: @lime-item-label-sub-focused-color;
+		}
+	});
 
+	:global(.noAnimation) & {
+		.focus({
 			.bg {
-				opacity: 1;
-				background-color: @lime-item-container-selected-color;
+				box-shadow: none;
 			}
+		})
+	}
 
-			.label {
-				color: @lime-item-label-sub-selected-color;
-			}
+	.lime-disabled({
+		.slotBefore,
+		.itemContent,
+		.slotAfter {
+			.lime-disabled-colors();
 		}
 
 		.focus({
-			.lime-spotlight-focus-text-colors();
-
 			.bg {
-				.lime-spotlight-focus-bg-colors();
-				background-color: @lime-item-focus-bg-color;
-				background-image: linear-gradient(270deg, transparent, @lime-item-focus-gradient-color);
+				background-color: @lime-item-container-disabled-focused-color;
 			}
 
-			.label {
-				color: @lime-item-label-sub-focused-color;
-			}
-		});
-
-		:global(.noAnimation) & {
-			.focus({
-				.bg {
-					box-shadow: none;
-				}
-			})
-		}
-
-		.lime-disabled({
 			.slotBefore,
 			.itemContent,
 			.slotAfter {
-				.lime-disabled-colors();
+				.lime-disabled-focus-content-colors();
 			}
-
-			.focus({
-				.bg {
-					background-color: @lime-item-container-disabled-focused-color;
-				}
-
-				.slotBefore,
-				.itemContent,
-				.slotAfter {
-					.lime-disabled-focus-content-colors();
-				}
-			});
 		});
 	});
 }

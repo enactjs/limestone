@@ -156,125 +156,123 @@
 	}
 
 	// Skin colors
-	.applySkins({
-		&::before {
-			.lime-spotlight-resting-bg-colors();
-		}
+	&::before {
+		.lime-spotlight-resting-bg-colors();
+	}
 
-		.selectionContainer::after {
-			border-color: @lime-imageitem-image-border-color;
-		}
+	.selectionContainer::after {
+		border-color: @lime-imageitem-image-border-color;
+	}
 
-		.selectionIcon {
-			background-color: @lime-imageitem-selection-container-color;
-			color: @lime-imageitem-selection-icon-color;
-		}
+	.selectionIcon {
+		background-color: @lime-imageitem-selection-container-color;
+		color: @lime-imageitem-selection-icon-color;
+	}
 
+	.caption {
+		color: @lime-imageitem-label-main-color;
+	}
+
+	.label {
+		color: @lime-imageitem-label-sub-color;
+	}
+
+	&.selected {
 		.caption {
-			color: @lime-imageitem-label-main-color;
+			color: @lime-imageitem-label-main-selected-color;
 		}
 
 		.label {
-			color: @lime-imageitem-label-sub-color;
+			color: @lime-imageitem-label-sub-selected-color;
 		}
 
-		&.selected {
-			.caption {
-				color: @lime-imageitem-label-main-selected-color;
-			}
+		.selectionContainer::after {
+			border-color: @lime-imageitem-selected-image-border-color;
+		}
 
-			.label {
-				color: @lime-imageitem-label-sub-selected-color;
-			}
+		.selectionIcon {
+			background-color: @lime-imageitem-selection-container-selected-color;
+			color: @lime-imageitem-selection-icon-selected-color;
+		}
+	}
 
+	&.vertical {
+		&.fullImage {
 			.selectionContainer::after {
-				border-color: @lime-imageitem-selected-image-border-color;
+				border-color: @lime-imageitem-full-image-border-color;
 			}
 
-			.selectionIcon {
-				background-color: @lime-imageitem-selection-container-selected-color;
-				color: @lime-imageitem-selection-icon-selected-color;
+			.lime-focus-highlight(image)
+		}
+	}
+
+	.focus({
+		.lime-spotlight-focus-text-colors();
+
+		.disabled({
+			opacity: @lime-disabled-focus-content-opacity;
+
+			.caption,
+			.label {
+				opacity: @lime-disabled-focus-content-opacity;
 			}
+		});
+
+		&::before {
+			.lime-spotlight-focus-bg-colors();
+		}
+
+		.selectionIcon {
+			background-color: @lime-imageitem-selection-container-focused-color;
+			color: @lime-imageitem-selection-icon-focused-color;
+		}
+
+		.caption {
+			color: @lime-imageitem-label-main-focused-color;
+		}
+
+		.label {
+			color: @lime-imageitem-label-sub-focused-color;
+		}
+
+		&.selected .selectionIcon {
+			background-color: @lime-imageitem-selection-container-selected-focused-color;
+			color: @lime-imageitem-selection-icon-selected-focused-color;
 		}
 
 		&.vertical {
 			&.fullImage {
 				.selectionContainer::after {
-					border-color: @lime-imageitem-full-image-border-color;
+					border-color: @lime-imageitem-full-image-focused-border-color;
 				}
 
-				.lime-focus-highlight(image)
+				.image {
+					transform: scale(@lime-focusexpand-focus-scale);
+					box-shadow: @lime-imageitem-full-image-focused-shadow-color;
+				}
+			}
+		}
+	});
+
+	:global(.noAnimation) & {
+		&.vertical {
+			&.fullImage {
+				.image {
+					transition: none;
+				}
 			}
 		}
 
 		.focus({
-			.lime-spotlight-focus-text-colors();
-
-			.disabled({
-				opacity: @lime-disabled-focus-content-opacity;
-
-				.caption,
-				.label {
-					opacity: @lime-disabled-focus-content-opacity;
-				}
-			});
-
 			&::before {
-				.lime-spotlight-focus-bg-colors();
-			}
-
-			.selectionIcon {
-				background-color: @lime-imageitem-selection-container-focused-color;
-				color: @lime-imageitem-selection-icon-focused-color;
-			}
-
-			.caption {
-				color: @lime-imageitem-label-main-focused-color;
-			}
-
-			.label {
-				color: @lime-imageitem-label-sub-focused-color;
-			}
-
-			&.selected .selectionIcon {
-				background-color: @lime-imageitem-selection-container-selected-focused-color;
-				color: @lime-imageitem-selection-icon-selected-focused-color;
+				box-shadow: none;
 			}
 
 			&.vertical {
-				&.fullImage {
-					.selectionContainer::after {
-						border-color: @lime-imageitem-full-image-focused-border-color;
-					}
-
-					.image {
-						transform: scale(@lime-focusexpand-focus-scale);
-						box-shadow: @lime-imageitem-full-image-focused-shadow-color;
-					}
-				}
-			}
-		});
-
-		:global(.noAnimation) & {
-			&.vertical {
-				&.fullImage {
-					.image {
-						transition: none;
-					}
-				}
-			}
-
-			.focus({
-				&::before {
+				&.fullImage .image {
 					box-shadow: none;
 				}
-
-				&.vertical {
-					&.fullImage .image {
-						box-shadow: none;
-					}
-				}
-			})
-		}
-	});
+			}
+		})
+	}
 }

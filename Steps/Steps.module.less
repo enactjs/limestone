@@ -48,27 +48,25 @@
 		}
 	}
 
-	.applySkins({
-		.step:not(.pageIndicator) {
-			&.past {
-				color: @lime-steps-step-icon-success-color;
-			}
-			
-			&.current {
-				color: @lime-steps-step-label-active-color;
-			}
-			
-			&.future {
-				color: @lime-steps-step-label-inactive-color;
-			}
+	.step:not(.pageIndicator) {
+		&.past {
+			color: @lime-steps-step-icon-success-color;
 		}
-
-		.pageIndicator {
-			background-color: @lime-steps-indicator-icon-inactive-color;
-
-			&.current {
-				background-color: @lime-steps-indicator-icon-active-color;
-			}
+		
+		&.current {
+			color: @lime-steps-step-label-active-color;
 		}
-	});
+		
+		&.future {
+			color: @lime-steps-step-label-inactive-color;
+		}
+	}
+
+	.pageIndicator {
+		background-color: @lime-steps-indicator-icon-inactive-color;
+
+		&.current {
+			background-color: @lime-steps-indicator-icon-active-color;
+		}
+	}
 }

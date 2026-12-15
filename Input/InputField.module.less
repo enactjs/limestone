@@ -209,120 +209,118 @@
 	}
 
 	// Skin colors
-	.applySkins({
-		caret-color: @lime-inputfield-cursor-color;
-		color: @lime-inputfield-label-success-color;
+	caret-color: @lime-inputfield-cursor-color;
+	color: @lime-inputfield-label-success-color;
+
+	.bg {
+		background-color: @lime-inputfield-container-color;
+	}
+
+	.input {
+		background: transparent;
+		color: inherit;
+
+		.input-placeholder({
+			color: @lime-inputfield-label-inactive-color;
+		});
+
+		&:focus-within {
+			color: @lime-inputfield-label-active-color;
+
+			.input-placeholder({
+				color: @lime-inputfield-label-inactive-focused-color;
+			});
+		}
+	}
+
+	.marqueeText.placeholderText {
+		color: @lime-inputfield-label-inactive-color;
+	}
+
+	&.invalid input {
+		color: @lime-inputfield-invalid-color;
+	}
+
+	.inputHighlight {
+		color: transparent;
+		background-color: transparent;
+	}
+
+	.tooltip {
+		.tooltipLabel {
+			color: @lime-inputfield-invalid-tooltip-color;
+		}
+	}
+
+	// For when the field container has spotlight focus
+	.focus({
+		color: @lime-inputfield-label-active-color;
 
 		.bg {
-			background-color: @lime-inputfield-container-color;
+			.lime-spotlight-focus-bg-colors();
 		}
 
 		.input {
-			background: transparent;
-			color: inherit;
-
 			.input-placeholder({
-				color: @lime-inputfield-label-inactive-color;
+				color: @lime-inputfield-label-inactive-focused-color;
 			});
-
-			&:focus-within {
-				color: @lime-inputfield-label-active-color;
-
-				.input-placeholder({
-					color: @lime-inputfield-label-inactive-focused-color;
-				});
-			}
 		}
 
 		.marqueeText.placeholderText {
+			color: @lime-inputfield-label-inactive-focused-color;
+		}
+
+		// Keep the marquee text visible when focused
+		.marqueeTextInner {
+			visibility: visible;
+		}
+
+		// Hide input text when not active, show marquee instead
+		&.hasMarquee:not(.active) .input {
+			opacity: 0;
+		}
+	});
+
+	:global(.noAnimation) & {
+		.focus({
+			.bg {
+				box-shadow: none;
+			}
+		})
+	}
+
+	// For when the HTML input field has focus (someone is typing)
+	&:focus-within {
+		color: @lime-inputfield-label-inactive-focused-color;
+
+		.bg {
+			.lime-spotlight-focus-bg-colors();
+			box-shadow: none;
+		}
+	}
+
+	.lime-disabled({
+		.bg {
+			.lime-disabled-focus-bg-colors(@bg: {
+				opacity: @lime-inputfield-container-opacity
+			});
+		}
+
+		.input,
+		.marqueeText {
 			color: @lime-inputfield-label-inactive-color;
 		}
 
-		&.invalid input {
-			color: @lime-inputfield-invalid-color;
-		}
-
-		.inputHighlight {
-			color: transparent;
-			background-color: transparent;
-		}
-
-		.tooltip {
-			.tooltipLabel {
-				color: @lime-inputfield-invalid-tooltip-color;
-			}
-		}
-
-		// For when the field container has spotlight focus
 		.focus({
-			color: @lime-inputfield-label-active-color;
-
 			.bg {
-				.lime-spotlight-focus-bg-colors();
-			}
-
-			.input {
-				.input-placeholder({
-					color: @lime-inputfield-label-inactive-focused-color;
-				});
-			}
-
-			.marqueeText.placeholderText {
-				color: @lime-inputfield-label-inactive-focused-color;
-			}
-
-			// Keep the marquee text visible when focused
-			.marqueeTextInner {
-				visibility: visible;
-			}
-
-			// Hide input text when not active, show marquee instead
-			&.hasMarquee:not(.active) .input {
-				opacity: 0;
-			}
-		});
-
-		:global(.noAnimation) & {
-			.focus({
-				.bg {
-					box-shadow: none;
-				}
-			})
-		}
-
-		// For when the HTML input field has focus (someone is typing)
-		&:focus-within {
-			color: @lime-inputfield-label-inactive-focused-color;
-
-			.bg {
-				.lime-spotlight-focus-bg-colors();
-				box-shadow: none;
-			}
-		}
-
-		.lime-disabled({
-			.bg {
-				.lime-disabled-focus-bg-colors(@bg: {
-					opacity: @lime-inputfield-container-opacity
-				});
+				background-color: @lime-inputfield-container-disabled-focused-color;
+				filter: unset;
 			}
 
 			.input,
 			.marqueeText {
-				color: @lime-inputfield-label-inactive-color;
+				color: @lime-inputfield-label-inactive-focused-color;
 			}
-
-			.focus({
-				.bg {
-					background-color: @lime-inputfield-container-disabled-focused-color;
-					filter: unset;
-				}
-
-				.input,
-				.marqueeText {
-					color: @lime-inputfield-label-inactive-focused-color;
-				}
-			});
 		});
 	});
 }

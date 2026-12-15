@@ -143,34 +143,32 @@
 		}
 	}
 
-	.applySkins({
-		background-color: @lime-alert-full-bg-color;
+	background-color: @lime-alert-full-bg-color;
 
-		&.overlay {
-			border-radius: @lime-alert-overlay-border-radius;
-			outline-style: @lime-alert-overlay-outline-style;
+	&.overlay {
+		border-radius: @lime-alert-overlay-border-radius;
+		outline-style: @lime-alert-overlay-outline-style;
 
-			/* Override colors inside overlay type Alert */
-			--semantic-color-on-background-main: @lime-alert-overlay-label-color;
-			--semantic-color-on-background-sub: @lime-alert-overlay-label-sub-color;
-			--semantic-color-stroke-selection-inactive: @lime-alert-overlay-label-color;
+		/* Override colors inside overlay type Alert */
+		--semantic-color-on-background-main: @lime-alert-overlay-label-color;
+		--semantic-color-on-background-sub: @lime-alert-overlay-label-sub-color;
+		--semantic-color-stroke-selection-inactive: @lime-alert-overlay-label-color;
 
-			background-color: @lime-alert-overlay-bg-color;
-			box-shadow: @lime-alert-overlay-shadow;
+		background-color: @lime-alert-overlay-bg-color;
+		box-shadow: @lime-alert-overlay-shadow;
 
-			:global(.noAnimation) & {
-				box-shadow: none;
-			}
+		:global(.noAnimation) & {
+			box-shadow: none;
+		}
 
-			:has(:global(.highContrast)) & {
-				outline-style: @lime-overlay-outline-style;
-			}
+		:has(:global(.highContrast)) & {
+			outline-style: @lime-overlay-outline-style;
+		}
 
-			.button {
-				.bg{
-					background-color: @lime-alert-overlay-button-bg-color;
-				}
+		.button {
+			.bg{
+				background-color: @lime-alert-overlay-button-bg-color;
 			}
 		}
-	});
+	}
 }

@@ -22,27 +22,25 @@
 		text-align: initial;
 	}
 
-	.applySkins({
+	.progressBar.radial {
+		.bar {
+			border-color: @lime-progressbutton-track-color;
+
+			.fill {
+				border-color: @lime-progressbutton-track-active-color;
+			}
+		}
+	}
+
+	.focus({
 		.progressBar.radial {
 			.bar {
-				border-color: @lime-progressbutton-track-color;
+				border-color: @lime-progressbutton-track-focused-color;
 
 				.fill {
-					border-color: @lime-progressbutton-track-active-color;
+					border-color: @lime-progressbutton-track-active-focused-color;
 				}
 			}
 		}
-
-		.focus({
-			.progressBar.radial {
-				.bar {
-					border-color: @lime-progressbutton-track-focused-color;
-
-					.fill {
-						border-color: @lime-progressbutton-track-active-focused-color;
-					}
-				}
-			}
-		});
 	});
 }

@@ -93,41 +93,39 @@
 	}
 
 	// Skin colors
-	.applySkins({
-		background-color: transparent;
+	background-color: transparent;
 
+	.header,
+	.content {
+		border-radius: @lime-flexiblepopuppanels-panel-border-radius;
+		box-shadow: @lime-flexiblepopuppanels-panel-shadow;
+		outline-color: @lime-overlay-outline-color;
+		outline-style: @lime-overlay-outline-style;
+		outline-width: @lime-overlay-outline-width;
+		outline-offset: calc(-1 * @lime-overlay-outline-width);
+	}
+
+	:global(.noAnimation) & {
+		.header,
+		.content{
+			box-shadow: none;
+		}
+	}
+
+	&.scrimTranslucent {
 		.header,
 		.content {
-			border-radius: @lime-flexiblepopuppanels-panel-border-radius;
-			box-shadow: @lime-flexiblepopuppanels-panel-shadow;
-			outline-color: @lime-overlay-outline-color;
-			outline-style: @lime-overlay-outline-style;
-			outline-width: @lime-overlay-outline-width;
-			outline-offset: calc(-1 * @lime-overlay-outline-width);
+			background-color: @lime-flexiblepopuppanels-panel-bg-color;
 		}
+	}
 
-		:global(.noAnimation) & {
-			.header,
-			.content{
-				box-shadow: none;
-			}
+	&.scrimNone,
+	&.scrimTransparent {
+		.header,
+		.content {
+			background-color: @lime-flexiblepopuppanels-panel-scrimtransparent-bg-color;
 		}
-
-		&.scrimTranslucent {
-			.header,
-			.content {
-				background-color: @lime-flexiblepopuppanels-panel-bg-color;
-			}
-		}
-
-		&.scrimNone,
-		&.scrimTransparent {
-			.header,
-			.content {
-				background-color: @lime-flexiblepopuppanels-panel-scrimtransparent-bg-color;
-			}
-		}
-	});
+	}
 }
 
 // Overrides for Panel

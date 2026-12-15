@@ -472,28 +472,26 @@
 	});
 
 	// Skin colors
-	.applySkins({
-		filter: drop-shadow(@lime-tooltip-shadow);
+	filter: drop-shadow(@lime-tooltip-shadow);
 
-		:global(.noAnimation) & {
-			filter: none;
-		}
+	:global(.noAnimation) & {
+		filter: none;
+	}
 
-		&.transparent {
-			filter: none;
-			.tooltipLabel {
-				color: #fff;
-				background-color: transparent;
-			}
-		}
-
-		.tooltipArrow::after {
-			background: @lime-tooltip-container;
-		}
-
+	&.transparent {
+		filter: none;
 		.tooltipLabel {
-			color: @lime-tooltip-label;
-			background-color: @lime-tooltip-container;
+			color: #fff;
+			background-color: transparent;
 		}
-	});
+	}
+
+	.tooltipArrow::after {
+		background: @lime-tooltip-container;
+	}
+
+	.tooltipLabel {
+		color: @lime-tooltip-label;
+		background-color: @lime-tooltip-container;
+	}
 }

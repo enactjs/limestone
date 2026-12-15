@@ -153,43 +153,39 @@
 	}
 
 	// Skin colors
-	.applySkins({
-		color: @lime-spinner-label-color;
+	color: @lime-spinner-label-color;
 
+	.bg {
+		background-color: @lime-spinner-bg-color;
+	}
+
+	.decorator {
+		background: conic-gradient(@lime-spinner-empty-color 57.5%, @lime-spinner-color 100%);
+
+		.fan1,
+		.fan2,
+		.fan3,
+		.fan4 {
+			background-color: @lime-spinner-color;
+		}
+		.cap {
+			background-color: @lime-spinner-head-color;
+		}
+	}
+
+	&.transparent {
 		.bg {
-			background-color: @lime-spinner-bg-color;
+			background-color: transparent;
 		}
-
-		.decorator {
-			background: conic-gradient(@lime-spinner-empty-color 57.5%, @lime-spinner-color 100%);
-
-			.fan1,
-			.fan2,
-			.fan3,
-			.fan4 {
-				background-color: @lime-spinner-color;
-			}
-			.cap {
-				background-color: @lime-spinner-head-color;
-			}
-		}
-
-		&.transparent {
-			.bg {
-				background-color: transparent;
-			}
-		}
-	});
+	}
 }
 
 .spinnerContainer {
 	// Skin colors
-	.applySkins({
-		.blockClickOn {
-			// Visible scrim
-			.scrim {
-				background-color: @lime-scrim-color;
-			}
+	.blockClickOn {
+		// Visible scrim
+		.scrim {
+			background-color: @lime-scrim-color;
 		}
-	});
+	}
 }

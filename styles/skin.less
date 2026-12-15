@@ -1,46 +1,17 @@
 // skin.less
 //
+// The look of every skin (neutral, light, game, ...) and of high contrast comes from the design
+// token themes, which set the token values under the skin and variant classes. The component rules
+// are the same for every skin, so they are written once, without a skin wrapper.
 
+@import "./variables-base.less";
+@import "./colors.less";
+@import "./color-mixins.less";
+
+// Deprecated: Kept for apps that still wrap their rules in `.applySkins`. The rules are now output
+// once for any Skinnable component. Write the rules without the wrapper instead.
 .applySkins(@componentRules) when (isruleset(@componentRules)) {
-	// Load the color-mixins, which reference variables from the imports below,
-	// and updates dynamically based on which variable-set is loaded.
-	@import "./color-mixins.less";
-
-	// Neutral Skin and the design token theme skins
-	// These skins use the neutral rules. Their look comes from the design token themes
-	// (paper.css, game.css, game_green.css, ...), which override token values under the skin class.
-	&:global(.neutral),
-	&:global(.paper),
-	&:global(.christmas),
-	&:global(.indiaGold),
-	&:global(.arcade),
-	&:global(.kids),
-	&:global(.typewriter),
-	&:global(.game) {
-		// Load the limestone neutral rules into this scope
-		@import (multiple) "./variables-base.less";
-		@import (multiple) "./colors.less";
-
-		@componentRules();
-	}
-
-	// High Contrast Variant
-	&:global(.neutral) {
-		@import (multiple) "./variables-base.less";
-		@import (multiple) "./colors.less";
-
-		:global(.enact-a11y-high-contrast) &:global(.highContrast) {
-			@import "./colors-highcontrast.less";
-
-			@componentRules();
-		}
-	}
-
-	// Light Skin
-	&:global(.light) {
-		@import (multiple) "./variables-base.less";
-		@import (multiple) "./colors.less";
-
+	&:where(:global(.skinnable)) {
 		@componentRules();
 	}
 }

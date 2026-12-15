@@ -60,24 +60,22 @@
 	}
 
 	// Skin colors
-	.applySkins({
-		background-color: transparent;
+	background-color: transparent;
 
-		// Overrides for Viewport
-		.viewport {
-			background-color: @lime-fixedpopuppanels-background-color;
-			border-radius: @lime-fixedpopuppanels-border-radius;
-			box-shadow: @lime-overlay-shadow;
-			outline-color: @lime-overlay-outline-color;
-			outline-width: @lime-overlay-outline-width;
-			outline-style: @lime-overlay-outline-style;
-			outline-offset: calc(-1 * @lime-overlay-outline-width);
+	// Overrides for Viewport
+	.viewport {
+		background-color: @lime-fixedpopuppanels-background-color;
+		border-radius: @lime-fixedpopuppanels-border-radius;
+		box-shadow: @lime-overlay-shadow;
+		outline-color: @lime-overlay-outline-color;
+		outline-width: @lime-overlay-outline-width;
+		outline-style: @lime-overlay-outline-style;
+		outline-offset: calc(-1 * @lime-overlay-outline-width);
 
-			:global(.noAnimation) & {
-				box-shadow: none;
-			}
+		:global(.noAnimation) & {
+			box-shadow: none;
 		}
-	});
+	}
 }
 
 // Overrides for Panel

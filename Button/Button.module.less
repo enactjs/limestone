@@ -261,294 +261,291 @@
 	}
 
 	// Skin colors
-	.applySkins({
-		& {
-			border-radius: @lime-button-border-radius;
-			.lime-taparea(@lime-button-height);
+	& {
+		border-radius: @lime-button-border-radius;
+		.lime-taparea(@lime-button-height);
+	}
+
+	& {
+		color: @lime-button-fill-label-color;
+	}
+
+	.bg {
+		.lime-button-resting-bg-colors();
+		border-style: none;
+		border-color: @lime-button-outline-border-color;
+		border-radius: @lime-button-border-radius;
+		.lime-focus-out-motion(small);
+	}
+
+	// A theme can draw a border around the background (border.button-bg). Icon-only buttons
+	// never take it, and .bordered below replaces it.
+	&:not(.iconOnly) .bg {
+		border-width: @lime-button-bg-border-width;
+		border-style: solid;
+	}
+
+	&.bordered {
+		.bg {
+			background-color: @lime-button-outline-container-color;
+			border: @lime-button-border-width solid @lime-button-outline-border-color;
 		}
 
-		&,
-		:global(.enact-a11y-high-contrast) & {
-			color: @lime-button-fill-label-color;
+		.client {
+			color: @lime-button-outline-label-color;
 		}
+	}
+
+	&.opaque {
+		color: @lime-button-fill-label-color;
 
 		.bg {
-			.lime-button-resting-bg-colors();
-			border-style: none;
-			border-color: @lime-button-outline-border-color;
-			border-radius: @lime-button-border-radius;
-			.lime-focus-out-motion(small);
+			opacity: @lime-button-bg-opacity;
+		}
+	}
+
+	&.transparent {
+		color: @lime-button-transparent-label-color;
+
+		.bg {
+			opacity: @lime-button-transparent-bg-opacity;
 		}
 
-		// A theme can draw a border around the background (border.button-bg). Icon-only buttons
-		// never take it, and .bordered below replaces it.
-		&:not(.iconOnly) .bg {
-			border-width: @lime-button-bg-border-width;
-			border-style: solid;
+		&.shadowed .client {
+			text-shadow: @lime-button-text-shadow;
+		}
+	}
+
+	&.red .client::before {
+		background-color: @lime-colorkey-icon-red;
+	}
+
+	&.green .client::before {
+		background-color: @lime-colorkey-icon-green;
+	}
+
+	&.yellow .client::before {
+		background-color: @lime-colorkey-icon-yellow;
+	}
+
+	&.blue .client::before {
+		background-color: @lime-colorkey-icon-blue;
+	}
+
+	&.small {
+		.lime-taparea(@lime-button-small-height);
+	}
+
+	&.iconOnly {
+		.bg {
+			border-radius: @lime-button-icononly-border-radius;
+		}
+	}
+
+	&.roundBorder {
+		.bg {
+			border-radius: calc(var(--button-height) / 2);
+		}
+	}
+
+	&.selected {
+		.bg {
+			.lime-button-selected-colors();
+		}
+
+		.client {
+			color: @lime-button-fill-label-selected-color;
+		}
+
+		.icon {
+			color: @lime-button-fill-icon-selected-color;
 		}
 
 		&.bordered {
 			.bg {
-				background-color: @lime-button-outline-container-color;
-				border: @lime-button-border-width solid @lime-button-outline-border-color;
+				.lime-button-outline-selected-colors();
+				border: @lime-button-border-width solid @lime-button-outline-border-selected-color;
 			}
 
 			.client {
-				color: @lime-button-outline-label-color;
+				color: @lime-button-outline-label-selected-color;
 			}
 		}
 
 		&.opaque {
-			color: @lime-button-fill-label-color;
-
 			.bg {
 				opacity: @lime-button-bg-opacity;
 			}
 		}
 
 		&.transparent {
-			color: @lime-button-transparent-label-color;
-
 			.bg {
-				opacity: @lime-button-transparent-bg-opacity;
+				.lime-button-transparent-selected-colors();
+				opacity: @lime-button-transparent-selected-bg-opacity;
 			}
 
-			&.shadowed .client {
-				text-shadow: @lime-button-text-shadow;
+			.client {
+				color: @lime-button-transparent-label-selected-color;
+			}
+
+			.icon {
+				color: @lime-button-transparent-icon-selected-color;
+			}
+		}
+	}
+
+	.focus({
+		.bg {
+			.lime-button-focus-bg-colors();
+		}
+
+		.client {
+			color: @lime-button-fill-label-focused-color;
+		}
+
+		.icon {
+			color: @lime-button-fill-icon-focused-color;
+		}
+
+		&.bordered {
+			.bg {
+				.lime-button-outline-focus-bg-colors();
+			}
+
+			.client {
+				color: @lime-button-outline-label-focused-color;
 			}
 		}
 
-		&.red .client::before {
-			background-color: @lime-colorkey-icon-red;
+		&.transparent {
+			.bg {
+				.lime-button-transparent-focus-bg-colors();
+			}
+
+			.client {
+				color: @lime-button-transparent-label-focused-color;
+			}
+
+			.icon {
+				color: @lime-button-transparent-icon-focused-color;
+			}
 		}
 
-		&.green .client::before {
-			background-color: @lime-colorkey-icon-green;
-		}
-
-		&.yellow .client::before {
-			background-color: @lime-colorkey-icon-yellow;
-		}
-
-		&.blue .client::before {
-			background-color: @lime-colorkey-icon-blue;
-		}
-
-		&.small {
-			.lime-taparea(@lime-button-small-height);
+		.client {
+			text-shadow: none;
 		}
 
 		&.iconOnly {
 			.bg {
-				border-radius: @lime-button-icononly-border-radius;
+				background-color: @lime-button-icononly-bg-focused-color;
 			}
 		}
 
-		&.roundBorder {
-			.bg {
-				border-radius: calc(var(--button-height) / 2);
-			}
+		&.focusExpand .bg {
+			.lime-focus-in-motion(small);
 		}
+	});
 
-		&.selected {
-			.bg {
-				.lime-button-selected-colors();
-			}
-
-			.client {
-				color: @lime-button-fill-label-selected-color;
-			}
-
-			.icon {
-				color: @lime-button-fill-icon-selected-color;
-			}
-
-			&.bordered {
-				.bg {
-					.lime-button-outline-selected-colors();
-					border: @lime-button-border-width solid @lime-button-outline-border-selected-color;
-				}
-
-				.client {
-					color: @lime-button-outline-label-selected-color;
-				}
-			}
-
-			&.opaque {
-				.bg {
-					opacity: @lime-button-bg-opacity;
-				}
-			}
-
-			&.transparent {
-				.bg {
-					.lime-button-transparent-selected-colors();
-					opacity: @lime-button-transparent-selected-bg-opacity;
-				}
-
-				.client {
-					color: @lime-button-transparent-label-selected-color;
-				}
-
-				.icon {
-					color: @lime-button-transparent-icon-selected-color;
-				}
-			}
-		}
-
+	// Button-non-disabled rules
+	&:not([disabled]) {
 		.focus({
-			.bg {
-				.lime-button-focus-bg-colors();
-			}
+			z-index: 1;
 
-			.client {
-				color: @lime-button-fill-label-focused-color;
-			}
-
-			.icon {
-				color: @lime-button-fill-icon-focused-color;
-			}
-
-			&.bordered {
-				.bg {
-					.lime-button-outline-focus-bg-colors();
+			&.focusExpand {
+				&.pressed,
+				&:active {
+					.bg {
+						.lime-press-motion(small);
+					}
 				}
 
-				.client {
-					color: @lime-button-outline-label-focused-color;
+				&:not(.pressed) .bg {
+					.lime-release-motion(small);
 				}
-			}
-
-			&.transparent {
-				.bg {
-					.lime-button-transparent-focus-bg-colors();
-				}
-
-				.client {
-					color: @lime-button-transparent-label-focused-color;
-				}
-
-				.icon {
-					color: @lime-button-transparent-icon-focused-color;
-				}
-			}
-
-			.client {
-				text-shadow: none;
-			}
-
-			&.iconOnly {
-				.bg {
-					background-color: @lime-button-icononly-bg-focused-color;
-				}
-			}
-
-			&.focusExpand .bg {
-				.lime-focus-in-motion(small);
 			}
 		});
+	}
 
-		// Button-non-disabled rules
-		&:not([disabled]) {
-			.focus({
-				z-index: 1;
+	:global(.noAnimation) & {
+		.focus({
+			.bg {
+				.lime-button-focus-bg-colors(@shadow: {box-shadow: none;});
+			}
 
-				&.focusExpand {
-					&.pressed,
-					&:active {
-						.bg {
-							.lime-press-motion(small);
-						}
-					}
-
-					&:not(.pressed) .bg {
-						.lime-release-motion(small);
-					}
-				}
-			});
-		}
-
-		:global(.noAnimation) & {
-			.focus({
+			&.bordered {
 				.bg {
-					.lime-button-focus-bg-colors(@shadow: {box-shadow: none;});
+					.lime-button-outline-focus-bg-colors(@shadow: {box-shadow: none;});
+				}
+			}
+
+			&.transparent {
+				.bg {
+					.lime-button-transparent-focus-bg-colors(@shadow: {box-shadow: none;});
+				}
+			}
+
+			&.focusExpand {
+				.bg {
+					.lime-bg-colors({
+						transform: none;
+					});
 				}
 
-				&.bordered {
-					.bg {
-						.lime-button-outline-focus-bg-colors(@shadow: {box-shadow: none;});
-					}
-				}
-
-				&.transparent {
-					.bg {
-						.lime-button-transparent-focus-bg-colors(@shadow: {box-shadow: none;});
-					}
-				}
-
-				&.focusExpand {
+				&.pressed,
+				&:active {
 					.bg {
 						.lime-bg-colors({
 							transform: none;
 						});
 					}
-
-					&.pressed,
-					&:active {
-						.bg {
-							.lime-bg-colors({
-								transform: none;
-							});
-						}
-					}
 				}
-			});
+			}
+		});
+	}
+
+	.lime-disabled({
+		.client {
+			.lime-disabled-colors();
 		}
 
-		.lime-disabled({
-			.client {
-				.lime-disabled-colors();
+		&.opaque {
+			.bg {
+				.lime-disabled-bg-colors();
 			}
+		}
 
-			&.opaque {
-				.bg {
-					.lime-disabled-bg-colors();
-				}
+		&.bordered {
+			.bg {
+				background-color: @lime-button-outline-container-color;
+			}
+		}
+
+		&.transparent.selected {
+			.bg {
+				opacity: @lime-button-transparent-disabled-selected-bg-opacity;
+			}
+		}
+
+		&.bordered.selected {
+			.bg {
+				.lime-button-outline-selected-colors();
+			}
+		}
+
+		.focus({
+			.bg {
+				background-color: @lime-button-fill-container-disabled-focused-color;
 			}
 
 			&.bordered {
 				.bg {
-					background-color: @lime-button-outline-container-color;
+					border: @lime-button-border-width solid @lime-button-fill-container-disabled-focused-color;
 				}
 			}
 
-			&.transparent.selected {
-				.bg {
-					opacity: @lime-button-transparent-disabled-selected-bg-opacity;
-				}
+			.client {
+				.lime-disabled-focus-content-colors();
 			}
-
-			&.bordered.selected {
-				.bg {
-					.lime-button-outline-selected-colors();
-				}
-			}
-
-			.focus({
-				.bg {
-					background-color: @lime-button-fill-container-disabled-focused-color;
-				}
-
-				&.bordered {
-					.bg {
-						border: @lime-button-border-width solid @lime-button-fill-container-disabled-focused-color;
-					}
-				}
-
-				.client {
-					.lime-disabled-focus-content-colors();
-				}
-			})
 		})
-	});
+	})
 }

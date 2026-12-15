@@ -7,8 +7,8 @@
 	transform: scale(@lime-focusexpand-focus-scale);
 }
 
-.applySkins({
+:where(:global(.skinnable)) {
 	.scaled {
 		box-shadow: @lime-imageitem-full-image-focused-shadow-color;
 	}
-});
+}

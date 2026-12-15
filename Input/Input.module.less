@@ -289,110 +289,108 @@
 		}
 	}
 
-	.applySkins({
-		background-color: @lime-input-fullscreen-background-color;
+	background-color: @lime-input-fullscreen-background-color;
 
-		.numberCell {
-			color: @lime-input-fullscreen-dot-color;
+	.numberCell {
+		color: @lime-input-fullscreen-dot-color;
+		&::before {
+			background-color: @lime-inputfield-container-color;
+		}
+	}
+
+	// Style joined numeric inputs and active cells like a focused input
+	.joined,
+	.numberCell.active {
+		color: @lime-input-dot-focused-color;
+
+		&::before {
+			.lime-spotlight-focus-bg-colors();
+			// Remove drop shadow for this input-like field
+			box-shadow: none;
+		}
+
+		.lime-disabled({
+			color: @lime-input-numberfield-disabled-color;
+
 			&::before {
-				background-color: @lime-inputfield-container-color;
+				opacity: @lime-input-numberfield-disabled-opacity;
+			}
+		});
+	}
+
+	.inputArea {
+		.tooltip {
+			.tooltipLabel {
+				color: @lime-input-invalid-tooltip-color;
+			}
+		}
+	}
+
+	&.overlay {
+		background-color: @lime-input-overlay-background-color;
+
+		.inputArea {
+			.inputField {
+				color: @lime-input-inputfield-popup-label-inactive-color;
+
+				.bg {
+					background-color: @lime-input-inputfield-popup-container-color;
+				}
+
+				.input {
+					.input-placeholder({
+						color: @lime-input-inputfield-popup-label-inactive-color;
+					});
+				}
 			}
 		}
 
-		// Style joined numeric inputs and active cells like a focused input
-		.joined,
-		.numberCell.active {
-			color: @lime-input-dot-focused-color;
+		.numberCell {
+			color: @lime-input-overlay-dot-color;
 
+			&::before {
+				background-color: @lime-input-inputfield-popup-container-color;
+			}
+		}
+
+		.numberCell.active {
 			&::before {
 				.lime-spotlight-focus-bg-colors();
 				// Remove drop shadow for this input-like field
 				box-shadow: none;
 			}
-
-			.lime-disabled({
-				color: @lime-input-numberfield-disabled-color;
-
-				&::before {
-					opacity: @lime-input-numberfield-disabled-opacity;
-				}
-			});
 		}
 
-		.inputArea {
-			.tooltip {
-				.tooltipLabel {
-					color: @lime-input-invalid-tooltip-color;
-				}
-			}
-		}
-
-		&.overlay {
-			background-color: @lime-input-overlay-background-color;
-
-			.inputArea {
-				.inputField {
-					color: @lime-input-inputfield-popup-label-inactive-color;
-
-					.bg {
-						background-color: @lime-input-inputfield-popup-container-color;
-					}
-
-					.input {
-						.input-placeholder({
-							color: @lime-input-inputfield-popup-label-inactive-color;
-						});
-					}
-				}
-			}
-
-			.numberCell {
-				color: @lime-input-overlay-dot-color;
-
-				&::before {
-					background-color: @lime-input-inputfield-popup-container-color;
-				}
-			}
-
-			.numberCell.active {
-				&::before {
-					.lime-spotlight-focus-bg-colors();
-					// Remove drop shadow for this input-like field
-					box-shadow: none;
-				}
-			}
-
-			.keypad {
-				.key {
-					color: @lime-input-button-popup-transparent-label-color;
-
-					.icon {
-						color: @lime-input-button-popup-transparent-label-color;
-					}
-				}
-			}
-
-			.title {
-				color: @lime-input-header-popup-label-main-color;
-			}
-
-			.subtitle {
-				color: @lime-input-header-popup-label-sub-color;
-			}
-
-			.back {
-				color: @lime-input-button-popup-transparent-icon-color;
+		.keypad {
+			.key {
+				color: @lime-input-button-popup-transparent-label-color;
 
 				.icon {
-					color: @lime-input-button-popup-transparent-icon-color;
-				}
-			}
-
-			.button {
-				.bg{
-					background-color: @lime-input-overlay-button-bg-color;
+					color: @lime-input-button-popup-transparent-label-color;
 				}
 			}
 		}
-	});
+
+		.title {
+			color: @lime-input-header-popup-label-main-color;
+		}
+
+		.subtitle {
+			color: @lime-input-header-popup-label-sub-color;
+		}
+
+		.back {
+			color: @lime-input-button-popup-transparent-icon-color;
+
+			.icon {
+				color: @lime-input-button-popup-transparent-icon-color;
+			}
+		}
+
+		.button {
+			.bg{
+				background-color: @lime-input-overlay-button-bg-color;
+			}
+		}
+	}
 }

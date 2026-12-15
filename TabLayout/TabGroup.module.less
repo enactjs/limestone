@@ -59,17 +59,15 @@
 		}
 	}
 
-	.applySkins({
-		&.button {
-			&.selected {
-				background-color: @lime-tablayout-tab-container-selected-color;
+	&.button {
+		&.selected {
+			background-color: @lime-tablayout-tab-container-selected-color;
 
-				.bg {
-					opacity: 0;
-				}
+			.bg {
+				opacity: 0;
 			}
 		}
-	});
+	}
 }
 
 .tabGroup {
@@ -125,7 +123,7 @@
 	}
 }
 
-.applySkins({
+:where(:global(.skinnable)) {
 	.tabGroup {
 		background-color: @lime-tablayout-tab-group-container-color;
 
@@ -161,4 +159,4 @@
 			}
 		}
 	}
-});
+}

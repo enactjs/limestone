@@ -28,7 +28,8 @@
 @import "../styles/skin.less";
 @import "../styles/variables.less";
 
-.applySkins({
+// Every Limestone component (Skinnable adds the `skinnable` class)
+:where(:global(.skinnable)) {
 	color: var(--semantic-color-on-background-main);
 
 	::selection {
@@ -47,7 +48,7 @@
 			opacity: 1;
 		}, parent);
 	});
-});
+}
 
 .root {
 	.lime-text-base(@lime-base-font-size, self);
@@ -72,14 +73,10 @@
 	}
 }
 
-// Skin colors
-// This is outside the `.root` class above because high-contrast is applied to root
-// as well as skins. The high-contrast mixin (in skin.less) refers to high-contrast
-// and the skins node as descent, rather than on the same node. This allows the
-// styling to be applied without costly duplication of all rules in the skin mixin.
-.applySkins({
+// App background, on the Skinnable app root
+:where(:global(.skinnable)) {
 	&.bg,
 	> .bg {
 		background-color: var(--semantic-color-background-full-default);
 	}
-});
+}

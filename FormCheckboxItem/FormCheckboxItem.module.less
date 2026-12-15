@@ -12,46 +12,44 @@
 }
 
 .item {
-	.applySkins({
-		.focus({
-			color: @lime-formcheckboxitem-label-main-focused-color;
+	.focus({
+		color: @lime-formcheckboxitem-label-main-focused-color;
 
-			.bg {
-				background-color: transparent;
-				opacity: 0;
-			}
+		.bg {
+			background-color: transparent;
+			opacity: 0;
+		}
 
-			.label {
-				color: @lime-formcheckboxitem-label-sub-focused-color;
-			}
-
-			.disabled({
-				color: @lime-formcheckboxitem-label-main-disabled-focused-color;
-
-				.bg {
-					opacity: 0;
-				}
-
-				.slotBefore {
-					// Overrides Item's rule, setting all content fields to the content opacity.
-					// Standalone Checkbox handles this coloration on its own, so that rule isn't
-					// needed, so we reset it back to default here.
-					opacity: initial;
-				}
-				&.hasSlotBefore .slotBefore > :last-child {
-					opacity: @lime-disabled-focus-content-opacity;
-				}
-			});
-		});
-
-		&.selected {
-			.bg {
-				background-color: @lime-formcheckboxitem-item-container-selected-color;
-			}
+		.label {
+			color: @lime-formcheckboxitem-label-sub-focused-color;
 		}
 
 		.disabled({
-			color: @lime-formcheckboxitem-label-main-disabled-color;
-		})
+			color: @lime-formcheckboxitem-label-main-disabled-focused-color;
+
+			.bg {
+				opacity: 0;
+			}
+
+			.slotBefore {
+				// Overrides Item's rule, setting all content fields to the content opacity.
+				// Standalone Checkbox handles this coloration on its own, so that rule isn't
+				// needed, so we reset it back to default here.
+				opacity: initial;
+			}
+			&.hasSlotBefore .slotBefore > :last-child {
+				opacity: @lime-disabled-focus-content-opacity;
+			}
+		});
 	});
+
+	&.selected {
+		.bg {
+			background-color: @lime-formcheckboxitem-item-container-selected-color;
+		}
+	}
+
+	.disabled({
+		color: @lime-formcheckboxitem-label-main-disabled-color;
+	})
 }

@@ -8,6 +8,7 @@
 
 import hoc from '@enact/core/hoc';
 import SkinnableBase from '@enact/ui/Skinnable';
+import classnames from 'classnames';
 
 const defaultConfig = {
 	skins: {
@@ -32,6 +33,9 @@ const defaultConfig = {
  * It is used to apply the relevant skinning classes to each component and has been used to
  * pre-select specific skins for some components.
  *
+ * It also adds the `skinnable` class, which Limestone styles use to target every skinnable
+ * component regardless of the skin.
+ *
  * Note: This HoC passes `className` to the wrapped component. It must be passed to the main DOM
  * node.
  *
@@ -41,7 +45,16 @@ const defaultConfig = {
  * @hoc
  * @public
  */
-const Skinnable = hoc(defaultConfig, SkinnableBase);
+const Skinnable = hoc(defaultConfig, (config, Wrapped) => {
+	const Skinned = SkinnableBase(config, Wrapped);
+
+	// eslint-disable-next-line no-shadow
+	const Skinnable = ({className, ...rest}) => (
+		<Skinned {...rest} className={classnames('skinnable', className)} />
+	);
+
+	return Skinnable;
+});
 
 /**
  * Select a skin by name by specifying this property.

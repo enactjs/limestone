@@ -74,44 +74,42 @@
 	}
 
 	// Skin colors
-	.applySkins({
-		background-color: transparent;
+	background-color: transparent;
 
-		.tabs {
-			border-radius: @lime-popuptablayout-tabs-border-radius;
+	.tabs {
+		border-radius: @lime-popuptablayout-tabs-border-radius;
+	}
+
+	.content .panels::before {
+		border-radius: @lime-popuptablayout-content-border-radius;
+	}
+
+	.tabs,
+	.content .panels::before {
+		background-color: @lime-popuptablayout-content-background-color;
+		box-shadow: @lime-overlay-shadow;
+		outline-color: @lime-overlay-outline-color;
+		outline-width: @lime-overlay-outline-width;
+		outline-style: @lime-overlay-outline-style;
+		outline-offset: calc(-1 * @lime-overlay-outline-width);
+	}
+
+	.tabGroup {
+		background-color: @lime-popuptablayout-content-background-color;
+
+		.tab {
+			.icon {
+				--icon-size: @lime-popuptablayout-tab-icon-size;
+			}
 		}
+	}
 
-		.content .panels::before {
-			border-radius: @lime-popuptablayout-content-border-radius;
-		}
-
+	:global(.noAnimation) & {
 		.tabs,
 		.content .panels::before {
-			background-color: @lime-popuptablayout-content-background-color;
-			box-shadow: @lime-overlay-shadow;
-			outline-color: @lime-overlay-outline-color;
-			outline-width: @lime-overlay-outline-width;
-			outline-style: @lime-overlay-outline-style;
-			outline-offset: calc(-1 * @lime-overlay-outline-width);
+			box-shadow: none;
 		}
-
-		.tabGroup {
-			background-color: @lime-popuptablayout-content-background-color;
-
-			.tab {
-				.icon {
-					--icon-size: @lime-popuptablayout-tab-icon-size;
-				}
-			}
-		}
-
-		:global(.noAnimation) & {
-			.tabs,
-			.content .panels::before {
-				box-shadow: none;
-			}
-		}
-	});
+	}
 }
 
 // Overrides for Popup

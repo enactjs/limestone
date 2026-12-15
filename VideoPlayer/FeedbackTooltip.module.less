@@ -94,28 +94,26 @@
 		}
 	}
 
-	.applySkins({
-		.thumbnail {
-			border-color: @lime-video-slider-tooltip-thumbnail-border-color;
-		}
+	.thumbnail {
+		border-color: @lime-video-slider-tooltip-thumbnail-border-color;
+	}
 
-		.arrow {
-			border-top-color: @lime-video-slider-tooltip-thumbnail-border-color;
-			border-right-color: transparent;
-			border-left-color: transparent;
-		}
+	.arrow {
+		border-top-color: @lime-video-slider-tooltip-thumbnail-border-color;
+		border-right-color: transparent;
+		border-left-color: transparent;
+	}
 
-		.thumbnail::after {
-			background: @lime-video-tooltip-gradient-color;
-		}
+	.thumbnail::after {
+		background: @lime-video-tooltip-gradient-color;
+	}
 
-		.content {
-			color: @lime-video-slider-tooltip-color;
-			text-shadow: @lime-mediaplayer-slider-tooltip-text-shadow;
-		}
+	.content {
+		color: @lime-video-slider-tooltip-color;
+		text-shadow: @lime-mediaplayer-slider-tooltip-text-shadow;
+	}
 
-		&:not(.shift) .content {
-			background-color: @lime-video-tooltip-background-color;
-		}
-	});
+	&:not(.shift) .content {
+		background-color: @lime-video-tooltip-background-color;
+	}
 }

@@ -453,21 +453,98 @@
 	}
 
 	// Skin colors
-	.applySkins({
-		.duration {
-			background-color: ~"color(from" var(--semantic-color-surface-overlay-default) ~"srgb r g b / 0.5)";
+	.duration {
+		background-color: ~"color(from" var(--semantic-color-surface-overlay-default) ~"srgb r g b / 0.5)";
+	}
+
+	.selectionContainer {
+		border-color: transparent;
+
+		.selectionIcon {
+			color: transparent;
 		}
+	}
 
-		.selectionContainer {
-			border-color: transparent;
+	&.isCheckIcon.selected .selectionIcon {
+		background-color: @lime-card-selection-container-selected-color;
+	}
 
-			.selectionIcon {
-				color: transparent;
+	&.selected .selectionIcon {
+		color: @lime-card-selection-icon-selected-color;
+	}
+
+	&.hasContainer {
+		background-color: @lime-card-container-color;
+
+		&.selected {
+			.selected-border(@lime-card-border-selected-color, 5);
+		}
+	}
+
+	&.selected {
+		.image::after {
+			background: @lime-card-scrim-color;
+		}
+	}
+
+	.caption {
+		color: @lime-card-label-main-color;
+	}
+
+	.label {
+		color: @lime-card-label-sub-color;
+	}
+
+	&.vertical {
+		&.captionOverlay {
+			.captions {
+				background: @lime-card-captions-gradient-color;
+			}
+
+			&.centeredTitle .captions {
+				background: transparent;
+			}
+
+			&.roundedImage .captions {
+				border-bottom-left-radius: @lime-card-border-radius;
+				border-bottom-right-radius: @lime-card-border-radius;
+			}
+
+			&.selected:not(:focus) {
+				.selected-border(@lime-card-border-selected-color, 5);
+			}
+
+			&:not(.selected) {
+				.resting-border(5);
+			}
+
+			&.splitCaption {
+				.label {
+					color: @lime-card-label-main-color;
+				}
 			}
 		}
 
-		&.isCheckIcon.selected .selectionIcon {
-			background-color: @lime-card-selection-container-selected-color;
+		&:not(.hasContainer) {
+			.lime-focus-highlight(image);
+
+			&:not(.selected):not(:focus) .image {
+				.resting-border(5);
+			}
+		}
+
+		&.selected:not(.captionOverlay):not(.hasContainer) .selectionContainer {
+			border-color: @lime-card-border-selected-color;
+		}
+	}
+
+	.focus({
+		.selectionIcon {
+			color: @lime-card-selection-icon-color;
+		}
+
+		&.captionOverlay:not(:global(.focusRing)) {
+			.selected-border(@lime-card-border-focused-color, 5);
 		}
 
 		&.selected .selectionIcon {
@@ -475,100 +552,21 @@
 		}
 
 		&.hasContainer {
-			background-color: @lime-card-container-color;
+			background-color: @lime-card-container-focused-color;
+			.selected-border(@lime-card-border-focused-color, 5);
 
-			&.selected {
-				.selected-border(@lime-card-border-selected-color, 5);
+			.caption {
+				color: @lime-card-label-main-focused-color;
+			}
+
+			.label,
+			.labelIcon {
+				color: @lime-card-label-sub-focused-color;
 			}
 		}
 
-		&.selected {
-			.image::after {
-				background: @lime-card-scrim-color;
-			}
+		&.vertical:not(.captionOverlay):not(.hasContainer):not(:global(.focusRing)) .selectionContainer {
+			border-color: @lime-card-border-focused-color;
 		}
-
-		.caption {
-			color: @lime-card-label-main-color;
-		}
-
-		.label {
-			color: @lime-card-label-sub-color;
-		}
-
-		&.vertical {
-			&.captionOverlay {
-				.captions {
-					background: @lime-card-captions-gradient-color;
-				}
-
-				&.centeredTitle .captions {
-					background: transparent;
-				}
-
-				&.roundedImage .captions {
-					border-bottom-left-radius: @lime-card-border-radius;
-					border-bottom-right-radius: @lime-card-border-radius;
-				}
-
-				&.selected:not(:focus) {
-					.selected-border(@lime-card-border-selected-color, 5);
-				}
-
-				&:not(.selected) {
-					.resting-border(5);
-				}
-
-				&.splitCaption {
-					.label {
-						color: @lime-card-label-main-color;
-					}
-				}
-			}
-
-			&:not(.hasContainer) {
-				.lime-focus-highlight(image);
-
-				&:not(.selected):not(:focus) .image {
-					.resting-border(5);
-				}
-			}
-
-			&.selected:not(.captionOverlay):not(.hasContainer) .selectionContainer {
-				border-color: @lime-card-border-selected-color;
-			}
-		}
-
-		.focus({
-			.selectionIcon {
-				color: @lime-card-selection-icon-color;
-			}
-
-			&.captionOverlay:not(:global(.focusRing)) {
-				.selected-border(@lime-card-border-focused-color, 5);
-			}
-
-			&.selected .selectionIcon {
-				color: @lime-card-selection-icon-selected-color;
-			}
-
-			&.hasContainer {
-				background-color: @lime-card-container-focused-color;
-				.selected-border(@lime-card-border-focused-color, 5);
-
-				.caption {
-					color: @lime-card-label-main-focused-color;
-				}
-
-				.label,
-				.labelIcon {
-					color: @lime-card-label-sub-focused-color;
-				}
-			}
-
-			&.vertical:not(.captionOverlay):not(.hasContainer):not(:global(.focusRing)) .selectionContainer {
-				border-color: @lime-card-border-focused-color;
-			}
-		});
-	})
+	});
 }

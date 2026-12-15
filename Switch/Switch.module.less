@@ -64,90 +64,88 @@
 	});
 
 	// Skin colors
-	.applySkins({
+	.client {
+		background-color: @lime-switch-container-inactive-color;
+	}
+
+	.icon {
+		background-color: @lime-switch-handle-inactive-color;
+	}
+
+	&.selected {
 		.client {
-			background-color: @lime-switch-container-inactive-color;
+			background-color: @lime-switch-container-active-color;
 		}
 
 		.icon {
-			background-color: @lime-switch-handle-inactive-color;
+			background-color: @lime-switch-handle-active-color;
+		}
+	}
+
+	.disabled({
+		&.selected {
+			.client {
+				background-color: @lime-switch-container-active-disabled-color;
+			}
+
+			.icon {
+				background-color: @lime-switch-handle-active-disabled-color;
+			}
+		}
+	});
+
+	// Standalone Switch
+	.spottable({
+		.lime-taparea(@lime-switch-height);
+
+		.bg {
+			border-radius: @lime-switch-spottable-border-radius;
+			.lime-spotlight-resting-bg-colors();
+		}
+	});
+
+	.focus({
+		.bg {
+			.lime-spotlight-focus-bg-colors();
+		}
+
+		.icon {
+			background-color: @lime-switch-handle-inactive-focused-color;
 		}
 
 		&.selected {
-			.client {
-				background-color: @lime-switch-container-active-color;
-			}
-
 			.icon {
-				background-color: @lime-switch-handle-active-color;
+				background-color: @lime-switch-handle-active-focused-color;
 			}
 		}
+	});
 
-		.disabled({
-			&.selected {
-				.client {
-					background-color: @lime-switch-container-active-disabled-color;
-				}
-
-				.icon {
-					background-color: @lime-switch-handle-active-disabled-color;
-				}
-			}
-		});
-
-		// Standalone Switch
-		.spottable({
-			.lime-taparea(@lime-switch-height);
-
+	:global(.noAnimation) & {
+		.focus({
 			.bg {
-				border-radius: @lime-switch-spottable-border-radius;
-				.lime-spotlight-resting-bg-colors();
+				box-shadow: none;
 			}
-		});
+		})
+	}
+
+	.lime-disabled({
+		.client {
+			.lime-disabled-colors();
+		}
 
 		.focus({
 			.bg {
-				.lime-spotlight-focus-bg-colors();
+				.lime-disabled-focus-bg-colors();
 			}
-
-			.icon {
-				background-color: @lime-switch-handle-inactive-focused-color;
-			}
-
-			&.selected {
-				.icon {
-					background-color: @lime-switch-handle-active-focused-color;
-				}
-			}
-		});
-
-		:global(.noAnimation) & {
-			.focus({
-				.bg {
-					box-shadow: none;
-				}
-			})
-		}
-
-		.lime-disabled({
 			.client {
-				.lime-disabled-colors();
+				.lime-disabled-focus-content-colors();
 			}
-
-			.focus({
-				.bg {
-					.lime-disabled-focus-bg-colors();
-				}
-				.client {
-					.lime-disabled-focus-content-colors();
-				}
-			});
 		});
 	});
 }
 
 // Keep the switch handle (the icon) a constant color regardless of focus state.
-.applySkins({
+:where(:global(.skinnable)) {
 	.focus({
 		.switch {
 			.icon {
@@ -161,9 +159,9 @@
 			}
 		}
 	}, parent);
-});
+}
 
-.applySkins({
+:where(:global(.skinnable)) {
 	.disabled({
 		.switch {
 			&.selected {
@@ -177,4 +175,4 @@
 			}
 		}
 	});
-});
+}

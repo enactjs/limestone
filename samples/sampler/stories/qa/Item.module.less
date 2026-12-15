@@ -2,44 +2,42 @@
 @import "~@enact/limestone/styles/skin.less";
 
 .item {
-	.applySkins({
-		border-left: 48px solid orangered;
+	border-left: 48px solid orangered;
 
-		.focus({
-			& {
-				border-left: 48px solid green;
-			}
-		});
-
-		.bg {
-			border-radius: 0;
+	.focus({
+		& {
+			border-left: 48px solid green;
 		}
+	});
 
+	.bg {
+		border-radius: 0;
+	}
+
+	.itemContent,
+	.slotAfter,
+	.slotBefore {
+		color: orange;
+	}
+
+	.content {
+		font-weight: 100;
+	}
+
+	.label {
+		color: white;
+	}
+
+	.focus({
 		.itemContent,
 		.slotAfter,
 		.slotBefore {
-			color: orange;
-		}
-
-		.content {
-			font-weight: 100;
+			color: green;
 		}
 
 		.label {
-			color: white;
+			font-style: italic;
 		}
-
-		.focus({
-			.itemContent,
-			.slotAfter,
-			.slotBefore {
-				color: green;
-			}
-
-			.label {
-				font-style: italic;
-			}
-		});
 	});
 }
 

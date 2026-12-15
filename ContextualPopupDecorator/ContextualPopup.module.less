@@ -81,32 +81,30 @@
 	}
 
 	// Skin colors
-	.applySkins({
-		.container {
-			background-color: @lime-contextualpopup-container-color;
-			border: @lime-contextualpopup-border-width solid @lime-contextualpopup-border-color;
-			border-radius: @lime-contextualpopup-border-radius;
-			box-shadow: @lime-contextualpopup-shadow;
+	.container {
+		background-color: @lime-contextualpopup-container-color;
+		border: @lime-contextualpopup-border-width solid @lime-contextualpopup-border-color;
+		border-radius: @lime-contextualpopup-border-radius;
+		box-shadow: @lime-contextualpopup-shadow;
 
-			:global(.noAnimation) & {
-				box-shadow: none;
-			}
+		:global(.noAnimation) & {
+			box-shadow: none;
 		}
+	}
 
-		.arrow {
-			stroke: @lime-overlay-outline-color;
-			stroke-width: @lime-overlay-outline-width;
+	.arrow {
+		stroke: @lime-overlay-outline-color;
+		stroke-width: @lime-overlay-outline-width;
 
-			.arrowFill {
-				fill: @lime-contextualpopup-container-color;
-			}
+		.arrowFill {
+			fill: @lime-contextualpopup-container-color;
 		}
+	}
 
-		.outline {
-			outline-color: @lime-overlay-outline-color;
-			outline-style: @lime-overlay-outline-style;
-			outline-width: @lime-overlay-outline-width;
-			outline-offset: calc(-1 * @lime-overlay-outline-width);
-		}
-	});
+	.outline {
+		outline-color: @lime-overlay-outline-color;
+		outline-style: @lime-overlay-outline-style;
+		outline-width: @lime-overlay-outline-width;
+		outline-offset: calc(-1 * @lime-overlay-outline-width);
+	}
 }

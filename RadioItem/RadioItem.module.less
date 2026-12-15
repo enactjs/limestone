@@ -30,47 +30,45 @@
 		font-size: @lime-radioitem-icon-font-size;
 	}
 
-	.applySkins({
+	.icon {
+		.radioIconColors(
+			@lime-radioitem-icon-color,
+			@lime-radioitem-container-color,
+			@lime-radioitem-border-color
+		);
+	}
+
+	&.selected {
 		.icon {
 			.radioIconColors(
-				@lime-radioitem-icon-color,
-				@lime-radioitem-container-color,
-				@lime-radioitem-border-color
+				@lime-radioitem-icon-selected-color,
+				@lime-radioitem-container-selected-color,
+				@lime-radioitem-border-selected-color
+			);
+		}
+
+		.bg {
+			background-color: @lime-radioitem-item-container-selected-color;
+		}
+	}
+
+	.focus({
+		.icon {
+			.radioIconColors(
+				@lime-radioitem-icon-focused-color,
+				@lime-radioitem-container-focused-color,
+				@lime-radioitem-border-focused-color
 			);
 		}
 
 		&.selected {
 			.icon {
 				.radioIconColors(
-					@lime-radioitem-icon-selected-color,
-					@lime-radioitem-container-selected-color,
-					@lime-radioitem-border-selected-color
+					@lime-radioitem-icon-selected-focused-color,
+					@lime-radioitem-container-selected-focused-color,
+					@lime-radioitem-border-selected-focused-color
 				);
-			}
-
-			.bg {
-				background-color: @lime-radioitem-item-container-selected-color;
 			}
 		}
-
-		.focus({
-			.icon {
-				.radioIconColors(
-					@lime-radioitem-icon-focused-color,
-					@lime-radioitem-container-focused-color,
-					@lime-radioitem-border-focused-color
-				);
-			}
-
-			&.selected {
-				.icon {
-					.radioIconColors(
-						@lime-radioitem-icon-selected-focused-color,
-						@lime-radioitem-container-selected-focused-color,
-						@lime-radioitem-border-selected-focused-color
-					);
-				}
-			}
-		});
 	});
 }

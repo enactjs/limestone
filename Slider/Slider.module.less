@@ -372,85 +372,49 @@
 		}
 	}
 
-	.applySkins({
-		.bar {
-			background-color: @lime-slider-track-color;
+	.bar {
+		background-color: @lime-slider-track-color;
+	}
+
+	.fill {
+		background-color: @lime-slider-track-active-color;
+	}
+
+	.load {
+		background-color: @lime-slider-track-buffer-color;
+	}
+
+	.knob::before {
+		background-color: @lime-slider-handle-color;
+		border-color: @lime-slider-handle-border-color;
+	}
+
+	.tick::after {
+		background-color: @lime-slider-handle-focused-color;
+	}
+
+	:global(.spotlight-input-mouse) & {
+		&:hover:not([disabled]):not(.colorPicker):not(:has(.tick:hover), .pressed) {
+			.knob::before { .lime-slider-focus-in-motion(); }
 		}
+
+		&:not([disabled]):not(.colorPicker, .pressed) {
+			.tick:hover::after {
+				.lime-fade-in-motion(small, @lime-slider-tick-hover-opacity);
+			}
+		}
+	}
+
+	.focus({
+		background-color: transparent;
 
 		.fill {
 			background-color: @lime-slider-track-active-color;
 		}
 
-		.load {
-			background-color: @lime-slider-track-buffer-color;
-		}
-
-		.knob::before {
-			background-color: @lime-slider-handle-color;
-			border-color: @lime-slider-handle-border-color;
-		}
-
-		.tick::after {
-			background-color: @lime-slider-handle-focused-color;
-		}
-
-		:global(.spotlight-input-mouse) & {
-			&:hover:not([disabled]):not(.colorPicker):not(:has(.tick:hover), .pressed) {
-				.knob::before { .lime-slider-focus-in-motion(); }
-			}
-
-			&:not([disabled]):not(.colorPicker, .pressed) {
-				.tick:hover::after {
-					.lime-fade-in-motion(small, @lime-slider-tick-hover-opacity);
-				}
-			}
-		}
-
-		.focus({
-			background-color: transparent;
-
-			.fill {
-				background-color: @lime-slider-track-active-color;
-			}
-
-			&:not(.colorPicker) {
-				.knob {
-					--lime-tooltip-offset: @lime-slider-tooltip-offset-focused;
-				}
-
-				.knob::before {
-					background-color: @lime-slider-handle-focused-color;
-					border-color: @lime-slider-handle-focused-border-color;
-					box-shadow: @lime-slider-handle-focused-shadow;
-				}
-
-				.knob::before { .lime-slider-focus-in-motion(); }
-
-				&:active,
-				&.pressed {
-					.knob::before { .lime-slider-press-motion(); }
-				}
-
-				&:not(.pressed) {
-					.knob::before { .lime-slider-release-motion(); }
-				}
-
-				.disabled({
-					.knob::before { .lime-slider-focus-out-motion(); }
-				});
-			}
-
-			&.active,
-			&.pressed {
-				.fill {
-					background-color: @lime-slider-track-active-focused-color;
-				}
-			}
-		});
-
-		:global(.spotlight-input-touch) &.pressed:not(.colorPicker) {
-			.fill {
-				background-color: @lime-slider-track-active-focused-color;
+		&:not(.colorPicker) {
+			.knob {
+				--lime-tooltip-offset: @lime-slider-tooltip-offset-focused;
 			}
 
 			.knob::before {
@@ -460,133 +424,167 @@
 			}
 
 			.knob::before { .lime-slider-focus-in-motion(); }
+
+			&:active,
+			&.pressed {
+				.knob::before { .lime-slider-press-motion(); }
+			}
+
+			&:not(.pressed) {
+				.knob::before { .lime-slider-release-motion(); }
+			}
+
+			.disabled({
+				.knob::before { .lime-slider-focus-out-motion(); }
+			});
 		}
 
-		:global(.noAnimation) & {
-			.focus({
-				&:not(.colorPicker) {
-					.knob::before {
-						box-shadow: none;
-					}
+		&.active,
+		&.pressed {
+			.fill {
+				background-color: @lime-slider-track-active-focused-color;
+			}
+		}
+	});
 
-					&.active,
-					&.pressed {
-						.knob::before {
-							transform: @lime-translate-center;
-						}
-					}
-				}
-			});
+	:global(.spotlight-input-touch) &.pressed:not(.colorPicker) {
+		.fill {
+			background-color: @lime-slider-track-active-focused-color;
+		}
 
-			:global(.spotlight-input-touch) &.pressed:not(.colorPicker) {
+		.knob::before {
+			background-color: @lime-slider-handle-focused-color;
+			border-color: @lime-slider-handle-focused-border-color;
+			box-shadow: @lime-slider-handle-focused-shadow;
+		}
+
+		.knob::before { .lime-slider-focus-in-motion(); }
+	}
+
+	:global(.noAnimation) & {
+		.focus({
+			&:not(.colorPicker) {
 				.knob::before {
 					box-shadow: none;
-					transform: @lime-translate-center;
 				}
-			}
-		}
 
-		.disabled({
-			opacity: @lime-slider-disabled-bar-opacity;
-
-			.knob::before {
-				background-color: @lime-slider-handle-disabled-color;
-				border-color: @lime-slider-handle-border-color;
-			}
-
-			&.showAnchor {
-				.progressBar {
-					&::after {
-						opacity: @lime-slider-disabled-bar-opacity;
+				&.active,
+				&.pressed {
+					.knob::before {
+						transform: @lime-translate-center;
 					}
 				}
 			}
 		});
 
-		&.noFill {
-			.fill {
-				background-color: transparent;
+		:global(.spotlight-input-touch) &.pressed:not(.colorPicker) {
+			.knob::before {
+				box-shadow: none;
+				transform: @lime-translate-center;
 			}
+		}
+	}
 
-			.focus({
-				&,
-				&.active,
-				&.pressed {
-					.fill {
-						background-color: transparent;
-					}
-				}
-			});
+	.disabled({
+		opacity: @lime-slider-disabled-bar-opacity;
+
+		.knob::before {
+			background-color: @lime-slider-handle-disabled-color;
+			border-color: @lime-slider-handle-border-color;
 		}
 
-		&.colorPicker {
-			@cp-f-tooltip-offset: (@lime-slider-color-picker-knob-container-size-focused / 2);
+		&.showAnchor {
+			.progressBar {
+				&::after {
+					opacity: @lime-slider-disabled-bar-opacity;
+				}
+			}
+		}
+	});
 
+	&.noFill {
+		.fill {
+			background-color: transparent;
+		}
+
+		.focus({
+			&,
+			&.active,
+			&.pressed {
+				.fill {
+					background-color: transparent;
+				}
+			}
+		});
+	}
+
+	&.colorPicker {
+		@cp-f-tooltip-offset: (@lime-slider-color-picker-knob-container-size-focused / 2);
+
+		.bar,
+		.fill,
+		.load {
+			background-color: transparent;
+		}
+
+		.knob::before {
+			background-color: var(--semantic-color-surface-default-handle);
+			outline: @lime-slider-color-picker-knob-outline-width solid @lime-slider-handle-colorPicker-outline-color;
+			transform: @lime-translate-center;
+		}
+
+		:global(.spotlight-input-mouse) & {
+			&:hover:not([disabled]) {
+				.knob {
+					--lime-tooltip-offset: @cp-f-tooltip-offset;
+				}
+			}
+		}
+
+		.focus({
 			.bar,
 			.fill,
 			.load {
 				background-color: transparent;
 			}
 
+			.knob {
+				--lime-tooltip-offset: @cp-f-tooltip-offset;
+			}
+
 			.knob::before {
-				background-color: var(--semantic-color-surface-default-handle);
-				outline: @lime-slider-color-picker-knob-outline-width solid @lime-slider-handle-colorPicker-outline-color;
+				height: @lime-slider-knob-width-large;
+				width: @lime-slider-knob-width-large;
+				border-radius: (@lime-slider-knob-width-large / 2);
+				background-color: var(--semantic-color-surface-default-focused);
+				box-shadow: @lime-slider-handle-focused-shadow;
 				transform: @lime-translate-center;
 			}
+		});
+	}
 
-			:global(.spotlight-input-mouse) & {
-				&:hover:not([disabled]) {
-					.knob {
-						--lime-tooltip-offset: @cp-f-tooltip-offset;
-					}
-				}
-			}
-
-			.focus({
-				.bar,
-				.fill,
-				.load {
-					background-color: transparent;
-				}
-
-				.knob {
-					--lime-tooltip-offset: @cp-f-tooltip-offset;
-				}
-
-				.knob::before {
-					height: @lime-slider-knob-width-large;
-					width: @lime-slider-knob-width-large;
-					border-radius: (@lime-slider-knob-width-large / 2);
-					background-color: var(--semantic-color-surface-default-focused);
-					box-shadow: @lime-slider-handle-focused-shadow;
-					transform: @lime-translate-center;
-				}
-			});
-		}
-
-		&.showAnchor {
-			.progressBar {
-				&::after {
-					background-color: @lime-progressbar-track-color;
-				}
+	&.showAnchor {
+		.progressBar {
+			&::after {
+				background-color: @lime-progressbar-track-color;
 			}
 		}
+	}
 
-		.minMax {
-			color: @lime-slider-min-max-color;
-		}
+	.minMax {
+		color: @lime-slider-min-max-color;
+	}
 
-		.tickMark {
-			background-color: @lime-slider-tick-color;
-			.lime-taparea(@lime-slider-tick-width);
-		}
+	.tickMark {
+		background-color: @lime-slider-tick-color;
+		.lime-taparea(@lime-slider-tick-width);
+	}
 
-		.tickLabel,
-		.startLabel,
-		.endLabel {
-			color: @lime-slider-tick-label-color;
-		}
-	});
+	.tickLabel,
+	.startLabel,
+	.endLabel {
+		color: @lime-slider-tick-label-color;
+	}
 }
 
 .tooltip {

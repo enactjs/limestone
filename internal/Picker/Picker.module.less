@@ -221,88 +221,86 @@
 	}
 
 	// Skin colors
-	.applySkins({
-		color: @lime-picker-label-color;
+	color: @lime-picker-label-color;
 
-		.icon {
-			color: @lime-picker-icon-color;
+	.icon {
+		color: @lime-picker-icon-color;
+	}
+
+	&.joined {
+		&.horizontal:not(.arrow) {
+			color: @lime-picker-joined-label-color;
+
+			&::before {
+				.lime-spotlight-resting-bg-colors(1);
+				background-color: @lime-picker-container-color;
+			}
 		}
 
-		&.joined {
-			&.horizontal:not(.arrow) {
-				color: @lime-picker-joined-label-color;
-
-				&::before {
-					.lime-spotlight-resting-bg-colors(1);
-					background-color: @lime-picker-container-color;
-				}
+		&.horizontal.arrow, &.vertical {
+			&::before {
+				.lime-spotlight-resting-bg-colors();
 			}
+		}
 
-			&.horizontal.arrow, &.vertical {
-				&::before {
-					.lime-spotlight-resting-bg-colors();
+		.focus({
+			:global(.spotlight-input-key)&,
+			:global(.spotlight-input-mouse)& {
+				.lime-spotlight-focus-text-colors();
+
+				&.horizontal:not(.arrow) {
+					&::before {
+						.lime-spotlight-focus-bg-colors();
+					}
 				}
-			}
 
-			.focus({
-				:global(.spotlight-input-key)&,
-				:global(.spotlight-input-mouse)& {
-					.lime-spotlight-focus-text-colors();
+				&.horizontal.arrow, &.vertical {
+					&::before {
+						.lime-spotlight-focus-bg-colors();
+					}
+				}
+
+				.lime-disabled({
+					&::before {
+						.lime-disabled-focus-bg-colors();
+					}
 
 					&.horizontal:not(.arrow) {
 						&::before {
-							.lime-spotlight-focus-bg-colors();
-						}
-					}
-
-					&.horizontal.arrow, &.vertical {
-						&::before {
-							.lime-spotlight-focus-bg-colors();
-						}
-					}
-
-					.lime-disabled({
-						&::before {
 							.lime-disabled-focus-bg-colors();
 						}
-
-						&.horizontal:not(.arrow) {
-							&::before {
-								.lime-disabled-focus-bg-colors();
-							}
-						}
-
-						.valueWrapper {
-							.lime-disabled-focus-content-colors();
-						}
-					});
-
-					.icon {
-						color: @lime-picker-icon-focused-color;
 					}
 
-					.step {
-						background-color: @lime-picker-indicator-focused-color;
-						opacity: 0.4;
+					.valueWrapper {
+						.lime-disabled-focus-content-colors();
+					}
+				});
 
-						&.current {
-							opacity: 1;
+				.icon {
+					color: @lime-picker-icon-focused-color;
+				}
+
+				.step {
+					background-color: @lime-picker-indicator-focused-color;
+					opacity: 0.4;
+
+					&.current {
+						opacity: 1;
+					}
+				}
+			}
+		});
+
+		:global(.noAnimation) & {
+			.focus({
+				:global(.spotlight-input-mouse)& {
+					&.horizontal.arrow, &.vertical {
+						&::before {
+							box-shadow: none;
 						}
 					}
 				}
-			});
-
-			:global(.noAnimation) & {
-				.focus({
-					:global(.spotlight-input-mouse)& {
-						&.horizontal.arrow, &.vertical {
-							&::before {
-								box-shadow: none;
-							}
-						}
-					}
-				})
-			}
+			})
 		}
-	});
+	}
 }

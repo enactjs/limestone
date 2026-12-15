@@ -73,56 +73,54 @@
 	}
 
 	// Skin colors
-	.applySkins({
+	.bar {
+		background-color: @lime-progressbar-track-color;
+	}
+
+	.fill {
+		background-color: @lime-progressbar-track-active-color;
+	}
+
+	.load {
+		background-color: @lime-progressbar-track-buffer-color;
+	}
+
+	&.radial {
+		.bar,
+		.fill,
+		.load {
+			background-color: transparent;
+		}
+
 		.bar {
-			background-color: @lime-progressbar-track-color;
+			border-color: @lime-progressbar-track-color;
 		}
 
 		.fill {
-			background-color: @lime-progressbar-track-active-color;
+			border-color: @lime-progressbar-track-active-color;
 		}
 
 		.load {
-			background-color: @lime-progressbar-track-buffer-color;
+			border-color: @lime-progressbar-track-buffer-color;
+		}
+	}
+
+	&.highlighted {
+		.fill {
+			background-color: @lime-progressbar-track-active-focused-color;
 		}
 
 		&.radial {
-			.bar,
-			.fill,
-			.load {
+			.fill {
 				background-color: transparent;
-			}
-
-			.bar {
-				border-color: @lime-progressbar-track-color;
-			}
-
-			.fill {
-				border-color: @lime-progressbar-track-active-color;
-			}
-
-			.load {
-				border-color: @lime-progressbar-track-buffer-color;
+				border-color: @lime-progressbar-track-active-focused-color;
 			}
 		}
+	}
 
-		&.highlighted {
-			.fill {
-				background-color: @lime-progressbar-track-active-focused-color;
-			}
-
-			&.radial {
-				.fill {
-					background-color: transparent;
-					border-color: @lime-progressbar-track-active-focused-color;
-				}
-			}
+	&.showAnchor {
+		&::after {
+			background-color: @lime-progressbar-track-color;
 		}
-
-		&.showAnchor {
-			&::after {
-				background-color: @lime-progressbar-track-color;
-			}
-		}
-	});
+	}
 }

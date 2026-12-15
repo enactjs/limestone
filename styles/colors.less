@@ -275,7 +275,7 @@
 // KeyGuide
 // ---------------------------------------
 @lime-keyguide-container-color: var(--semantic-color-surface-overlay-default);
-@lime-keyguide-outline-color: transparent;
+@lime-keyguide-outline-color: var(--semantic-color-stroke-key-guide-outline);
 @lime-keyguide-label-color: var(--semantic-color-on-surface-overlay-main);
 @lime-keyguide-icon-color: var(--semantic-color-on-surface-overlay-sub);
 @lime-keyguide-colordot-red-color: @lime-colorkey-icon-red;
@@ -321,8 +321,8 @@
 
 // Popup
 // ---------------------------------------
-@lime-popup-bg-color: ~"color(from" var(--semantic-color-background-overlay-default) ~"srgb r g b / 0.9)";
-@lime-popup-scrimtransparent-bg-color: ~"color(from" var(--semantic-color-background-overlay-default) ~"srgb r g b / 0.95)";
+@lime-popup-bg-color: var(--semantic-color-background-overlay-translucent);
+@lime-popup-scrimtransparent-bg-color: var(--semantic-color-background-overlay-scrim-transparent);
 
 // PopupTabLayout
 // ---------------------------------------
