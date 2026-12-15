@@ -11,6 +11,7 @@ The following is a curated list of changes in the Enact limestone module, newest
 
 ### Fixed
 
+- `limestone/Alert` to keep showing its content and buttons while hiding when they are cleared together with `open`
 - `limestone/DatePicker` and `limestone/TimePicker` to forward `onKeyDown` and to ignore Enter when `disabled`
 - `limestone/MediaOverlay` to keep its size when `source` changes instead of shifting to a fallback size while the new media loads
 - `limestone/Panels.Panel` to reset its scroll position when the panel itself is scrolled, such as when the browser scrolls a focused child into view
