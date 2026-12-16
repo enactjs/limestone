@@ -1,21 +1,21 @@
 {
   "name": "limestone-sampler",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "limestone-sampler",
-      "version": "1.14.0",
+      "version": "1.14.1",
       "hasInstallScript": true,
       "license": "Apache-2.0",
       "dependencies": {
-        "@enact/core": "^5.7.0",
-        "@enact/i18n": "^5.7.0",
+        "@enact/core": "^5.7.1",
+        "@enact/i18n": "^5.7.1",
         "@enact/limestone": "../../",
-        "@enact/spotlight": "^5.7.0",
+        "@enact/spotlight": "^5.7.1",
         "@enact/storybook-utils": "^8.1.0",
-        "@enact/ui": "^5.7.0",
+        "@enact/ui": "^5.7.1",
         "@github-ui/storybook-addon-performance-panel": "^2.1.0",
         "@storybook/react-webpack5": "^11.0.6",
         "classnames": "^2.5.1",
@@ -31,14 +31,14 @@
     },
     "../..": {
       "name": "@enact/limestone",
-      "version": "1.14.0",
+      "version": "1.14.1",
       "license": "Apache-2.0",
       "dependencies": {
-        "@enact/core": "^5.7.0",
-        "@enact/i18n": "^5.7.0",
-        "@enact/spotlight": "^5.7.0",
-        "@enact/ui": "^5.7.0",
-        "@enact/webos": "^5.7.0",
+        "@enact/core": "^5.7.1",
+        "@enact/i18n": "^5.7.1",
+        "@enact/spotlight": "^5.7.1",
+        "@enact/ui": "^5.7.1",
+        "@enact/webos": "^5.7.1",
         "@enovaui/core-tokens": "^2.0.1",
         "@enovaui/webos-tokens": "^2.0.1",
         "classnames": "^2.5.1",
@@ -116,9 +116,9 @@
       }
     },
     "node_modules/@enact/core": {
-      "version": "5.7.0",
-      "resolved": "https://registry.npmjs.org/@enact/core/-/core-5.7.0.tgz",
-      "integrity": "sha512-uD3unSGYh7WpLucYRn+KlqDPoN+pGx8m6nfeLfEB0JR4OjJUrKBLkus1DW6PbgpZ9I5RGMxkhyb3UUh+d9GwVg==",
+      "version": "5.7.1",
+      "resolved": "https://registry.npmjs.org/@enact/core/-/core-5.7.1.tgz",
+      "integrity": "sha512-DzyB+3mXq2Z0jtgCrMmN90Weor0dnTHogICW/O3iilckqODm4Yz/wVF0nJg7DS30yOe93RU4RbFvy2CpP9ohLw==",
       "license": "Apache-2.0",
       "dependencies": {
         "classnames": "^2.5.1",
@@ -132,12 +132,12 @@
       }
     },
     "node_modules/@enact/i18n": {
-      "version": "5.7.0",
-      "resolved": "https://registry.npmjs.org/@enact/i18n/-/i18n-5.7.0.tgz",
-      "integrity": "sha512-ExNC1eTRds1HWJGP3u4kK09fg+oaOU2aB8Tz9sGC2DMEkmyNpEeQVJwBtgWs3lAI9QtglQ9bcP3vagzD4iexHg==",
+      "version": "5.7.1",
+      "resolved": "https://registry.npmjs.org/@enact/i18n/-/i18n-5.7.1.tgz",
+      "integrity": "sha512-YJ2wDOZi4MYqfJiEFFJH87taHATbfKgYzB3ppc7WP0ChVvr6UdXm6adoglzHBGb8ISpDrfOtHiGrEewGVbizXQ==",
       "license": "Apache-2.0",
       "dependencies": {
-        "@enact/core": "^5.7.0",
+        "@enact/core": "^5.7.1",
         "prop-types": "^15.8.1",
         "ramda": "^0.32.0",
         "react": "^19.3.1",
@@ -153,12 +153,12 @@
       "link": true
     },
     "node_modules/@enact/spotlight": {
-      "version": "5.7.0",
-      "resolved": "https://registry.npmjs.org/@enact/spotlight/-/spotlight-5.7.0.tgz",
-      "integrity": "sha512-fbGpVNECzsPxcwTZW0Td/mrB7fwLZsotqKM+9p8ZxaOjmQfm359S5KvjrKImpRo9LaMHwfRchENrtM50j36cdw==",
+      "version": "5.7.1",
+      "resolved": "https://registry.npmjs.org/@enact/spotlight/-/spotlight-5.7.1.tgz",
+      "integrity": "sha512-UYnsbTXEIf7Bo7LyptBVP6VFNg2lRjkDLcayvnI1s18ZOcwN9+n51fu8gdliogbTNpisMa6V+KalIIUe1ZiysA==",
       "license": "Apache-2.0",
       "dependencies": {
-        "@enact/core": "^5.7.0",
+        "@enact/core": "^5.7.1",
         "classnames": "^2.5.1",
         "prop-types": "^15.8.1",
         "ramda": "^0.32.0",
@@ -27661,13 +27661,13 @@
       }
     },
     "node_modules/@enact/ui": {
-      "version": "5.7.0",
-      "resolved": "https://registry.npmjs.org/@enact/ui/-/ui-5.7.0.tgz",
-      "integrity": "sha512-ypJYWQ6+DJR/FsivFCvwRkLLXmWqkCmiM4LBqBxzA4zbg9lrqjMcjrmH25I3tY8Wtzy8gP+abmmcOXQPLDCbzQ==",
+      "version": "5.7.1",
+      "resolved": "https://registry.npmjs.org/@enact/ui/-/ui-5.7.1.tgz",
+      "integrity": "sha512-9cvujpEWwno/kE4HiJ1WIz94vOYXqtjYy8hMRgwe2lMCacYLBxTIOfz/ati3gMqr08N16AmA+zgVynNpihUJSA==",
       "license": "Apache-2.0",
       "dependencies": {
-        "@enact/core": "^5.7.0",
-        "@enact/i18n": "^5.7.0",
+        "@enact/core": "^5.7.1",
+        "@enact/i18n": "^5.7.1",
         "classnames": "^2.5.1",
         "ilib": "^14.22.0",
         "invariant": "^2.2.4",
