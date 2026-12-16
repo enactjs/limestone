@@ -2,7 +2,7 @@
 
 The following is a curated list of changes in the Enact limestone module, newest changes on the top.
 
-## [1.14.1] - 2026-12-15
+## [1.14.1] - 2026-12-16
 
 ### Changed
 
