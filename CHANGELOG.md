@@ -11,7 +11,6 @@ The following is a curated list of changes in the Enact limestone module, newest
 - `limestone/DatePicker` and `limestone/TimePicker` to forward `onKeyDown` and to ignore Enter when `disabled`
 - `limestone/Scroller` and `limestone/VirtualList` to scroll to a newly focused item from the target of the ongoing scroll when the focus moves while scrolling
 
-
 ## [1.14.1] - 2026-12-16
 
 ### Changed
