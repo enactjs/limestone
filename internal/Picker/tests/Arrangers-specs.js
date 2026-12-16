@@ -66,9 +66,9 @@ describe('Picker Arrangers Specs', () => {
 
 			const {position, opacity} = getAnimations(node);
 
-			expect(position.keyframes).toEqual([{transform: 'translateX(-270px)'}]);
+			expect(position.keyframes).toEqual([{transform: 'translateX(0)'}, {transform: 'translateX(-270px)'}]);
 			expect(position.options).toMatchObject({duration: 100, delay: 0, easing: 'linear'});
-			expect(opacity.keyframes).toEqual([{opacity: 0}]);
+			expect(opacity.keyframes).toEqual([{opacity: 1}, {opacity: 0}]);
 			expect(opacity.options).toMatchObject({duration: 0, delay: 100, easing: 'linear'});
 		});
 	});
@@ -117,7 +117,7 @@ describe('Picker Arrangers Specs', () => {
 
 			const {position, opacity} = getAnimations(node);
 
-			expect(position.keyframes).toEqual([{transform: 'translateX(270px)'}]);
+			expect(position.keyframes).toEqual([{transform: 'translateX(0)'}, {transform: 'translateX(270px)'}]);
 			expect(position.options).toMatchObject({duration: 500, delay: 0, easing: EIO});
 			expect(opacity.options).toMatchObject({duration: 250, delay: 0, easing: EIO});
 		});
@@ -160,7 +160,7 @@ describe('Picker Arrangers Specs', () => {
 
 			const {position} = getAnimations(node);
 
-			expect(position.keyframes).toEqual([{transform: 'translateY(3.4375rem)'}]);
+			expect(position.keyframes).toEqual([{transform: 'translateY(0)'}, {transform: 'translateY(3.4375rem)'}]);
 		});
 
 		test('should translate the reversed views by the distance set in the styles', () => {
@@ -171,7 +171,7 @@ describe('Picker Arrangers Specs', () => {
 			FastHorizontalCarouselArranger.enter({node: leaving, reverse: true});
 
 			expect(getAnimations(entering).position.keyframes).toEqual([{transform: 'translateX(-5.625rem)'}, {transform: 'translateX(0)'}]);
-			expect(getAnimations(leaving).position.keyframes).toEqual([{transform: 'translateX(5.625rem)'}]);
+			expect(getAnimations(leaving).position.keyframes).toEqual([{transform: 'translateX(0)'}, {transform: 'translateX(5.625rem)'}]);
 		});
 
 		test('should let `optionsEnter` override the enter motion', () => {
