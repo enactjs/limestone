@@ -16,7 +16,8 @@ import WindowEventable from '../internal/WindowEventable';
 
 import css from './Input.module.less';
 
-add('number', [48, 49, 50, 51, 52, 53, 54, 55, 56, 57]); // Establish all number keys as 'number' keyword.
+// Establish all number keys (top row 48-57 and numpad 96-105) as 'number' keyword.
+add('number', [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105]);
 add('backspace', 8);
 
 const KEY_LIST = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'backspace'];
