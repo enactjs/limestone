@@ -2,6 +2,16 @@
 
 The following is a curated list of changes in the Enact limestone module, newest changes on the top.
 
+## [unreleased]
+
+### Fixed
+
+- `limestone/Alert` to keep showing its content and buttons while hiding when they are cleared together with `open`
+- `limestone/ContextualPopupDecorator` to expose `positionContextualPopup` on its ref so an open popup can be repositioned
+- `limestone/DatePicker` and `limestone/TimePicker` to forward `onKeyDown` and to ignore Enter when `disabled`
+- `limestone/Scroller` and `limestone/VirtualList` to scroll to a newly focused item from the target of the ongoing scroll when the focus moves while scrolling
+
+
 ## [1.14.1] - 2026-12-16
 
 ### Changed
@@ -11,14 +21,10 @@ The following is a curated list of changes in the Enact limestone module, newest
 
 ### Fixed
 
-- `limestone/Alert` to keep showing its content and buttons while hiding when they are cleared together with `open`
-- `limestone/ContextualPopupDecorator` to expose `positionContextualPopup` on its ref so an open popup can be repositioned
-- `limestone/DatePicker` and `limestone/TimePicker` to forward `onKeyDown` and to ignore Enter when `disabled`
 - `limestone/MediaOverlay` to keep its size when `source` changes instead of shifting to a fallback size while the new media loads
 - `limestone/Panels.Panel` to reset its scroll position when the panel itself is scrolled, such as when the browser scrolls a focused child into view
 - `limestone/Scroller` and `limestone/VirtualList` to allow pointer focus on mouse down while scrolling by wheel or flick when `scrollMode` is `native`, and to prevent the default mouse down action when `spotlightDisabled` is set
 - `limestone/Scroller` to remove its document keydown listener when unmounted while a page-key or wheel scroll is in progress
-- `limestone/Scroller` and `limestone/VirtualList` to scroll to a newly focused item from the target of the ongoing scroll when the focus moves while scrolling
 - `limestone/VirtualList` and `limestone/VirtualList.VirtualGridList` to not block key input after being unmounted while a page-key or wheel scroll is in progress
 
 ## [1.14.0] - 2026-12-01
