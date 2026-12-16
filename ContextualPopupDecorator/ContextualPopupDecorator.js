@@ -419,9 +419,10 @@ const Decorator = hoc(defaultConfig, (config, Wrapped) => {
 			}
 		}, [adjustDirection, arrowPosition, calcOverflow, componentProps, containerPosition, direction, getArrowPosition, getContainerPosition]);
 
-		positionContextualPopupRef.current = positionContextualPopup;
+		useLayoutEffect(() => {
+			positionContextualPopupRef.current = positionContextualPopup;
+		}, [positionContextualPopup]);
 
-		// Register once. Later renders only update the ref, so the ref API is not stale.
 		const {setApiProvider} = componentProps;
 		useLayoutEffect(() => {
 			if (setApiProvider) {
