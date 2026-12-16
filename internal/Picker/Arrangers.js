@@ -200,10 +200,12 @@ const animateCarouselIn = ({node}, direction, isHorizontal, motion) => {
  */
 const animateCarouselOut = ({node}, direction, isHorizontal, motion) => {
 	const position = node.animate([
+		{transform: `${isHorizontal ? 'translateX' : 'translateY'}(0)`},
 		{transform: getTransform(motion.distance, direction, isHorizontal)}
 	], {duration: motion.positionDuration, delay: motion.positionDelay, easing: motion.positionEasing, fill: 'both'});
 
 	const opacity = node.animate([
+		{opacity: 1},
 		{opacity: 0}
 	], {duration: motion.opacityDuration, delay: motion.opacityDelay, easing: motion.opacityEasing, fill: 'both'});
 
