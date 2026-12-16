@@ -16,8 +16,12 @@ const useEventKey = () => {
 	}
 
 	function removeGlobalKeyDownEventListener () {
-		utilEvent('keydown').removeEventListener(document, mutableRef.current.fn, {capture: true});
-		mutableRef.current.fn = null;
+		const {fn} = mutableRef.current;
+
+		if (fn) {
+			utilEvent('keydown').removeEventListener(document, fn, {capture: true});
+			mutableRef.current.fn = null;
+		}
 	}
 
 	// Return
