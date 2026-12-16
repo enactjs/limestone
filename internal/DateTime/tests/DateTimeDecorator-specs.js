@@ -134,5 +134,29 @@ describe('DateTimeDecorator', () => {
 
 			expect(moveSpy).not.toHaveBeenCalled();
 		});
+
+		test('should forward onKeyDown for every key', () => {
+			const handleKeyDown = jest.fn();
+			render(<Picker locale="en-US" onKeyDown={handleKeyDown} value={new Date(2000, 0, 1)} />);
+
+			fireEvent.keyDown(screen.getByText('first'), {keyCode: 40});
+			fireEvent.keyDown(screen.getByText('last'), {keyCode: 13});
+
+			expect(handleKeyDown).toHaveBeenCalledTimes(2);
+		});
+
+		test('should not complete or move focus when enter is pressed while disabled', () => {
+			const moveSpy = jest.spyOn(Spotlight, 'move').mockReturnValue(true);
+			const handleComplete = jest.fn();
+			const handleKeyDown = jest.fn();
+			render(<Picker disabled locale="en-US" onComplete={handleComplete} onKeyDown={handleKeyDown} value={new Date(2000, 0, 1)} />);
+
+			fireEvent.keyDown(screen.getByText('last'), {keyCode: 13});
+			fireEvent.keyDown(screen.getByText('first'), {keyCode: 13});
+
+			expect(handleKeyDown).toHaveBeenCalledTimes(2);
+			expect(handleComplete).not.toHaveBeenCalled();
+			expect(moveSpy).not.toHaveBeenCalled();
+		});
 	});
 });
