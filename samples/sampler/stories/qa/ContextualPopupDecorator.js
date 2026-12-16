@@ -285,7 +285,7 @@ class ContextualPopupWithResizableContent extends Component {
 	constructor (props) {
 		super(props);
 
-		this.state = {count: 1, open: false};
+		this.state = {large: false, open: false};
 		this.contextualPopupRef = createRef();
 	}
 
@@ -293,18 +293,15 @@ class ContextualPopupWithResizableContent extends Component {
 		this.setState(({open}) => ({open: !open}));
 	};
 
-	handleAddItem = () => {
-		this.setState(({count}) => ({count: count + 1}), () => {
+	handleToggleSize = () => {
+		this.setState(({large}) => ({large: !large}), () => {
 			this.contextualPopupRef.current.positionContextualPopup();
 		});
 	};
 
 	renderPopup = () => (
-		<div>
-			{Array.from({length: this.state.count}, (_, index) => (
-				<Button key={index} style={buttonMargin()}>{`Item ${index + 1}`}</Button>
-			))}
-			<Button onClick={this.handleAddItem} style={buttonMargin()}>Add Item</Button>
+		<div style={{height: ri.scaleToRem(this.state.large ? 600 : 120)}}>
+			<Button onClick={this.handleToggleSize} style={buttonMargin()}>Toggle size</Button>
 		</div>
 	);
 
