@@ -18,6 +18,7 @@ The following is a curated list of changes in the Enact limestone module, newest
 - `limestone/Scroller` and `limestone/VirtualList` to allow pointer focus on mouse down while scrolling by wheel or flick when `scrollMode` is `native`, and to prevent the default mouse down action when `spotlightDisabled` is set
 - `limestone/Scroller` to remove its document keydown listener when unmounted while a page-key or wheel scroll is in progress
 - `limestone/Scroller` and `limestone/VirtualList` to scroll to a newly focused item from the target of the ongoing scroll when the focus moves while scrolling
+- `limestone/Input` number keypad to accept numpad digit keys (`keyCode` 96-105) when NumLock is on, not only the top row digit keys
 - `limestone/VirtualList` and `limestone/VirtualList.VirtualGridList` to not block key input after being unmounted while a page-key or wheel scroll is in progress
 
 ## [1.14.0] - 2026-12-01
