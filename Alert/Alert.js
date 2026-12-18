@@ -13,7 +13,7 @@ import IdProvider from '@enact/ui/internal/IdProvider';
 import Layout, {Cell} from '@enact/ui/Layout';
 import Slottable from '@enact/ui/Slottable';
 import PropTypes from 'prop-types';
-import {Children, cloneElement, useLayoutEffect} from 'react';
+import {Children, cloneElement, useCallback, useLayoutEffect, useState} from 'react';
 
 import BodyText from '../BodyText';
 import Heading from '../Heading';
@@ -336,6 +336,34 @@ const AlertBase = kind({
 	}
 });
 
+// Keeps rendering the content the Alert had while it was open until its hide transition ends.
+// Apps commonly clear the message and buttons at the same time they close the Alert, which would
+// otherwise show the Alert empty (and resized) while it animates out.
+const AlertContentRetainer = ({buttons, children, image, onHide, open, title, ...rest}) => {
+	const [retained, setRetained] = useState(null);
+
+	// Remembers the latest content while open. Updating the state during render is guarded by the
+	// comparison below so it settles after a single extra render.
+	if (open && (
+		!retained ||
+		retained.buttons !== buttons ||
+		retained.children !== children ||
+		retained.image !== image ||
+		retained.title !== title
+	)) {
+		setRetained({buttons, children, image, title});
+	}
+
+	const handleHide = useCallback((ev) => {
+		setRetained(null);
+		if (onHide) onHide(ev);
+	}, [onHide]);
+
+	const content = (!open && retained) || {buttons, children, image, title};
+
+	return <AlertBase {...rest} {...content} onHide={handleHide} open={open} />;
+};
+
 /**
  * A modal Alert component, ready to use in Limestone applications.
  *
@@ -373,7 +401,7 @@ const Alert = IdProvider(
 	{generateProp: null, prefix: 'a_'},
 	Slottable(
 		{slots: ['title', 'buttons', 'image']},
-		AlertBase
+		AlertContentRetainer
 	)
 );
 

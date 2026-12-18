@@ -1,7 +1,5 @@
 ignore:
     - "**/tests/**"
-    - "Scroller/EditableWrapper.js"
-    - "useScroll/HoverToScroll.js"
 coverage:
   status:
     project:
