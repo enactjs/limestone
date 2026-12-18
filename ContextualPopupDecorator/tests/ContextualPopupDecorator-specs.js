@@ -643,6 +643,7 @@ describe('ContextualPopupDecorator Specs', () => {
 		let popupRect = {width: 120, height: 80, top: 0, left: 0, bottom: 80, right: 120};
 		const originalInnerWidth = window.innerWidth;
 		const originalInnerHeight = window.innerHeight;
+		const originalGetClientRects = global.Element.prototype.getClientRects;
 
 		window.innerWidth = 1920;
 		window.innerHeight = 1080;
@@ -653,6 +654,8 @@ describe('ContextualPopupDecorator Specs', () => {
 
 			return {...activatorRect};
 		});
+		// The activator is measured through its fragment, which reads the children's client rects
+		global.Element.prototype.getClientRects = jest.fn(() => [{...activatorRect}]);
 
 		try {
 			const popup = () => <div>Item</div>;
@@ -693,6 +696,7 @@ describe('ContextualPopupDecorator Specs', () => {
 		} finally {
 			window.innerWidth = originalInnerWidth;
 			window.innerHeight = originalInnerHeight;
+			global.Element.prototype.getClientRects = originalGetClientRects;
 		}
 	});
 
