@@ -1,10 +1,10 @@
 import Button from '@enact/limestone/Button';
 import TooltipDecorator, {Tooltip, TooltipBase} from '@enact/limestone/TooltipDecorator';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {boolean, number, object, select, text} from '@enact/storybook-utils/addons/controls';
 
 import iconNames from '../helper/icons';
-import {svgGenerator} from '../helper/svg';
 
 const src = {
 	hd: svgGenerator(200, 200, '7ed31d', 'ffffff', '200 X 200'),

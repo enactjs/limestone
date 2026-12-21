@@ -8,6 +8,7 @@ import {Header, Panels, Panel} from '@enact/limestone/Panels';
 import {Scroller} from '@enact/limestone/Scroller';
 import {TabLayout} from '@enact/limestone/TabLayout';
 import {VirtualGridList} from '@enact/limestone/VirtualList';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {action} from '@enact/storybook-utils/addons/actions';
 import {boolean, select} from '@enact/storybook-utils/addons/controls';
@@ -15,8 +16,6 @@ import ri from '@enact/ui/resolution';
 import {scale} from '@enact/ui/resolution';
 import {useState} from 'react';
 import compose from 'ramda/src/compose';
-
-import {svgGenerator} from '../helper/svg';
 
 const Config = mergeComponentMetadata('Panels', Panels);
 Config.defaultProps.backButtonBackgroundOpacity = 'transparent';

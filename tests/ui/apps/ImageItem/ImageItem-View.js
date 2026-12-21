@@ -4,7 +4,10 @@ import ri from '@enact/ui/resolution';
 
 import Heading from '../../../../Heading';
 import ImageItem from '../../../../ImageItem';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import ThemeDecorator from '../../../../ThemeDecorator';
+
+const src = svgGenerator(300, 400, '9037ab', 'ffffff', 'Image0');
 
 // NOTE: Forcing pointer mode off so we can be sure that regardless of webOS pointer mode the app
 // runs the same way
@@ -17,7 +20,7 @@ const app = (props) => <div {...props}>
 				<Heading>Image Item Default</Heading>
 				<ImageItem
 					id="imageItem1"
-					src="https://placehold.co/300x400/9037ab/ffffff/png?text=Image0"
+					src={src}
 					style={{width: ri.scaleToRem(420), height: ri.scaleToRem(399)}}
 				>
 					Caption
@@ -27,7 +30,7 @@ const app = (props) => <div {...props}>
 				<Heading>Image Item with long caption</Heading>
 				<ImageItem
 					id="imageItem2"
-					src="https://placehold.co/300x400/9037ab/ffffff/png?text=Image0"
+					src={src}
 					style={{width: ri.scaleToRem(420), height: ri.scaleToRem(399)}}
 				>
 					Image Item with longer caption has Marquee applied
@@ -38,7 +41,7 @@ const app = (props) => <div {...props}>
 				<ImageItem
 					centered
 					id="imageItem3"
-					src="https://placehold.co/300x400/9037ab/ffffff/png?text=Image0"
+					src={src}
 					style={{width: ri.scaleToRem(420), height: ri.scaleToRem(399)}}
 				>
 					Centered
@@ -51,7 +54,7 @@ const app = (props) => <div {...props}>
 				<ImageItem
 					disabled
 					id="imageItem4"
-					src="https://placehold.co/300x400/9037ab/ffffff/png?text=Image0"
+					src={src}
 					style={{width: ri.scaleToRem(420), height: ri.scaleToRem(399)}}
 				>
 					Image Item disabled
@@ -63,7 +66,7 @@ const app = (props) => <div {...props}>
 					id="imageItem5"
 					selected
 					showSelection
-					src="https://placehold.co/300x400/9037ab/ffffff/png?text=Image0"
+					src={src}
 					style={{width: ri.scaleToRem(420), height: ri.scaleToRem(399)}}
 				>
 					Image Item selected
@@ -74,7 +77,7 @@ const app = (props) => <div {...props}>
 				<ImageItem
 					id="imageItem6"
 					label="Label"
-					src="https://placehold.co/300x400/9037ab/ffffff/png?text=Image0"
+					src={src}
 					style={{width: ri.scaleToRem(420), height: ri.scaleToRem(399)}}
 				>
 					Image Item with label

@@ -3,6 +3,7 @@ import ri from '@enact/ui/resolution';
 import {Row, Column, Cell} from '@enact/ui/Layout';
 import {InputField} from '../../../../../Input';
 import ImageItem from '../../../../../ImageItem';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {VirtualGridList} from '../../../../../VirtualList';
 import ThemeDecorator from '../../../../../ThemeDecorator';
 import {createRef, Component} from 'react';
@@ -48,9 +49,9 @@ const updateData = (dataSize, noLabel) => {
 			subText = `SubItem ${count}`,
 			color = Math.floor((Math.random() * (0x1000000 - 0x101010)) + 0x101010).toString(16),
 			source = {
-				'hd': `https://placehold.co/200x200/${color}/ffffff/png?text=Image+${i}`,
-				'fhd': `https://placehold.co/300x300/${color}/ffffff/png?text=Image+${i}`,
-				'uhd': `https://placehold.co/600x600/${color}/ffffff/png?text=Image+${i}`
+				'hd': svgGenerator(200, 200, color, 'ffffff', `Image ${i}`),
+				'fhd': svgGenerator(300, 300, color, 'ffffff', `Image ${i}`),
+				'uhd': svgGenerator(600, 600, color, 'ffffff', `Image ${i}`)
 			};
 
 		if (noLabel) {

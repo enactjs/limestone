@@ -11,6 +11,7 @@ import Item from '@enact/limestone/Item';
 import {Header} from '@enact/limestone/Panels';
 import {ContentContainerDecorator, Scroller} from '@enact/limestone/Scroller';
 import {VirtualGridList} from '@enact/limestone/VirtualList';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import Spotlight from '@enact/spotlight';
 import SpotlightContainerDecorator from '@enact/spotlight/SpotlightContainerDecorator';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
@@ -22,8 +23,6 @@ import {Scroller as UiScroller, ScrollerBasic as UiScrollerBasic} from '@enact/u
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import {Component, useCallback, useEffect, useRef, useState} from 'react';
-
-import {svgGenerator} from '../helper/svg';
 
 import css from './Scroller.module.less';
 

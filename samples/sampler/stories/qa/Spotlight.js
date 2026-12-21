@@ -15,6 +15,7 @@ import SwitchItem from '@enact/limestone/SwitchItem';
 import TimePicker from '@enact/limestone/TimePicker';
 import Scroller from '@enact/limestone/Scroller';
 import Slider from '@enact/limestone/Slider';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import Spotlight from '@enact/spotlight';
 import Pause from '@enact/spotlight/Pause';
 import SpotlightContainerDecorator from '@enact/spotlight/SpotlightContainerDecorator';
@@ -29,7 +30,6 @@ import {Component, cloneElement, useCallback} from 'react';
 import css from './Spotlight.module.less';
 
 import docs from '../../images/icon-enact-docs.png';
-import {svgGenerator} from '../helper/svg';
 
 const Container = SpotlightContainerDecorator({enterTo: 'last-focused'}, 'div');
 

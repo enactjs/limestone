@@ -3,7 +3,7 @@
  *
  * @example
  * <ImageItem
- *   src="https://placehold.co/100x100/9037ab/ffffff/png?text=Image0"
+ *   src={svgGenerator(100, 100, '9037ab', 'ffffff', 'Image0')}
  *   label="A secondary caption"
  *   secondaryLabel="A ternary caption"
  * >
@@ -385,7 +385,7 @@ const ImageItemDecorator = compose(
  * Usage:
  * ```
  * <ImageItem
- *   src="https://placehold.co/100x100/9037ab/ffffff/png?text=Image0"
+ *   src={svgGenerator(100, 100, '9037ab', 'ffffff', 'Image0')}
  *   label="A secondary caption"
  *   secondaryLabel="A ternary caption"
  * >

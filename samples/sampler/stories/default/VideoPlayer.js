@@ -3,13 +3,13 @@ import {ImageItem} from '@enact/limestone/ImageItem';
 import {MediaControls} from '@enact/limestone/MediaPlayer';
 import VideoPlayer, {VideoPlayerBase} from '@enact/limestone/VideoPlayer';
 import {VirtualGridList} from '@enact/limestone/VirtualList';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {action} from '@enact/storybook-utils/addons/actions';
 import {boolean, number, range, select, text} from '@enact/storybook-utils/addons/controls';
 import ri from '@enact/ui/resolution';
 
 import icons from '../helper/icons';
-import {svgGenerator} from '../helper/svg';
 
 const items = [];
 const size = 20;

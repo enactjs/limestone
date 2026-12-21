@@ -8,6 +8,7 @@ import {Header, Panel, Panels} from '@enact/limestone/Panels';
 import Scroller from '@enact/limestone/Scroller';
 import {VirtualGridList} from '@enact/limestone/VirtualList';
 import $L from '@enact/limestone/internal/$L';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import Spotlight from '@enact/spotlight';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {action} from '@enact/storybook-utils/addons/actions';
@@ -23,7 +24,6 @@ import galleryIcon from '../../images/icon_app_gallery.png';
 import gameHomeIcon from '../../images/icon_app_game.png';
 import homeOfficeIcon from '../../images/icon_app_homeoffice.png';
 import mediaDiscoveryIcon from '../../images/icon_app_mediadiscovery.png';
-import {svgGenerator} from '../helper/svg';
 
 import css from './Panels.module.less';
 
