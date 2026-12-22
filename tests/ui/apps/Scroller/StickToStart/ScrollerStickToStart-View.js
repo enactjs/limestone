@@ -1,14 +1,14 @@
-import {Cell} from '@enact/ui/Layout';
-import ri from '@enact/ui/resolution';
 import spotlight from '@enact/spotlight';
 import SpotlightContainerDecorator from '@enact/spotlight/SpotlightContainerDecorator';
+import {svgGenerator} from '@enact/ui/internal/svg';
+import {Cell} from '@enact/ui/Layout';
+import ri from '@enact/ui/resolution';
 import {Component} from 'react';
 
 import Button from '../../../../../Button';
 import Card from '../../../../../Card';
 import Header from '../../../../../Panels/Header';
 import Scroller from '../../../../../Scroller';
-import {svgGenerator} from '@enact/ui/internal/svg';
 import ThemeDecorator from '../../../../../ThemeDecorator';
 
 const OptionsContainer = SpotlightContainerDecorator({leaveFor: {down: '#item0'}}, 'div');

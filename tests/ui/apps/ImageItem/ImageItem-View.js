@@ -1,10 +1,10 @@
 import spotlight from '@enact/spotlight';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {Row, Cell} from '@enact/ui/Layout';
 import ri from '@enact/ui/resolution';
 
 import Heading from '../../../../Heading';
 import ImageItem from '../../../../ImageItem';
-import {svgGenerator} from '@enact/ui/internal/svg';
 import ThemeDecorator from '../../../../ThemeDecorator';
 
 const src = svgGenerator(300, 400, '9037ab', 'ffffff', 'Image0');

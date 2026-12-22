@@ -3,10 +3,10 @@ import ImageItem from '@enact/limestone/ImageItem';
 import {Header, Panel} from '@enact/limestone/Panels';
 import TabLayout, {Tab} from '@enact/limestone/TabLayout';
 import {VirtualGridList} from '@enact/limestone/VirtualList';
-import {svgGenerator} from '@enact/ui/internal/svg';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {action} from '@enact/storybook-utils/addons/actions';
 import {number, select, text} from '@enact/storybook-utils/addons/controls';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {scale} from '@enact/ui/resolution';
 import {Fragment} from 'react';
 

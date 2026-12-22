@@ -1,9 +1,9 @@
 import {ImageItem} from '@enact/limestone/ImageItem';
 import {VirtualGridList} from '@enact/limestone/VirtualList';
-import {svgGenerator} from '@enact/ui/internal/svg';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {action} from '@enact/storybook-utils/addons/actions';
 import {boolean, number, select} from '@enact/storybook-utils/addons/controls';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import ri from '@enact/ui/resolution';
 import {VirtualListBasic as UiVirtualListBasic} from '@enact/ui/VirtualList';
 

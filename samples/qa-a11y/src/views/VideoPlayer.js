@@ -1,9 +1,9 @@
 import Button from '@enact/limestone/Button';
 import ImageItem from '@enact/limestone/ImageItem';
 import {MediaControls} from '@enact/limestone/MediaPlayer';
-import {svgGenerator} from '@enact/ui/internal/svg';
 import VideoPlayer from '@enact/limestone/VideoPlayer';
 import {VirtualGridList} from '@enact/limestone/VirtualList';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import ri from '@enact/ui/resolution';
 
 const items = [];

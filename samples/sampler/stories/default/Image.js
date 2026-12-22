@@ -1,9 +1,9 @@
 import Image, {ImageBase, ImageDecorator} from '@enact/limestone/Image';
-import {svgGenerator} from '@enact/ui/internal/svg';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {action} from '@enact/storybook-utils/addons/actions';
 import {boolean, color, object, select} from '@enact/storybook-utils/addons/controls';
 import {ImageBase as UiImageBase} from '@enact/ui/Image';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import ri from '@enact/ui/resolution';
 
 import transparentImage from '../../images/sprite-gear-4k.png';

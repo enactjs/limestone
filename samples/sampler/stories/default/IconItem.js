@@ -1,7 +1,7 @@
 import {IconItem, IconItemBase} from '@enact/limestone/IconItem';
-import {svgGenerator} from '@enact/ui/internal/svg';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {boolean, color, number, object, select, text} from '@enact/storybook-utils/addons/controls';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import ri from '@enact/ui/resolution';
 
 import iconNames from '../helper/icons';

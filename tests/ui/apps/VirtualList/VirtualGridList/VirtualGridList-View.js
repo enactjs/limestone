@@ -1,14 +1,15 @@
-import {Button} from '../../../../../Button';
-import ri from '@enact/ui/resolution';
-import {Row, Column, Cell} from '@enact/ui/Layout';
-import {InputField} from '../../../../../Input';
-import ImageItem from '../../../../../ImageItem';
-import {svgGenerator} from '@enact/ui/internal/svg';
-import {VirtualGridList} from '../../../../../VirtualList';
-import ThemeDecorator from '../../../../../ThemeDecorator';
-import {createRef, Component} from 'react';
 import spotlight from '@enact/spotlight';
 import SpotlightContainerDecorator from '@enact/spotlight/SpotlightContainerDecorator';
+import {svgGenerator} from '@enact/ui/internal/svg';
+import {Row, Column, Cell} from '@enact/ui/Layout';
+import ri from '@enact/ui/resolution';
+import {createRef, Component} from 'react';
+
+import {Button} from '../../../../../Button';
+import {InputField} from '../../../../../Input';
+import ImageItem from '../../../../../ImageItem';
+import {VirtualGridList} from '../../../../../VirtualList';
+import ThemeDecorator from '../../../../../ThemeDecorator';
 
 const ListContainer = SpotlightContainerDecorator('div');
 const OptionsContainer = SpotlightContainerDecorator({leaveFor: {down: '#left'}}, 'div');

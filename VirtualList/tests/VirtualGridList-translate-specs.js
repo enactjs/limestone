@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {act, fireEvent, render, screen} from '@testing-library/react';
 
-import {svgGenerator} from '@enact/ui/internal/svg';
 import ImageItem from '../../ImageItem';
 import {VirtualGridList} from '../VirtualList';
 

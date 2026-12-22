@@ -4,9 +4,9 @@ import ImageItem from '@enact/limestone/ImageItem';
 import Item from '@enact/limestone/Item';
 import {Panel, Header} from '@enact/limestone/Panels';
 import Scroller from '@enact/limestone/Scroller';
-import {svgGenerator} from '@enact/ui/internal/svg';
 import TabLayout, {Tab} from '@enact/limestone/TabLayout';
 import Spotlight from '@enact/spotlight';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {scaleToRem} from '@enact/ui/resolution';
 import {useCallback} from 'react';
 

@@ -2,11 +2,11 @@ import {Card, CardBase} from '@enact/limestone/Card';
 import icons from '@enact/limestone/Icon/IconList';
 import {Icon} from '@enact/limestone/Icon';
 import {Image} from '@enact/limestone/Image';
-import {svgGenerator} from '@enact/ui/internal/svg';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {action} from '@enact/storybook-utils/addons/actions';
 import {boolean, number, object, select, text} from '@enact/storybook-utils/addons/controls';
 import {Card as UiCard} from '@enact/ui/Card';
+import {svgGenerator} from '@enact/ui/internal/svg';
 
 const Config = mergeComponentMetadata('Card', UiCard, CardBase, Card);
 Card.displayName = 'Card';

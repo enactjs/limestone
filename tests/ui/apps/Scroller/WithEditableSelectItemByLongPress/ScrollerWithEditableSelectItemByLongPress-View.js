@@ -1,13 +1,13 @@
-import Cell from '@enact/ui/Layout';
-import ri from '@enact/ui/resolution';
 import spotlight from '@enact/spotlight';
 import SpotlightContainerDecorator from '@enact/spotlight/SpotlightContainerDecorator';
+import {svgGenerator} from '@enact/ui/internal/svg';
+import Cell from '@enact/ui/Layout';
+import ri from '@enact/ui/resolution';
 import {Component, createRef} from 'react';
 
 import Button from '../../../../../Button/Button';
 import css from './ScrollerWithEditableSelectItemByLongPress.module.less';
 import ImageItem from '../../../../../ImageItem';
-import {svgGenerator} from '@enact/ui/internal/svg';
 import {InputField} from '../../../../../Input';
 import Scroller from '../../../../../Scroller/Scroller';
 import ThemeDecorator from '../../../../../ThemeDecorator/ThemeDecorator';

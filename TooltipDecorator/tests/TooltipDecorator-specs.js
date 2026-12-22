@@ -1,10 +1,10 @@
 import {FloatingLayerDecorator} from '@enact/ui/FloatingLayer';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {scaleToRem} from '@enact/ui/resolution';
 import '@testing-library/jest-dom';
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
 
 import Button from '../../Button';
-import {svgGenerator} from '@enact/ui/internal/svg';
 
 import TooltipDecorator from '../TooltipDecorator';
 import TooltipLabel from '../TooltipLabel';

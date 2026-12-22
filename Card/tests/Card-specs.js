@@ -1,8 +1,7 @@
 import '@testing-library/jest-dom';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import ri from '@enact/ui/resolution';
 import {render, screen, fireEvent} from '@testing-library/react';
-
-import {svgGenerator} from '@enact/ui/internal/svg';
 
 import Card, {CardBase} from '../Card';
 

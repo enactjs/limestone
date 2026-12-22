@@ -2,8 +2,8 @@
 
 import CheckboxItem, {CheckboxItemGroup} from '@enact/limestone/CheckboxItem';
 import ImageItem from '@enact/limestone/ImageItem';
-import {svgGenerator} from '@enact/ui/internal/svg';
 import {VirtualGridList} from '@enact/limestone/VirtualList';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import Layout, {Cell} from '@enact/ui/Layout';
 import ri from '@enact/ui/resolution';
 import {useState} from 'react';

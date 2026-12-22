@@ -3,7 +3,7 @@
  *
  * @example
  * <Card
- *   src={svgGenerator(100, 100, '9037ab', 'ffffff', 'Image0')}
+ *   src="https://placehold.co/100x100/9037ab/ffffff/png?text=Image0"
  *   label="A secondary caption"
  * >
  *  The primary caption
@@ -718,7 +718,7 @@ const CardDecorator = compose(
  * Usage:
  * ```
  * <Card
- *   src={svgGenerator(100, 100, '9037ab', 'ffffff', 'Image0')}
+ *   src="https://placehold.co/100x100/9037ab/ffffff/png?text=Image0"
  *   label="A secondary caption"
  * >
  *  The primary caption

@@ -1,8 +1,8 @@
 import {Card} from '@enact/limestone/Card';
 import {InputField} from '@enact/limestone/Input';
-import {svgGenerator} from '@enact/ui/internal/svg';
 import {Panel} from '@enact/limestone/Panels';
 import Scroller from '@enact/limestone/Scroller';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {Cell, Row} from '@enact/ui/Layout';
 
 import {useCallback, useState} from 'react';

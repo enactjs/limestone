@@ -1,7 +1,6 @@
 import '@testing-library/jest-dom';
-import {render, screen} from '@testing-library/react';
-
 import {svgGenerator} from '@enact/ui/internal/svg';
+import {render, screen} from '@testing-library/react';
 
 import {CardSportsBase} from '../CardSports';
 
