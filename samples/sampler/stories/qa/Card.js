@@ -3,9 +3,8 @@ import VirtualGridList from '@enact/limestone/VirtualList';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {number, object, select} from '@enact/storybook-utils/addons/controls';
 import {Card as UiCard} from '@enact/ui/Card';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import ri from '@enact/ui/resolution';
-
-import {svgGenerator} from '../helper/svg';
 
 Card.displayName = 'Card';
 const Config = mergeComponentMetadata('Card', UiCard, CardBase, Card);

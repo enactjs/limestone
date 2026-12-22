@@ -1,4 +1,5 @@
 import {FloatingLayerDecorator} from '@enact/ui/FloatingLayer';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {scaleToRem} from '@enact/ui/resolution';
 import '@testing-library/jest-dom';
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
@@ -12,9 +13,9 @@ const FloatingLayerController = FloatingLayerDecorator('div');
 const TooltipButton = TooltipDecorator(Button);
 
 const src = {
-	hd: 'https://placehold.co/200x200',
-	fhd: 'https://placehold.co/300x300',
-	uhd: 'https://placehold.co/600x600'
+	hd: svgGenerator(200, 200, 'dddddd', '999999', '200x200'),
+	fhd: svgGenerator(300, 300, 'dddddd', '999999', '300x300'),
+	uhd: svgGenerator(600, 600, 'dddddd', '999999', '600x600')
 };
 
 describe('TooltipDecorator', () => {

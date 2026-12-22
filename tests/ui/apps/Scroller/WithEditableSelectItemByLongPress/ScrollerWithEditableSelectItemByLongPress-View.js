@@ -1,7 +1,8 @@
-import Cell from '@enact/ui/Layout';
-import ri from '@enact/ui/resolution';
 import spotlight from '@enact/spotlight';
 import SpotlightContainerDecorator from '@enact/spotlight/SpotlightContainerDecorator';
+import {svgGenerator} from '@enact/ui/internal/svg';
+import Cell from '@enact/ui/Layout';
+import ri from '@enact/ui/resolution';
 import {Component, createRef} from 'react';
 
 import Button from '../../../../../Button/Button';
@@ -27,9 +28,9 @@ const updateDataSize = (dataSize) => {
 		const index = i;
 		const color = Math.floor(Math.random() * (0x1000000 - 0x101010) + 0x101010).toString(16);
 		const source = {
-			hd: `https://placehold.co/200x200/${color}/ffffff/png?text=Image+${index}`,
-			fhd: `https://placehold.co/300x300/${color}/ffffff/png?text=Image+${index}`,
-			uhd: `https://placehold.co/600x600/${color}/ffffff/png?text=Image+${index}`
+			hd: svgGenerator(200, 200, color, 'ffffff', `Image ${index}`),
+			fhd: svgGenerator(300, 300, color, 'ffffff', `Image ${index}`),
+			uhd: svgGenerator(600, 600, color, 'ffffff', `Image ${index}`)
 		};
 		imageItems.push({source, index});
 	}

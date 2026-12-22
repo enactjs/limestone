@@ -7,8 +7,7 @@ import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {action} from '@enact/storybook-utils/addons/actions';
 import {boolean, object, select, text} from '@enact/storybook-utils/addons/controls';
 import {Card as UiCard} from '@enact/ui/Card';
-
-import {svgGenerator} from '../helper/svg';
+import {svgGenerator} from '@enact/ui/internal/svg';
 
 const Config = mergeComponentMetadata('CardSports', UiCard, CardBase, Card, CardSportsBase, CardSports);
 CardSports.displayName = 'CardSports';
