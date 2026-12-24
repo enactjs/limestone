@@ -4,6 +4,10 @@ The following is a curated list of changes in the Enact limestone module, newest
 
 ## [unreleased]
 
+### Added
+
+- `limestone/ProgressIndicator` to display the position within a set of contents and the progress of the current one
+
 ### Fixed
 
 - `limestone/Alert` to keep showing its content and buttons while hiding when they are cleared together with `open`

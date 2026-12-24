@@ -1,0 +1,46 @@
+// ProgressIndicator.module.less
+//
+@import "../styles/mixins.less";
+@import "../styles/skin.less";
+@import "../styles/variables.less";
+
+.progressIndicator {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: fit-content;
+
+	.dot {
+		flex: none;
+		width: @lime-progressindicator-dot-width;
+		height: @lime-progressindicator-dot-height;
+		margin: @lime-progressindicator-dot-margin;
+		border-radius: @lime-progressindicator-dot-border-radius;
+		overflow: hidden;
+		transition: width @lime-progressindicator-dot-transition-duration ease-in-out;
+
+		&.current {
+			width: @lime-progressindicator-dot-current-width;
+		}
+	}
+
+	.fill {
+		width: ~"calc(var(--lime-progressindicator-proportion) * 100%)";
+		height: 100%;
+	}
+
+	// Skin colors
+	.applySkins({
+		.dot {
+			background-color: @lime-progressindicator-dot-color;
+
+			&.current {
+				background-color: @lime-progressindicator-track-color;
+			}
+		}
+
+		.fill {
+			background-color: @lime-progressindicator-track-active-color;
+		}
+	});
+}
