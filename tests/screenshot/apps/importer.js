@@ -32,6 +32,7 @@ import Popup from '../../../Popup';
 import PopupTabLayout from '../../../PopupTabLayout';
 import ProgressBar from '../../../ProgressBar';
 import ProgressButton from '../../../ProgressButton';
+import ProgressIndicator from '../../../ProgressIndicator';
 import RadioItem from '../../../RadioItem';
 import RangePicker from '../../../RangePicker';
 import Region from '../../../Region';
@@ -87,6 +88,7 @@ const components = {
 	PopupTabLayout,
 	ProgressBar,
 	ProgressButton,
+	ProgressIndicator,
 	RadioItem,
 	RangePicker,
 	Region,
