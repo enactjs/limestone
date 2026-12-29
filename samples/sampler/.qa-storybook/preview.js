@@ -1,5 +1,5 @@
 import {configureActions} from '@enact/storybook-utils/addons/actions';
-import {getBooleanType, getObjectType} from '@enact/storybook-utils/addons/controls';
+import {getBooleanType, getGlobals, getObjectType} from '@enact/storybook-utils/addons/controls';
 import {createPseudoStateFocusBridge} from '@enact/storybook-utils/decorators';
 
 import ThemeEnvironment from '../src/ThemeEnvironment';
@@ -65,11 +65,6 @@ export const parameters = {
 	controls: {
 		disableSaveFromUI: true
 	},
-	options: {
-		storySort: {
-			method: 'alphabetical'
-		}
-	},
 	pseudo: {
 		rootSelector: 'body'
 	},
@@ -80,7 +75,7 @@ export const parameters = {
 	}
 };
 
-export const globalTypes = {
+const {globalTypes, initialGlobals} = getGlobals({
 	'locale': getObjectType('locale', 'en-US', locales),
 	'large text': getBooleanType('large text'),
 	'high contrast': getBooleanType('high contrast'),
@@ -92,7 +87,9 @@ export const globalTypes = {
 	'debug layout': getBooleanType('debug layout'),
 	'debug spotlight': getBooleanType('debug spotlight'),
 	'debug sprites': getBooleanType('debug sprites')
-};
+});
+
+export {globalTypes, initialGlobals};
 
 // storybook-addon-pseudo-states focus bridge (shared factory in @enact/storybook-utils/decorators).
 // Limestone's only sampler chrome is the Panel Header, which the factory's default `ignoreSelector` skips.
