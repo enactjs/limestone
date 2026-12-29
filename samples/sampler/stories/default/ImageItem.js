@@ -2,9 +2,9 @@ import {ImageItem, ImageItemBase} from '@enact/limestone/ImageItem';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {boolean, color, object, select, text} from '@enact/storybook-utils/addons/controls';
 import {ImageItem as UiImageItem} from '@enact/ui/ImageItem';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import ri from '@enact/ui/resolution';
 
-import {svgGenerator} from '../helper/svg';
 import transparentImage from '../../images/sprite-gear-4k.png';
 
 const Config = mergeComponentMetadata('ImageItem', UiImageItem, ImageItemBase, ImageItem);

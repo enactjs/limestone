@@ -7,11 +7,10 @@ import Scroller from '@enact/limestone/Scroller';
 import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {action} from '@enact/storybook-utils/addons/actions';
 import {boolean, select, text} from '@enact/storybook-utils/addons/controls';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {Row} from '@enact/ui/Layout';
 import ri from '@enact/ui/resolution';
 import {useCallback, useEffect, useRef, useState} from 'react';
-
-import {svgGenerator} from '../helper/svg';
 
 import css from './Alert.module.less';
 

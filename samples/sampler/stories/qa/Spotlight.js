@@ -21,6 +21,7 @@ import SpotlightContainerDecorator from '@enact/spotlight/SpotlightContainerDeco
 import Spottable from '@enact/spotlight/Spottable';
 import {action} from '@enact/storybook-utils/addons/actions';
 import {boolean, select} from '@enact/storybook-utils/addons/controls';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {Row, Cell, Column} from '@enact/ui/Layout';
 import ri from '@enact/ui/resolution';
 import PropTypes from 'prop-types';
@@ -29,7 +30,6 @@ import {Component, cloneElement, useCallback} from 'react';
 import css from './Spotlight.module.less';
 
 import docs from '../../images/icon-enact-docs.png';
-import {svgGenerator} from '../helper/svg';
 
 const Container = SpotlightContainerDecorator({enterTo: 'last-focused'}, 'div');
 

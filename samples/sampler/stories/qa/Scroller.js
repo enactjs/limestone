@@ -17,13 +17,12 @@ import {mergeComponentMetadata} from '@enact/storybook-utils';
 import {action} from '@enact/storybook-utils/addons/actions';
 import {boolean, number, range, select} from '@enact/storybook-utils/addons/controls';
 import Group from '@enact/ui/Group';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import ri from '@enact/ui/resolution';
 import {Scroller as UiScroller, ScrollerBasic as UiScrollerBasic} from '@enact/ui/Scroller';
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import {Component, useCallback, useEffect, useRef, useState} from 'react';
-
-import {svgGenerator} from '../helper/svg';
 
 import css from './Scroller.module.less';
 

@@ -1,12 +1,13 @@
 import '@testing-library/jest-dom';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {render, screen} from '@testing-library/react';
 
 import {CardSportsBase} from '../CardSports';
 
 const src = {
-	'hd': 'https://placehold.co/200x200/000000/ffffff/png',
-	'fhd': 'https://placehold.co/300x300/000000/ffffff/png',
-	'uhd': 'https://placehold.co/600x600/000000/ffffff/png'
+	'hd': svgGenerator(200, 200, '000000', 'ffffff', '200x200'),
+	'fhd': svgGenerator(300, 300, '000000', 'ffffff', '300x300'),
+	'uhd': svgGenerator(600, 600, '000000', 'ffffff', '600x600')
 };
 
 describe('CardSports', () => {

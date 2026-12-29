@@ -1,12 +1,13 @@
 import '@testing-library/jest-dom';
+import {svgGenerator} from '@enact/ui/internal/svg';
 import {fireEvent, render, screen} from '@testing-library/react';
 
 import Image from '../Image';
 
 const src = {
-	hd: 'https://placehold.co/200x200',
-	fhd: 'https://placehold.co/300x300',
-	uhd: 'https://placehold.co/600x600'
+	hd: svgGenerator(200, 200, 'dddddd', '999999', '200x200'),
+	fhd: svgGenerator(300, 300, 'dddddd', '999999', '300x300'),
+	uhd: svgGenerator(600, 600, 'dddddd', '999999', '600x600')
 };
 
 describe('Image', () => {
@@ -18,7 +19,7 @@ describe('Image', () => {
 		fireEvent(window, new Event('resize'));
 
 		const actual = image.getAttribute('src');
-		const expected = 'https://placehold.co/300x300';
+		const expected = src.fhd;
 
 		expect(actual).toBe(expected);
 	});
