@@ -7,6 +7,8 @@ The following is a curated list of changes in the Enact limestone module, newest
 ### Fixed
 
 - `limestone/Alert` to keep showing its content and buttons while hiding when they are cleared together with `open`
+- `limestone/Card` to show the focused border fully opaque and a shadow when `captionOverlay` is set
+- `limestone/Card` to keep the selected border when focused with `focusRing` and `captionOverlay` is set
 - `limestone/ContextualPopupDecorator` to expose `positionContextualPopup` on its ref so an open popup can be repositioned
 - `limestone/DatePicker` and `limestone/TimePicker` to forward `onKeyDown` and to ignore Enter when `disabled`
 - `limestone/Scroller` and `limestone/VirtualList` to scroll to a newly focused item from the target of the ongoing scroll when the focus moves while scrolling
