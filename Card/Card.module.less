@@ -546,7 +546,9 @@
 					border-bottom-right-radius: @lime-card-border-radius;
 				}
 
-				&.selected:not(:focus) {
+				// Keeps the selected border in focus ring mode where the focused border is not applied
+				&.selected:not(:focus),
+				&.selected:global(.focusRing) {
 					.selected-border(@lime-card-border-selected-color, 5);
 				}
 
@@ -580,7 +582,13 @@
 			}
 
 			&.captionOverlay:not(:global(.focusRing)) {
+				box-shadow: @lime-card-focused-shadow;
 				.selected-border(@lime-card-border-focused-color, 5);
+
+				// Overrides the resting border opacity applied when not selected
+				&::before {
+					opacity: 1;
+				}
 			}
 
 			&.selected .selectionIcon {
